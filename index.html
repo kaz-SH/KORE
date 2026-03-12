@@ -58,9 +58,15 @@
             background-color: var(--bg-deep);
             background-image: 
                 radial-gradient(circle at 50% 50%, rgba(59, 130, 246, 0.03) 0%, transparent 80%),
-                linear-gradient(rgba(255, 255, 255, 0.01) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255, 255, 255, 0.01) 1px, transparent 1px);
+                linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
             background-size: 100% 100%, 60px 60px, 60px 60px;
+            animation: grid-scroll 20s linear infinite;
+        }
+
+        @keyframes grid-scroll {
+            0% { background-position: 0 0, 0 0, 0 0; }
+            100% { background-position: 0 0, 0 60px, 60px 0; }
         }
 
         #main-site.revealed {
@@ -143,12 +149,32 @@
             border: 1px solid var(--glass-border);
             border-radius: 1.5rem;
             transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -150%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(120deg, transparent, rgba(59, 130, 246, 0.05), transparent);
+            transform: skewX(-20deg);
+            transition: all 0.7s cubic-bezier(0.19, 1, 0.22, 1);
         }
 
         .glass-card:hover {
             border-color: rgba(59, 130, 246, 0.3);
             background: rgba(255, 255, 255, 0.04);
-            transform: translateY(-5px);
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 10px 40px rgba(59, 130, 246, 0.15);
+        }
+
+        .glass-card:hover::before {
+            left: 150%;
         }
 
         /* --- UI NAVIGATION --- */
@@ -187,6 +213,7 @@
             background: var(--photon);
             color: #fff;
             box-shadow: 0 0 25px var(--photon);
+            transform: scale(1.05);
         }
 
         @keyframes flash-out {
@@ -194,6 +221,41 @@
             20% { opacity: 1; }
             100% { opacity: 0; }
         }
+
+        /* SCROLL ANIMATION CLASSES */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* CYBER DECORATIONS */
+        .cyber-decor {
+            position: absolute;
+            pointer-events: none;
+            opacity: 0.1;
+            z-index: 0;
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+
+        .glitch-text {
+            position: relative;
+            display: inline-block;
+        }
+        .glitch-text::after {
+            content: '_';
+            animation: blink 1s step-start infinite;
+        }
+        @keyframes blink { 50% { opacity: 0; } }
 
         /* Markdown / Content Styling */
         .markdown-content h1 { font-size: 2.5rem; font-weight: 900; margin-bottom: 2rem; text-transform: uppercase; letter-spacing: -0.05em; line-height: 1; }
@@ -237,19 +299,25 @@
             <div class="text-[10px] font-mono text-zinc-600 tracking-widest">BUILD_2026_PTSI</div>
         </nav>
 
-        <main class="flex-1 container mx-auto px-6 py-12 max-w-5xl">
+        <main class="flex-1 container mx-auto px-6 py-12 max-w-5xl relative">
             
+            <!-- DECORATIONS -->
+            <div class="cyber-decor font-mono text-4xl text-blue-500" style="top: 10%; left: -5%;">//01</div>
+            <div class="cyber-decor font-mono text-6xl text-zinc-500" style="top: 40%; right: -10%; animation-delay: 2s;">{}</div>
+            <div class="cyber-decor font-mono text-2xl text-white" style="bottom: 20%; left: -8%; animation-delay: 1s;">&lt;/&gt;</div>
+            <div class="cyber-decor font-mono text-5xl text-blue-500" style="top: 70%; right: -5%; animation-delay: 3s;">*</div>
+
             <!-- VUE ACCUEIL (Verbatim WEBSITE_CONTENT.md + Original Hero) -->
             <div id="home-view" class="content-section active markdown-content">
 
                 <!-- ORIGINAL HERO SECTION -->
-                <div class="text-center max-w-4xl pt-12 mx-auto mb-20">
+                <div class="text-center max-w-4xl pt-12 mx-auto mb-20 fade-up">
                     <div class="logo-wrapper mb-12">
                         <div class="lightning-container"><div class="photon-pulse" style="animation-duration: 1.5s;"></div></div>
                         <div class="k-split" style="font-size: 10rem;">K</div>
                     </div>
-                    <h1 class="text-6xl font-black tracking-tighter mb-6 uppercase leading-tight" style="font-size: 4rem !important; border:none; margin-top:0; letter-spacing: -0.05em;">
-                        LIGHTNING <span class="text-blue-500 italic">FAST</span><br>RUNTIME ENGINE.
+                    <h1 class="text-6xl font-black tracking-tighter mb-6 uppercase leading-tight glitch-text" style="font-size: 4rem !important; border:none; margin-top:0; letter-spacing: -0.05em;">
+                        LIGHTNING <span class="text-blue-500 italic">FAST</span><br>RUNTIME ENGINE
                     </h1>
                     <p class="text-zinc-500 text-lg font-light mb-10 max-w-2xl mx-auto leading-relaxed" style="font-size: 1.125rem;">
                         Moteur d'exécution ultra-basse latence conçu pour l'interconnexion massive. Performance brute pour architectures critiques.
@@ -261,17 +329,17 @@
                 </div>
 
                 <div id="promo-content">
-                    <h1 id="kore-engine-contenu-promotionnel">KORE Engine - Contenu Promotionnel</h1>
-                    <p>Voici une description textuelle des arguments clés du logiciel, optimisée pour une intégration sur un site web vitrine.</p>
-                    <hr>
-                    <h2 id="-slogan-principal-hero-section-">🏆 Slogan Principal (Hero Section)</h2>
-                    <p><strong>"Votre Serveur. Votre Puissance. Notre Nuage."</strong>
+                    <h1 id="kore-engine-contenu-promotionnel" class="fade-up">KORE Engine - Contenu Promotionnel</h1>
+                    <p class="fade-up">Voici une description textuelle des arguments clés du logiciel, optimisée pour une intégration sur un site web vitrine.</p>
+                    <hr class="fade-up">
+                    <h2 id="-slogan-principal-hero-section-" class="fade-up">🏆 Slogan Principal (Hero Section)</h2>
+                    <p class="fade-up"><strong>"Votre Serveur. Votre Puissance. Notre Nuage."</strong>
                     Jouez en multijoueur sur votre propre machine, sans contraintes, avec la sécurité d'un serveur dédié.</p>
-                    <hr>
-                    <h2 id="-pourquoi-choisir-kore-launcher-arguments-cl-s-">⚡ Pourquoi choisir KORE Launcher ? (Arguments Clés)</h2>
+                    <hr class="fade-up">
+                    <h2 id="-pourquoi-choisir-kore-launcher-arguments-cl-s-" class="fade-up">⚡ Pourquoi choisir KORE Launcher ? (Arguments Clés)</h2>
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
-                        <div class="glass-card p-6">
+                        <div class="glass-card p-6 fade-up">
                             <h3 id="1-l-architecture-host-anywhere-">1. L'Architecture "Host Anywhere"</h3>
                             <p>Oubliez les locations de serveurs onéreuses qui manquent de RAM. Avec KORE, <strong>votre PC devient le serveur</strong>. Utilisez toute la puissance de votre processeur Ryzen/Intel et vos 32Go de RAM pour héberger des modpacks lourds sans lag.</p>
                             <ul>
@@ -280,7 +348,7 @@
                             </ul>
                         </div>
 
-                        <div class="glass-card p-6">
+                        <div class="glass-card p-6 fade-up">
                             <h3 id="2-z-ro-configuration-r-seau-powered-by-playit-gg-">2. Zéro Configuration Réseau (Powered by Playit.gg)</h3>
                             <p>Plus besoin d'ouvrir des ports dans votre box internet ou de dévoiler votre adresse IP personnelle.</p>
                             <ul>
@@ -289,7 +357,7 @@
                             </ul>
                         </div>
 
-                        <div class="glass-card p-6">
+                        <div class="glass-card p-6 fade-up">
                             <h3 id="3-synchronisation-intelligente-s-curis-e">3. Synchronisation Intelligente &amp; Sécurisée</h3>
                             <p>Ne perdez jamais votre progression.</p>
                             <ul>
@@ -298,7 +366,7 @@
                             </ul>
                         </div>
 
-                        <div class="glass-card p-6">
+                        <div class="glass-card p-6 fade-up">
                             <h3 id="4-gestion-multi-aventures-multi-modpacks-">4. Gestion Multi-Aventures (Multi-Modpacks)</h3>
                             <p>Pourquoi se limiter à un seul style de jeu ?</p>
                             <ul>
@@ -307,7 +375,7 @@
                             </ul>
                         </div>
 
-                        <div class="glass-card p-6 md:col-span-2">
+                        <div class="glass-card p-6 md:col-span-2 fade-up">
                             <h3 id="5-administration-simplifi-e">5. Administration Simplifiée</h3>
                             <p>Gérez votre communauté sans toucher à une ligne de commande Linux.</p>
                             <ul>
@@ -317,11 +385,11 @@
                         </div>
                     </div>
 
-                    <hr>
-                    <h2 id="-pour-qui-est-ce-fait-">🎯 Pour qui est-ce fait ?</h2>
+                    <hr class="fade-up">
+                    <h2 id="-pour-qui-est-ce-fait-" class="fade-up">🎯 Pour qui est-ce fait ?</h2>
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
-                        <div class="glass-card p-6 border-l-4 border-blue-500">
+                        <div class="glass-card p-6 border-l-4 border-blue-500 fade-up">
                             <h3 id="pour-les-joueurs">Pour les Joueurs</h3>
                             <blockquote>
                             <p>"Je veux juste jouer avec mes potes sur un gros modpack sans payer 20€/mois pour un serveur qui lag."
@@ -329,7 +397,7 @@
                             </blockquote>
                         </div>
 
-                        <div class="glass-card p-6 border-l-4 border-zinc-500">
+                        <div class="glass-card p-6 border-l-4 border-zinc-500 fade-up">
                             <h3 id="pour-les-admin-de-communaut-s">Pour les Admin de Communautés</h3>
                             <blockquote>
                             <p>"J'en ai marre de devoir expliquer à chaque joueur comment installer Forge, copier les mods et mettre la bonne version de Java."
@@ -338,9 +406,9 @@
                         </div>
                     </div>
 
-                    <hr>
-                    <h2 id="-sp-cifications-techniques">💻 Spécifications Techniques</h2>
-                    <div class="glass-card p-8">
+                    <hr class="fade-up">
+                    <h2 id="-sp-cifications-techniques" class="fade-up">💻 Spécifications Techniques</h2>
+                    <div class="glass-card p-8 fade-up">
                         <ul class="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <li><strong>Moteur :</strong> Electron / Node.js</li>
                         <li><strong>Compatibilité :</strong> Windows 10/11 (64 bits)</li>
@@ -353,11 +421,11 @@
 
             <!-- VUE SUPPORT (Verbatim README.md) -->
             <div id="support-view" class="content-section markdown-content">
-                <h1 id="kore-launcher-glass-edition">KORE Launcher - Glass Edition</h1>
-                <p><img src="https://placehold.co/1200x400/0f172a/ffffff?text=KORE+LAUNCHER" alt="KORE Banner"></p>
-                <p><strong>KORE Launcher</strong> est une solution "Host Anywhere" pour Minecraft moddé. Il permet à n'importe quel membre d'une communauté d'héberger la session de jeu sur sa propre machine, tout en garantissant que la progression (monde, inventaires) est synchronisée et sécurisée sur un serveur de stockage centralisé via SFTP.</p>
-                <p>Plus besoin de louer un serveur de jeu 24/7 coûteux. La puissance de calcul est fournie par le joueur hôte, le stockage par un simple VPS ou NAS.</p>
-                <h2 id="-fonctionnalit-s-cl-s">🚀 Fonctionnalités Clés</h2>
+                <h1 id="kore-launcher-glass-edition" class="fade-up">KORE Launcher - Glass Edition</h1>
+                <p class="fade-up"><img src="https://placehold.co/1200x400/0f172a/ffffff?text=KORE+LAUNCHER" alt="KORE Banner"></p>
+                <p class="fade-up"><strong>KORE Launcher</strong> est une solution "Host Anywhere" pour Minecraft moddé. Il permet à n'importe quel membre d'une communauté d'héberger la session de jeu sur sa propre machine, tout en garantissant que la progression (monde, inventaires) est synchronisée et sécurisée sur un serveur de stockage centralisé via SFTP.</p>
+                <p class="fade-up">Plus besoin de louer un serveur de jeu 24/7 coûteux. La puissance de calcul est fournie par le joueur hôte, le stockage par un simple VPS ou NAS.</p>
+                <h2 id="-fonctionnalit-s-cl-s" class="fade-up">🚀 Fonctionnalités Clés</h2>
                 <ul>
                 <li><strong>Architecture Hybride</strong> : Le serveur tourne en local (sur votre PC puissant) mais les sauvegardes sont dans le cloud.</li>
                 <li><strong>Zéro Configuration Réseau</strong> : Intégration native de <strong>Playit.gg</strong> (Tunneling) pour inviter vos amis sans ouvrir de ports.</li>
@@ -365,11 +433,11 @@
                 <li><strong>Multi-Modpacks</strong> : Gérez plusieurs aventures (Survie, Créatif, Hardcore) avec des instances isolées.</li>
                 <li><strong>Interface Glassmorphism</strong> : Une UI moderne, transparente et fluide.</li>
                 </ul>
-                <hr>
-                <h2 id="-guide-utilisateur">🎮 Guide Utilisateur</h2>
+                <hr class="fade-up">
+                <h2 id="-guide-utilisateur" class="fade-up">🎮 Guide Utilisateur</h2>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
-                    <div class="glass-card p-6">
+                    <div class="glass-card p-6 fade-up">
                         <h3 id="1-installation">1. Installation</h3>
                         <ol>
                         <li>Téléchargez l'installateur <code>KORE-Setup-X.X.X.exe</code>.</li>
@@ -378,7 +446,7 @@
                         </ol>
                     </div>
 
-                    <div class="glass-card p-6">
+                    <div class="glass-card p-6 fade-up">
                         <h3 id="2-configuration-config-json-">2. Configuration (<code>config.json</code>)</h3>
                         <p>Le launcher a besoin d'une "clé" pour accéder au stockage distant.</p>
                         <ul>
@@ -388,7 +456,7 @@
                         </ul>
                     </div>
 
-                    <div class="glass-card p-6">
+                    <div class="glass-card p-6 fade-up">
                         <h3 id="3-jouer-client-">3. Jouer (Client)</h3>
                         <ul>
                         <li>Connectez-vous avec votre compte Microsoft.</li>
@@ -398,7 +466,7 @@
                         </ul>
                     </div>
 
-                    <div class="glass-card p-6 border-blue-500/30">
+                    <div class="glass-card p-6 border-blue-500/30 fade-up">
                         <h3 id="4-h-berger-la-partie-host-">4. Héberger la partie (Host)</h3>
                         <p>Si vous avez un bon PC et une bonne connexion fibre :</p>
                         <ol>
@@ -416,12 +484,12 @@
                     </div>
                 </div>
 
-                <hr>
-                <h2 id="-guide-administrateur-technique-">🛠️ Guide Administrateur (Technique)</h2>
-                <p>Cette section est destinée à ceux qui mettent en place l'infrastructure KORE.</p>
+                <hr class="fade-up">
+                <h2 id="-guide-administrateur-technique-" class="fade-up">🛠️ Guide Administrateur (Technique)</h2>
+                <p class="fade-up">Cette section est destinée à ceux qui mettent en place l'infrastructure KORE.</p>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
-                    <div class="glass-card p-6">
+                    <div class="glass-card p-6 fade-up">
                         <h3 id="architecture-du-serveur-distant-sftp-">Architecture du Serveur Distant (SFTP)</h3>
                         <p>Le launcher a besoin d'un accès SFTP à un dossier racine sur un serveur Linux.
                         Voici l'arborescence requise à la racine du dossier utilisateur :</p>
@@ -439,7 +507,7 @@
 </code></pre>
                     </div>
 
-                    <div class="glass-card p-6">
+                    <div class="glass-card p-6 fade-up">
                         <h3 id="fichier-config-json-template-">Fichier <code>config.json</code> (Template)</h3>
                         <p>Distribuez ce fichier à vos joueurs.</p>
                         <pre><code class="lang-json">{
@@ -453,7 +521,7 @@
 </code></pre>
                     </div>
 
-                    <div class="glass-card p-6">
+                    <div class="glass-card p-6 fade-up">
                         <h3 id="compilation-build-">Compilation (Build)</h3>
                         <p>Pour modifier le code source et recompiler l'exécutable :</p>
                         <p><strong>Pré-requis :</strong></p>
@@ -476,7 +544,7 @@ npm run build
                         </blockquote>
                     </div>
 
-                    <div class="glass-card p-6">
+                    <div class="glass-card p-6 fade-up">
                         <h3 id="s-curit-bonnes-pratiques">Sécurité &amp; Bonnes Pratiques</h3>
                         <ul>
                         <li><strong>Ne jamais commiter</strong> de <code>config.json</code> ou de clés privées dans le code source.</li>
@@ -572,6 +640,10 @@ npm run build
                     document.getElementById('warp-container').style.opacity = '0';
                     document.getElementById('main-site').classList.add('revealed');
                     document.body.style.overflow = 'auto';
+
+                    // Initialize scroll animations once site is revealed
+                    reObserveElements();
+
                     setTimeout(() => document.getElementById('warp-container').remove(), 1000);
                 }, 200);
             }, 2600); // Durée du warp
@@ -589,6 +661,9 @@ npm run build
 
             // Scroll to top when switching views
             document.getElementById('main-site').scrollTo(0, 0);
+
+            // Reset and re-trigger scroll animations for the new view
+            reObserveElements();
         }
 
         function simulateDownload(btn) {
@@ -608,6 +683,31 @@ npm run build
                     btn.style.background = ""; btn.style.color = "";
                 }, 1000);
             }, 2000);
+        }
+
+        // --- INTERSECTION OBSERVER FOR SCROLL ANIMATIONS ---
+        const observerOptions = {
+            root: document.getElementById('main-site'),
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target); // Only animate once
+                }
+            });
+        }, observerOptions);
+
+        // Function to re-observe elements when switching tabs
+        function reObserveElements() {
+            const fadeElements = document.querySelectorAll('.fade-up');
+            fadeElements.forEach(el => {
+                el.classList.remove('visible'); // Reset
+                observer.observe(el); // Re-observe
+            });
         }
     </script>
 </body>
