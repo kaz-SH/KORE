@@ -239,101 +239,115 @@
 
         <main class="flex-1 container mx-auto px-6 py-12 max-w-5xl">
             
-            <!-- VUE ACCUEIL (Verbatim WEBSITE_CONTENT.md) -->
+            <!-- VUE ACCUEIL (Verbatim WEBSITE_CONTENT.md + Original Hero) -->
             <div id="home-view" class="content-section active markdown-content">
-                <h1 id="kore-engine-contenu-promotionnel">KORE Engine - Contenu Promotionnel</h1>
-                <p>Voici une description textuelle des arguments clés du logiciel, optimisée pour une intégration sur un site web vitrine.</p>
-                <hr>
-                <h2 id="-slogan-principal-hero-section-">🏆 Slogan Principal (Hero Section)</h2>
-                <p><strong>"Votre Serveur. Votre Puissance. Notre Nuage."</strong>
-                Jouez en multijoueur sur votre propre machine, sans contraintes, avec la sécurité d'un serveur dédié.</p>
-                <hr>
-                <h2 id="-pourquoi-choisir-kore-launcher-arguments-cl-s-">⚡ Pourquoi choisir KORE Launcher ? (Arguments Clés)</h2>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
-                    <div class="glass-card p-6">
-                        <h3 id="1-l-architecture-host-anywhere-">1. L'Architecture "Host Anywhere"</h3>
-                        <p>Oubliez les locations de serveurs onéreuses qui manquent de RAM. Avec KORE, <strong>votre PC devient le serveur</strong>. Utilisez toute la puissance de votre processeur Ryzen/Intel et vos 32Go de RAM pour héberger des modpacks lourds sans lag.</p>
-                        <ul>
-                        <li><strong>Le Concept :</strong> Le serveur tourne chez vous, la sauvegarde est synchronisée dans le Cloud.</li>
-                        <li><strong>Avantage :</strong> Performance maximale, gratuit (vous pouvez obtenir facilment un vps dédié au stockage chez les hébergeurs)</li>
-                        </ul>
+                <!-- ORIGINAL HERO SECTION -->
+                <div class="text-center max-w-4xl pt-12 mx-auto mb-20">
+                    <div class="logo-wrapper mb-12">
+                        <div class="lightning-container"><div class="photon-pulse" style="animation-duration: 1.5s;"></div></div>
+                        <div class="k-split" style="font-size: 10rem;">K</div>
                     </div>
-
-                    <div class="glass-card p-6">
-                        <h3 id="2-z-ro-configuration-r-seau-powered-by-playit-gg-">2. Zéro Configuration Réseau (Powered by Playit.gg)</h3>
-                        <p>Plus besoin d'ouvrir des ports dans votre box internet ou de dévoiler votre adresse IP personnelle.</p>
-                        <ul>
-                        <li><strong>Tunneling Sécurisé :</strong> KORE intègre nativement la technologie de tunneling.</li>
-                        <li><strong>Simple :</strong> Cliquez sur "Héberger", copiez le lien, jouez. Vos amis rejoignent instantanément.</li>
-                        </ul>
-                    </div>
-
-                    <div class="glass-card p-6">
-                        <h3 id="3-synchronisation-intelligente-s-curis-e">3. Synchronisation Intelligente &amp; Sécurisée</h3>
-                        <p>Ne perdez jamais votre progression.</p>
-                        <ul>
-                        <li><strong>Sync SFTP :</strong> Vos mondes sont automatiquement envoyés sur le serveur de stockage après chaque session.</li>
-                        <li><strong>Verrouillage de Session :</strong> Le launcher empêche deux joueurs de lancer le serveur en même temps pour éviter les conflits de sauvegarde.</li>
-                        </ul>
-                    </div>
-
-                    <div class="glass-card p-6">
-                        <h3 id="4-gestion-multi-aventures-multi-modpacks-">4. Gestion Multi-Aventures (Multi-Modpacks)</h3>
-                        <p>Pourquoi se limiter à un seul style de jeu ?</p>
-                        <ul>
-                        <li><strong>Instances Isolées :</strong> Basculez entre un serveur "Survie Vanilla", un serveur "Tech/Industriel" et un serveur "Magie" en un clic.</li>
-                        <li><strong>Mise à jour Auto :</strong> Les mods et configurations sont automatiquement mis à jour pour tous les joueurs à chaque lancement.</li>
-                        </ul>
-                    </div>
-
-                    <div class="glass-card p-6 md:col-span-2">
-                        <h3 id="5-administration-simplifi-e">5. Administration Simplifiée</h3>
-                        <p>Gérez votre communauté sans toucher à une ligne de commande Linux.</p>
-                        <ul>
-                        <li><strong>Panel Admin Intégré :</strong> Gérez les versions, ajoutez des mods, et restaurez des sauvegardes directement depuis l'interface du launcher.</li>
-                        <li><strong>Console Distante :</strong> Envoyez des commandes au serveur (OP, Gamemode, Kick) même si ce n'est pas vous qui hébergez la session actuelle.</li>
-                        </ul>
+                    <h1 class="text-6xl font-black tracking-tighter mb-6 uppercase leading-tight" style="font-size: 4rem !important; border:none; margin-top:0; letter-spacing: -0.05em;">
+                        LIGHTNING <span class="text-blue-500 italic">FAST</span><br>RUNTIME ENGINE.
+                    </h1>
+                    <p class="text-zinc-500 text-lg font-light mb-10 max-w-2xl mx-auto leading-relaxed" style="font-size: 1.125rem;">
+                        Moteur d'exécution ultra-basse latence conçu pour l'interconnexion massive. Performance brute pour architectures critiques.
+                    </p>
+                    <div class="flex gap-4 justify-center">
+                        <button onclick="simulateDownload(this)" class="btn-prime w-auto" style="width:auto; margin:0;">Télécharger le module</button>
+                        <button onclick="document.getElementById('promo-content').scrollIntoView({behavior: 'smooth'})" class="px-8 py-4 border border-zinc-800 rounded-xl text-xs font-mono uppercase tracking-widest hover:border-white transition-all">Specs_Techniques</button>
                     </div>
                 </div>
 
-                <hr>
-                <h2 id="-pour-qui-est-ce-fait-">🎯 Pour qui est-ce fait ?</h2>
+                <div id="promo-content">
+                    <h1 id="kore-engine-contenu-promotionnel">KORE Engine - Contenu Promotionnel</h1>
+                    <p>Voici une description textuelle des arguments clés du logiciel, optimisée pour une intégration sur un site web vitrine.</p>
+                    <hr>
+                    <h2 id="-slogan-principal-hero-section-">🏆 Slogan Principal (Hero Section)</h2>
+                    <p><strong>"Votre Serveur. Votre Puissance. Notre Nuage."</strong>
+                    Jouez en multijoueur sur votre propre machine, sans contraintes, avec la sécurité d'un serveur dédié.</p>
+                    <hr>
+                    <h2 id="-pourquoi-choisir-kore-launcher-arguments-cl-s-">⚡ Pourquoi choisir KORE Launcher ? (Arguments Clés)</h2>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
-                    <div class="glass-card p-6 border-l-4 border-blue-500">
-                        <h3 id="pour-les-joueurs">Pour les Joueurs</h3>
-                        <blockquote>
-                        <p>"Je veux juste jouer avec mes potes sur un gros modpack sans payer 20€/mois pour un serveur qui lag."
-                        -&gt; <strong>KORE</strong> est la solution gratuite et performante.</p>
-                        </blockquote>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+                        <div class="glass-card p-6">
+                            <h3 id="1-l-architecture-host-anywhere-">1. L'Architecture "Host Anywhere"</h3>
+                            <p>Oubliez les locations de serveurs onéreuses qui manquent de RAM. Avec KORE, <strong>votre PC devient le serveur</strong>. Utilisez toute la puissance de votre processeur Ryzen/Intel et vos 32Go de RAM pour héberger des modpacks lourds sans lag.</p>
+                            <ul>
+                            <li><strong>Le Concept :</strong> Le serveur tourne chez vous, la sauvegarde est synchronisée dans le Cloud.</li>
+                            <li><strong>Avantage :</strong> Performance maximale, gratuit (vous pouvez obtenir facilment un vps dédié au stockage chez les hébergeurs)</li>
+                            </ul>
+                        </div>
+
+                        <div class="glass-card p-6">
+                            <h3 id="2-z-ro-configuration-r-seau-powered-by-playit-gg-">2. Zéro Configuration Réseau (Powered by Playit.gg)</h3>
+                            <p>Plus besoin d'ouvrir des ports dans votre box internet ou de dévoiler votre adresse IP personnelle.</p>
+                            <ul>
+                            <li><strong>Tunneling Sécurisé :</strong> KORE intègre nativement la technologie de tunneling.</li>
+                            <li><strong>Simple :</strong> Cliquez sur "Héberger", copiez le lien, jouez. Vos amis rejoignent instantanément.</li>
+                            </ul>
+                        </div>
+
+                        <div class="glass-card p-6">
+                            <h3 id="3-synchronisation-intelligente-s-curis-e">3. Synchronisation Intelligente &amp; Sécurisée</h3>
+                            <p>Ne perdez jamais votre progression.</p>
+                            <ul>
+                            <li><strong>Sync SFTP :</strong> Vos mondes sont automatiquement envoyés sur le serveur de stockage après chaque session.</li>
+                            <li><strong>Verrouillage de Session :</strong> Le launcher empêche deux joueurs de lancer le serveur en même temps pour éviter les conflits de sauvegarde.</li>
+                            </ul>
+                        </div>
+
+                        <div class="glass-card p-6">
+                            <h3 id="4-gestion-multi-aventures-multi-modpacks-">4. Gestion Multi-Aventures (Multi-Modpacks)</h3>
+                            <p>Pourquoi se limiter à un seul style de jeu ?</p>
+                            <ul>
+                            <li><strong>Instances Isolées :</strong> Basculez entre un serveur "Survie Vanilla", un serveur "Tech/Industriel" et un serveur "Magie" en un clic.</li>
+                            <li><strong>Mise à jour Auto :</strong> Les mods et configurations sont automatiquement mis à jour pour tous les joueurs à chaque lancement.</li>
+                            </ul>
+                        </div>
+
+                        <div class="glass-card p-6 md:col-span-2">
+                            <h3 id="5-administration-simplifi-e">5. Administration Simplifiée</h3>
+                            <p>Gérez votre communauté sans toucher à une ligne de commande Linux.</p>
+                            <ul>
+                            <li><strong>Panel Admin Intégré :</strong> Gérez les versions, ajoutez des mods, et restaurez des sauvegardes directement depuis l'interface du launcher.</li>
+                            <li><strong>Console Distante :</strong> Envoyez des commandes au serveur (OP, Gamemode, Kick) même si ce n'est pas vous qui hébergez la session actuelle.</li>
+                            </ul>
+                        </div>
                     </div>
 
-                    <div class="glass-card p-6 border-l-4 border-zinc-500">
-                        <h3 id="pour-les-admin-de-communaut-s">Pour les Admin de Communautés</h3>
-                        <blockquote>
-                        <p>"J'en ai marre de devoir expliquer à chaque joueur comment installer Forge, copier les mods et mettre la bonne version de Java."
-                        -&gt; <strong>KORE</strong> automatise tout l'installation. Vous distribuez un fichier <code>config.json</code>, et c'est parti.</p>
-                        </blockquote>
-                    </div>
-                </div>
+                    <hr>
+                    <h2 id="-pour-qui-est-ce-fait-">🎯 Pour qui est-ce fait ?</h2>
 
-                <hr>
-                <h2 id="-sp-cifications-techniques">💻 Spécifications Techniques</h2>
-                <div class="glass-card p-8">
-                    <ul class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <li><strong>Moteur :</strong> Electron / Node.js</li>
-                    <li><strong>Compatibilité :</strong> Windows 10/11 (64 bits)</li>
-                    <li><strong>Sécurité :</strong> Chiffrement AES-256 des configurations, Transferts SSH/SFTP.</li>
-                    <li><strong>Design :</strong> Interface Glassmorphism moderne et intuitive.</li>
-                    </ul>
-                </div>
-                <hr>
-                <div class="glass-card p-8 flex flex-col items-center justify-center gap-6 mt-12 mb-8">
-                    <h3 class="text-2xl font-bold uppercase tracking-widest text-white m-0">Prêt à commencer ?</h3>
-                    <p class="text-center text-zinc-400 max-w-lg">Téléchargez le launcher et configurez votre serveur en moins de 5 minutes.</p>
-                    <button class="btn-prime w-full md:w-auto text-lg py-4 px-12" onclick="simulateDownload(this)">TÉLÉCHARGER MAINTENANT</button>
-                    <span class="text-[10px] text-zinc-600 font-mono tracking-widest">VERSION: STABLE_BUILD • WIN_X64</span>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+                        <div class="glass-card p-6 border-l-4 border-blue-500">
+                            <h3 id="pour-les-joueurs">Pour les Joueurs</h3>
+                            <blockquote>
+                            <p>"Je veux juste jouer avec mes potes sur un gros modpack sans payer 20€/mois pour un serveur qui lag."
+                            -&gt; <strong>KORE</strong> est la solution gratuite et performante.</p>
+                            </blockquote>
+                        </div>
+
+                        <div class="glass-card p-6 border-l-4 border-zinc-500">
+                            <h3 id="pour-les-admin-de-communaut-s">Pour les Admin de Communautés</h3>
+                            <blockquote>
+                            <p>"J'en ai marre de devoir expliquer à chaque joueur comment installer Forge, copier les mods et mettre la bonne version de Java."
+                            -&gt; <strong>KORE</strong> automatise tout l'installation. Vous distribuez un fichier <code>config.json</code>, et c'est parti.</p>
+                            </blockquote>
+                        </div>
+                    </div>
+
+                    <hr>
+                    <h2 id="-sp-cifications-techniques">💻 Spécifications Techniques</h2>
+                    <div class="glass-card p-8">
+                        <ul class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <li><strong>Moteur :</strong> Electron / Node.js</li>
+                        <li><strong>Compatibilité :</strong> Windows 10/11 (64 bits)</li>
+                        <li><strong>Sécurité :</strong> Chiffrement AES-256 des configurations, Transferts SSH/SFTP.</li>
+                        <li><strong>Design :</strong> Interface Glassmorphism moderne et intuitive.</li>
+                        </ul>
+                    </div>
                 </div>
             </div>
 
@@ -471,15 +485,6 @@ npm run build
                         </ul>
                     </div>
                 </div>
-                <hr>
-                <h2 id="-stack-technique">🏗️ Stack Technique</h2>
-                <ul>
-                <li><strong>Electron</strong> : Framework d'application bureau.</li>
-                <li><strong>Node.js</strong> : Backend local.</li>
-                <li><strong>SSH2 / SFTP</strong> : Protocole de transfert sécurisé.</li>
-                <li><strong>TailwindCSS</strong> : Design de l'interface.</li>
-                <li><strong>Glassmorphism</strong> : Style visuel.</li>
-                </ul>
             </div>
 
         </main>
