@@ -1,6 +1,8 @@
 (function () {
   'use strict';
 
+  document.documentElement.classList.add('js-ready');
+
   const lang = (document.documentElement.lang || 'fr').startsWith('en') ? 'en' : 'fr';
   const basePath = document.body.dataset.base || '';
 
@@ -8,24 +10,78 @@
     fr: {
       copy: 'Copier',
       copied: 'Copié',
-      searchPlaceholder: 'Rechercher dans la documentation…',
       searchEmpty: 'Aucun résultat pour cette recherche.',
-      searchAll: 'Rechercher par mot-clé (ex. Oracle, start.txt, Java, NeoForge, .kore).',
-      otherLang: 'EN',
-      navHint: 'Entrée pour ouvrir · Échap pour fermer',
-      close: 'Fermer'
+      searchAll: 'Essayez : Oracle, Java, start.txt, NeoForge, .kore, télécharger.',
+      otherLang: 'EN'
     },
     en: {
       copy: 'Copy',
       copied: 'Copied',
-      searchPlaceholder: 'Search documentation…',
       searchEmpty: 'No results found.',
-      searchAll: 'Try keywords like Oracle, start.txt, Java, NeoForge, .kore.',
-      otherLang: 'FR',
-      navHint: 'Enter to open · Esc to close',
-      close: 'Close'
+      searchAll: 'Try: Oracle, Java, start.txt, NeoForge, .kore, download.',
+      otherLang: 'FR'
     }
   }[lang];
+
+  /* ---------- Sticky topbar frosted state ---------- */
+  const syncScrollState = () => {
+    document.body.classList.toggle('scrolled', window.scrollY > 12);
+  };
+  syncScrollState();
+  window.addEventListener('scroll', syncScrollState, { passive: true });
+
+  /* ---------- One-shot section reveal ---------- */
+  const revealEls = Array.from(document.querySelectorAll('.reveal'));
+  if (revealEls.length > 0) {
+    if ('IntersectionObserver' in window) {
+      const revObs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              revObs.unobserve(entry.target);
+            }
+          });
+        },
+        { rootMargin: '0px 0px -8% 0px', threshold: 0.08 }
+      );
+      revealEls.forEach((el) => revObs.observe(el));
+    } else {
+      revealEls.forEach((el) => el.classList.add('is-visible'));
+    }
+  }
+
+  /* ---------- Interactive 7-tab App Showcase ---------- */
+  const showcaseTabs = Array.from(document.querySelectorAll('[data-showcase-tab]'));
+  const showcaseImg = document.getElementById('showcase-img');
+  const showcaseCaption = document.getElementById('showcase-caption');
+  const showcaseTrigger = document.getElementById('showcase-trigger');
+
+  if (showcaseTabs.length > 0 && showcaseImg) {
+    let switchTimer = null;
+    showcaseTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        if (tab.getAttribute('aria-selected') === 'true') return;
+        showcaseTabs.forEach((t) => t.setAttribute('aria-selected', 'false'));
+        tab.setAttribute('aria-selected', 'true');
+
+        const nextSrc = tab.dataset.imgSrc || '';
+        const nextAlt = tab.dataset.imgAlt || '';
+
+        window.clearTimeout(switchTimer);
+        showcaseImg.classList.add('is-switching');
+        switchTimer = window.setTimeout(() => {
+          showcaseImg.src = nextSrc;
+          showcaseImg.alt = nextAlt;
+          if (showcaseCaption) showcaseCaption.textContent = nextAlt;
+          if (showcaseTrigger) showcaseTrigger.setAttribute('aria-label', nextAlt);
+          const show = () => showcaseImg.classList.remove('is-switching');
+          if (showcaseImg.complete) show();
+          else showcaseImg.onload = show;
+        }, 160);
+      });
+    });
+  }
 
   /* ---------- Copy buttons on code blocks ---------- */
   document.querySelectorAll('.code-block').forEach((block) => {
@@ -153,7 +209,7 @@
           setActive(visible[0].target.id);
         }
       },
-      { rootMargin: '-72px 0px -65% 0px', threshold: [0, 1] }
+      { rootMargin: '-84px 0px -65% 0px', threshold: [0, 1] }
     );
     targets.forEach((t) => observer.observe(t));
   }
