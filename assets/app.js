@@ -20,10 +20,22 @@
       fwBtnOff: 'Simuler un blocage pare-feu',
       fwBtnOn: 'Blocage pare-feu actif — désactiver',
       fwPillPlay: 'Données détournées via le relais SSH',
-      fwPillSave: 'Sauvegarde directe · actif en jeu (1 ou 3)',
+      fwPillSave: 'Transfert direct · relais actif en jeu (étapes 2 ou 5)',
       relayIdle: 'Relais auto',
       relayActive: 'Relais SSH actif',
       phases: [
+        {
+          alexSub: 'Télécharge le monde',
+          alexDesc: 'Seuls les fichiers modifiés',
+          friendsSub: 'En attente',
+          friendsFwSub: 'En attente',
+          leaSub: 'En attente',
+          leaDesc: 'Pas besoin d’elle ce soir',
+          storageSub: 'Envoi vers Alex…',
+          storageFwSub: 'Envoi vers Alex…',
+          desc: '<strong>Étape 1 — Alex télécharge le monde :</strong> avant de démarrer, KORE récupère automatiquement la dernière sauvegarde depuis le stockage partagé. Seuls les fichiers modifiés sont téléchargés.',
+          descFw: '<strong>Étape 1 — Téléchargement (pare-feu simulé) :</strong> le téléchargement du monde depuis le stockage se fait directement comme d’habitude — le relais SSH prendra le relais dès que la partie commence (étape 2).'
+        },
         {
           alexSub: 'Hôte ce soir',
           alexDesc: 'Fait tourner la partie',
@@ -31,9 +43,9 @@
           friendsFwSub: 'Rejoignent via relais',
           leaSub: 'En attente',
           leaDesc: 'Pas besoin d’elle ce soir',
-          storageSub: 'Monde sync · Prêt',
+          storageSub: 'En veille · Prêt',
           storageFwSub: 'Relais SSH actif · 0 €',
-          desc: '<strong>Étape 1 — Alex héberge :</strong> Alex récupère la dernière sauvegarde et lance la partie. Les autres joueurs rejoignent en un clic — zéro port à ouvrir sur la box.',
+          desc: '<strong>Étape 2 — Alex héberge :</strong> le monde est à jour sur le PC d’Alex. Minecraft démarre et les autres amis rejoignent en un clic — zéro port à ouvrir sur la box.',
           descFw: '<strong>Pare-feu détecté chez Alex :</strong> sa box bloque la connexion directe. KORE bascule automatiquement sur le <strong>relais SSH</strong> du stockage partagé : tout le monde joue sans rien configurer.'
         },
         {
@@ -45,8 +57,20 @@
           leaDesc: 'Monde bientôt à jour',
           storageSub: 'Sauvegarde en cours…',
           storageFwSub: 'Sauvegarde en cours…',
-          desc: '<strong>Étape 2 — Alex sauvegarde :</strong> en fermant le serveur, seuls les fichiers qui ont vraiment changé partent vers le stockage partagé — <strong>seul le tout premier envoi est long.</strong>',
-          descFw: '<strong>Fin de partie (pare-feu simulé) :</strong> la sauvegarde passe directement vers le stockage partagé comme d’habitude — le relais SSH reprend dès la prochaine partie.'
+          desc: '<strong>Étape 3 — Alex sauvegarde :</strong> en fermant le serveur, seuls les fichiers qui ont vraiment changé partent vers le stockage partagé — <strong>seul le tout premier envoi est long.</strong>',
+          descFw: '<strong>Étape 3 — Sauvegarde (pare-feu simulé) :</strong> l’envoi passe directement vers le stockage partagé comme d’habitude — le relais SSH s’activera à nouveau à la prochaine partie.'
+        },
+        {
+          alexSub: 'PC éteint',
+          alexDesc: 'Alex n’a pas à être là !',
+          friendsSub: 'En attente',
+          friendsFwSub: 'En attente',
+          leaSub: 'Télécharge le monde',
+          leaDesc: 'Récupère les derniers progrès',
+          storageSub: 'Envoi vers Léa…',
+          storageFwSub: 'Envoi vers Léa…',
+          desc: '<strong>Étape 4 — Léa télécharge le monde :</strong> le lendemain, même si Alex est absent, Léa clique sur « Héberger ». KORE télécharge automatiquement la toute dernière version du monde.',
+          descFw: '<strong>Étape 4 — Téléchargement (pare-feu simulé) :</strong> le téléchargement vers le PC de Léa se fait directement — le relais SSH s’activera dès le lancement de la partie (étape 5).'
         },
         {
           alexSub: 'PC éteint',
@@ -55,9 +79,9 @@
           friendsFwSub: 'Rejoignent via relais',
           leaSub: 'Hôte aujourd’hui',
           leaDesc: 'Reprend le même monde',
-          storageSub: 'Monde sync · 0 €',
+          storageSub: 'En veille · 0 €',
           storageFwSub: 'Relais SSH actif · 0 €',
-          desc: '<strong>Étape 3 — Léa héberge :</strong> Alex dort ou travaille ? Pas grave. Léa récupère le monde à jour et lance la partie à sa place — contrairement à Essential.',
+          desc: '<strong>Étape 5 — Léa héberge :</strong> tout le monde reprend exactement là où Alex s’était arrêté — contrairement à Essential, aucun joueur n’est bloqué.',
           descFw: '<strong>Pare-feu détecté chez Léa :</strong> même si sa box bloque le direct, les données passent automatiquement par le <strong>relais SSH</strong> du stockage partagé — zéro réglage sur la box.'
         },
         {
@@ -69,8 +93,46 @@
           leaDesc: 'Renvoie les progrès',
           storageSub: 'Sauvegarde en cours…',
           storageFwSub: 'Sauvegarde en cours…',
-          desc: '<strong>Étape 4 — Léa sauvegarde :</strong> à son tour, ses modifs sont envoyées vers le stockage partagé. Le cycle est bouclé : Alex (ou n’importe qui) peut reprendre demain !',
-          descFw: '<strong>Fin de partie de Léa (pare-feu simulé) :</strong> ses progrès sont envoyés directement vers le stockage partagé — le relais SSH s’activera de nouveau à la prochaine session.'
+          desc: '<strong>Étape 6 — Léa sauvegarde :</strong> à son tour, ses modifs sont envoyées vers le stockage partagé. Le cycle est bouclé : Alex (ou n’importe qui) peut reprendre demain !',
+          descFw: '<strong>Étape 6 — Sauvegarde de Léa (pare-feu simulé) :</strong> ses progrès sont envoyés directement vers le stockage partagé — le relais SSH reprendra à la prochaine session.'
+        }
+      ],
+      modsPhases: [
+        {
+          adminSub: 'Envoi unique',
+          adminDesc: 'Ajoute / met à jour un mod',
+          storageSub: 'Réception modpack v1.5',
+          storageDesc: '1 seul envoi pour tout le monde',
+          p1Sub: 'Ancienne version locale',
+          p2Sub: 'Ancienne version locale',
+          p3Sub: 'Ancienne version locale',
+          verState: 'old',
+          verText: 'v1.4',
+          desc: '<strong>Étape 1 — L’admin envoie 1 seule fois :</strong> depuis le Panel Admin, il dépose un nouveau mod ou met à jour un fichier. Pas besoin de l’envoyer sur Discord ni à chaque joueur individuellement.'
+        },
+        {
+          adminSub: 'Rien de plus à faire',
+          adminDesc: 'Peut fermer le launcher',
+          storageSub: 'Distribution automatique',
+          storageDesc: 'Envoie uniquement la différence',
+          p1Sub: 'Mise à jour en cours…',
+          p2Sub: 'Mise à jour en cours…',
+          p3Sub: 'Mise à jour en cours…',
+          verState: 'sync',
+          verText: 'Synchro…',
+          desc: '<strong>Étape 2 — Synchro automatique au lancement :</strong> dès qu’un joueur ouvre KORE et clique sur « Jouer », le launcher compare ses fichiers et télécharge seulement les mods ajoutés ou modifiés.'
+        },
+        {
+          adminSub: 'Déployé pour tous',
+          adminDesc: '0 support technique',
+          storageSub: 'Référence unique · v1.5',
+          storageDesc: 'Empreintes vérifiées',
+          p1Sub: 'Prêt à jouer · 0 conflit',
+          p2Sub: 'Prêt à jouer · 0 conflit',
+          p3Sub: 'Prêt à jouer · 0 conflit',
+          verState: 'ok',
+          verText: 'v1.5 ✓',
+          desc: '<strong>Étape 3 — Tous sur la même version :</strong> Alex, Léa et Sam ont exactement les mêmes mods au fichier près. Fini les crashs « mod manquant » ou les erreurs de version incompatible.'
         }
       ]
     },
@@ -85,10 +147,22 @@
       fwBtnOff: 'Simulate firewall block',
       fwBtnOn: 'Firewall blocked — disable',
       fwPillPlay: 'Traffic routed via SSH relay',
-      fwPillSave: 'Direct save unaffected · active in play (1 or 3)',
+      fwPillSave: 'Direct transfer · relay active in play (steps 2 or 5)',
       relayIdle: 'Auto relay',
       relayActive: 'SSH relay active',
       phases: [
+        {
+          alexSub: 'Downloads world',
+          alexDesc: 'Changed files only',
+          friendsSub: 'Standby',
+          friendsFwSub: 'Standby',
+          leaSub: 'Standby',
+          leaDesc: 'Not needed tonight',
+          storageSub: 'Sending to Alex…',
+          storageFwSub: 'Sending to Alex…',
+          desc: '<strong>Step 1 — Alex downloads the world:</strong> before starting, KORE automatically pulls the latest save from shared storage. Only changed files are downloaded.',
+          descFw: '<strong>Step 1 — Download (firewall simulated):</strong> downloading the world runs directly as usual — the SSH relay takes over once the live game starts (step 2).'
+        },
         {
           alexSub: 'Hosts tonight',
           alexDesc: 'Runs the game session',
@@ -96,9 +170,9 @@
           friendsFwSub: 'Join via relay',
           leaSub: 'Standby',
           leaDesc: 'Not needed tonight',
-          storageSub: 'World synced · Ready',
+          storageSub: 'Idle · Ready',
           storageFwSub: 'SSH relay active · €0',
-          desc: '<strong>Step 1 — Alex hosts:</strong> Alex grabs the latest save and starts the session. Friends join in one click — zero router ports to open.',
+          desc: '<strong>Step 2 — Alex hosts:</strong> the world is up to date on Alex’s PC. Minecraft launches and friends join in one click — zero router ports to open.',
           descFw: '<strong>Firewall detected for Alex:</strong> their router blocks direct connections. KORE automatically falls back to the shared storage’s <strong>SSH relay</strong> — everyone plays with zero setup.'
         },
         {
@@ -110,8 +184,20 @@
           leaDesc: 'World updating soon',
           storageSub: 'Saving changes…',
           storageFwSub: 'Saving changes…',
-          desc: '<strong>Step 2 — Alex saves:</strong> when the session stops, only files that actually changed upload to shared storage — <strong>only the very first transfer is slow.</strong>',
-          descFw: '<strong>End of session (firewall simulated):</strong> saving uploads directly to shared storage as usual — the SSH relay takes over again on the next play session.'
+          desc: '<strong>Step 3 — Alex saves:</strong> when the session stops, only files that actually changed upload to shared storage — <strong>only the very first transfer is slow.</strong>',
+          descFw: '<strong>Step 3 — Saving (firewall simulated):</strong> saving uploads directly to shared storage as usual — the SSH relay takes over again on the next play session.'
+        },
+        {
+          alexSub: 'PC turned off',
+          alexDesc: 'No problem!',
+          friendsSub: 'Standby',
+          friendsFwSub: 'Standby',
+          leaSub: 'Downloads world',
+          leaDesc: 'Pulls latest progress',
+          storageSub: 'Sending to Lea…',
+          storageFwSub: 'Sending to Lea…',
+          desc: '<strong>Step 4 — Lea downloads the world:</strong> next day, even while Alex is away, Lea clicks “Host session”. KORE automatically downloads the very latest world version.',
+          descFw: '<strong>Step 4 — Download (firewall simulated):</strong> pulling the world to Lea’s PC runs directly — the SSH relay turns on once live play starts (step 5).'
         },
         {
           alexSub: 'PC turned off',
@@ -120,9 +206,9 @@
           friendsFwSub: 'Join via relay',
           leaSub: 'Hosts today',
           leaDesc: 'Loads the same world',
-          storageSub: 'World synced · €0',
+          storageSub: 'Idle · €0',
           storageFwSub: 'SSH relay active · €0',
-          desc: '<strong>Step 3 — Lea hosts:</strong> Alex away or offline? No problem. Lea pulls the latest world and hosts instead — unlike Essential.',
+          desc: '<strong>Step 5 — Lea hosts:</strong> everyone continues right where Alex left off — unlike Essential, nobody is locked out.',
           descFw: '<strong>Firewall detected for Lea:</strong> even if her router blocks direct play, traffic automatically detours through the shared storage’s <strong>SSH relay</strong> — zero port forwarding.'
         },
         {
@@ -134,8 +220,46 @@
           leaDesc: 'Uploads progress back',
           storageSub: 'Saving changes…',
           storageFwSub: 'Saving changes…',
-          desc: '<strong>Step 4 — Lea saves:</strong> Lea’s changes upload right back to shared storage, closing the loop so Alex (or anyone else) can pick up next time!',
-          descFw: '<strong>End of Lea’s session (firewall simulated):</strong> progress uploads directly to shared storage — the SSH relay resumes automatically on the next play session.'
+          desc: '<strong>Step 6 — Lea saves:</strong> Lea’s changes upload right back to shared storage, closing the loop so Alex (or anyone else) can pick up next time!',
+          descFw: '<strong>Step 6 — Lea saves (firewall simulated):</strong> progress uploads directly to shared storage — the SSH relay resumes automatically on the next play session.'
+        }
+      ],
+      modsPhases: [
+        {
+          adminSub: 'Single upload',
+          adminDesc: 'Adds / updates a mod',
+          storageSub: 'Receiving modpack v1.5',
+          storageDesc: '1 upload serves everyone',
+          p1Sub: 'Older local version',
+          p2Sub: 'Older local version',
+          p3Sub: 'Older local version',
+          verState: 'old',
+          verText: 'v1.4',
+          desc: '<strong>Step 1 — Admin uploads once:</strong> from the Admin Panel, they drop a new mod or update a file. No zipping mods on Discord or sending them to every friend individually.'
+        },
+        {
+          adminSub: 'Nothing else to do',
+          adminDesc: 'Can close the launcher',
+          storageSub: 'Auto-distributing',
+          storageDesc: 'Only sends the diff',
+          p1Sub: 'Updating mods…',
+          p2Sub: 'Updating mods…',
+          p3Sub: 'Updating mods…',
+          verState: 'sync',
+          verText: 'Syncing…',
+          desc: '<strong>Step 2 — Auto-sync on launch:</strong> whenever a player opens KORE and clicks “Play”, the launcher compares local files and downloads only added or updated mods.'
+        },
+        {
+          adminSub: 'Live for everyone',
+          adminDesc: 'Zero troubleshooting',
+          storageSub: 'Single source · v1.5',
+          storageDesc: 'Checksums verified',
+          p1Sub: 'Ready to play · 0 conflicts',
+          p2Sub: 'Ready to play · 0 conflicts',
+          p3Sub: 'Ready to play · 0 conflicts',
+          verState: 'ok',
+          verText: 'v1.5 ✓',
+          desc: '<strong>Step 3 — Everyone on the same version:</strong> Alex, Lea, and Sam run the exact same mod files down to the byte — zero “missing mod” or version-mismatch crashes.'
         }
       ]
     }
@@ -340,7 +464,14 @@
     }
   }
 
-  /* ---------- Autonomous closed 4-step Architecture Graph Loop + Firewall Toggle ---------- */
+  const PAUSE_ICON = '<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>';
+  const PLAY_ICON = '<polygon points="6 4 20 12 6 20 6 4"/>';
+  const setText = (id, val) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = val;
+  };
+
+  /* ---------- Autonomous closed 6-step Session Graph + Firewall Toggle ---------- */
   const archPanel = document.getElementById('arch-graph-panel');
   const archSteps = Array.from(document.querySelectorAll('[data-arch-step]'));
   const archDesc = document.getElementById('arch-phase-desc');
@@ -352,9 +483,7 @@
   const fwPill = document.getElementById('arch-fw-pill');
 
   if (archPanel && archSteps.length > 0) {
-    const LOOP_MS = 3800;
-    const PAUSE_ICON = '<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>';
-    const PLAY_ICON = '<polygon points="6 4 20 12 6 20 6 4"/>';
+    const LOOP_MS = 3600;
     archPanel.style.setProperty('--loop-ms', `${LOOP_MS}ms`);
 
     let fwOn = false;
@@ -363,11 +492,6 @@
     let startedAt = 0;
     let manualPaused = false;
     let timerId = null;
-
-    const setText = (id, val) => {
-      const el = document.getElementById(id);
-      if (el) el.textContent = val;
-    };
 
     const syncLoopBtn = () => {
       archPanel.classList.toggle('is-paused', manualPaused);
@@ -398,7 +522,7 @@
     const applyPhase = (rawIdx) => {
       curIdx = Math.max(0, Math.min(i18n.phases.length - 1, Number(rawIdx) || 0));
       const p = i18n.phases[curIdx];
-      const relayInUse = fwOn && (curIdx === 0 || curIdx === 2);
+      const relayInUse = fwOn && (curIdx === 1 || curIdx === 4);
 
       archPanel.dataset.phase = String(curIdx);
       archPanel.dataset.firewall = fwOn ? 'on' : 'off';
@@ -411,7 +535,6 @@
       });
 
       if (!manualPaused) {
-        // Force reflow so the bottom progress bar cleanly restarts from 0%
         void archPanel.offsetWidth;
         const activeBtn = archSteps.find((b) => Number(b.dataset.archStep) === curIdx);
         if (activeBtn) activeBtn.classList.add('is-ticking');
@@ -466,8 +589,8 @@
     if (fwBtn) {
       fwBtn.addEventListener('click', () => {
         fwOn = !fwOn;
-        if (fwOn && (curIdx === 1 || curIdx === 3)) {
-          curIdx = curIdx === 1 ? 2 : 0;
+        if (fwOn && curIdx !== 1 && curIdx !== 4) {
+          curIdx = curIdx <= 2 ? 1 : 4;
         }
         applyPhase(curIdx);
       });
@@ -487,6 +610,144 @@
 
     syncLoopBtn();
     applyPhase(0);
+  }
+
+  /* ---------- Autonomous 3-step Mods Synchronization Graph ---------- */
+  const modsPanel = document.getElementById('mods-graph-panel');
+  const modsSteps = Array.from(document.querySelectorAll('[data-mods-step]'));
+  const modsDesc = document.getElementById('mods-phase-desc');
+  const modsLoopBtn = document.getElementById('mods-loop-toggle');
+  const modsLoopLabel = document.getElementById('mods-loop-label');
+  const modsLoopIcon = document.getElementById('mods-loop-icon');
+
+  if (modsPanel && modsSteps.length > 0) {
+    const MODS_LOOP_MS = 3800;
+    modsPanel.style.setProperty('--loop-ms', `${MODS_LOOP_MS}ms`);
+
+    const VER_COLORS = {
+      old: { bg: '#261e0d', stroke: 'rgba(251,191,36,0.55)', text: '#fde68a' },
+      sync: { bg: '#0c1c29', stroke: 'rgba(56,189,248,0.6)', text: '#7dd3fc' },
+      ok: { bg: '#0c241d', stroke: 'rgba(52,211,153,0.65)', text: '#6ee7b7' }
+    };
+
+    let modsIdx = 0;
+    let modsRemaining = MODS_LOOP_MS;
+    let modsStartedAt = 0;
+    let modsPaused = false;
+    let modsTimerId = null;
+
+    const setVerBadge = (idx, state, label) => {
+      const rect = document.getElementById(`mg-p${idx}-ver-bg`);
+      const text = document.getElementById(`mg-p${idx}-ver`);
+      const c = VER_COLORS[state] || VER_COLORS.old;
+      if (rect) {
+        rect.setAttribute('fill', c.bg);
+        rect.setAttribute('stroke', c.stroke);
+      }
+      if (text) {
+        text.setAttribute('fill', c.text);
+        text.textContent = label;
+      }
+    };
+
+    const syncModsLoopBtn = () => {
+      modsPanel.classList.toggle('is-paused', modsPaused);
+      if (modsLoopBtn) {
+        modsLoopBtn.classList.toggle('is-paused', modsPaused);
+        modsLoopBtn.setAttribute('aria-pressed', String(modsPaused));
+      }
+      if (modsLoopLabel) modsLoopLabel.textContent = modsPaused ? i18n.loopPlay : i18n.loopPause;
+      if (modsLoopIcon) modsLoopIcon.innerHTML = modsPaused ? PLAY_ICON : PAUSE_ICON;
+    };
+
+    const clearModsTimer = () => {
+      if (modsTimerId !== null) {
+        window.clearTimeout(modsTimerId);
+        modsTimerId = null;
+      }
+    };
+
+    const scheduleModsNext = () => {
+      clearModsTimer();
+      if (modsPaused || document.hidden) return;
+      modsStartedAt = performance.now();
+      modsTimerId = window.setTimeout(() => {
+        applyModsPhase((modsIdx + 1) % i18n.modsPhases.length);
+      }, modsRemaining);
+    };
+
+    const applyModsPhase = (rawIdx) => {
+      modsIdx = Math.max(0, Math.min(i18n.modsPhases.length - 1, Number(rawIdx) || 0));
+      const p = i18n.modsPhases[modsIdx];
+
+      modsPanel.dataset.modsPhase = String(modsIdx);
+
+      modsSteps.forEach((btn) => {
+        btn.classList.remove('is-ticking');
+        const active = Number(btn.dataset.modsStep) === modsIdx;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-pressed', String(active));
+      });
+
+      if (!modsPaused) {
+        void modsPanel.offsetWidth;
+        const activeBtn = modsSteps.find((b) => Number(b.dataset.modsStep) === modsIdx);
+        if (activeBtn) activeBtn.classList.add('is-ticking');
+      }
+
+      setText('mg-admin-sub', p.adminSub);
+      setText('mg-admin-desc', p.adminDesc);
+      setText('mg-storage-sub', p.storageSub);
+      setText('mg-storage-desc', p.storageDesc);
+      setText('mg-p1-sub', p.p1Sub);
+      setText('mg-p2-sub', p.p2Sub);
+      setText('mg-p3-sub', p.p3Sub);
+      setVerBadge(1, p.verState, p.verText);
+      setVerBadge(2, p.verState, p.verText);
+      setVerBadge(3, p.verState, p.verText);
+      if (modsDesc) modsDesc.innerHTML = p.desc;
+
+      modsRemaining = MODS_LOOP_MS;
+      modsStartedAt = 0;
+      scheduleModsNext();
+    };
+
+    modsSteps.forEach((btn) => btn.addEventListener('click', () => applyModsPhase(btn.dataset.modsStep)));
+
+    if (modsLoopBtn) {
+      modsLoopBtn.addEventListener('click', () => {
+        modsPaused = !modsPaused;
+        if (modsPaused) {
+          if (modsStartedAt) modsRemaining = Math.max(250, modsRemaining - (performance.now() - modsStartedAt));
+          clearModsTimer();
+          modsStartedAt = 0;
+          syncModsLoopBtn();
+        } else {
+          syncModsLoopBtn();
+          const activeBtn = modsSteps.find((b) => Number(b.dataset.modsStep) === modsIdx);
+          if (activeBtn && !activeBtn.classList.contains('is-ticking')) {
+            void modsPanel.offsetWidth;
+            activeBtn.classList.add('is-ticking');
+          }
+          scheduleModsNext();
+        }
+      });
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        if (modsStartedAt && !modsPaused) {
+          modsRemaining = Math.max(250, modsRemaining - (performance.now() - modsStartedAt));
+          modsStartedAt = 0;
+        }
+        clearModsTimer();
+      } else if (!modsPaused) {
+        scheduleModsNext();
+      }
+    });
+
+    syncModsLoopBtn();
+    applyModsPhase(0);
   }
 
   /* ---------- Live Embedded Launcher Demo quick-jump pills ---------- */
