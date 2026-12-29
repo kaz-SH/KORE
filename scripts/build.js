@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 /**
  * KORE Launcher — Zero-dependency static site generator for GitHub Pages.
- * Minimalist obsidian design inspired by h1ve.online with animated hero backdrop,
- * auto-looping 3-step architecture graph + SSH relay firewall simulation,
- * punchy micro-interactions, real KORE UI live demo, and GitHub Releases download page.
+ * Minimalist obsidian design inspired by h1ve.online with interactive 3D hero logo,
+ * mouse-reactive ambient FX, autonomous closed 4-step architecture graph + SSH relay
+ * firewall simulation, punchy micro-interactions, real KORE UI live demo, and GitHub Releases download page.
  * Reads Markdown sources from ./content/ and emits HTML into ./, ./docs/, ./en/, ./en/docs/,
  * plus ./assets/search-index.js.
  */
@@ -227,6 +227,8 @@ const EXTERNAL_ICON =
   '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>';
 const SHIELD_ICON =
   '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="9" y1="9" x2="15" y2="15"/><line x1="15" y1="9" x2="9" y2="15"/></svg>';
+const PAUSE_ICON =
+  '<svg id="arch-loop-icon" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>';
 
 /* ==================== HELPERS ==================== */
 
@@ -1000,7 +1002,7 @@ function renderArchGraph(isFr) {
             </div>
           </div>
 
-          <svg class="arch-graph-svg" viewBox="0 0 960 310" fill="none" role="img" aria-label="${isFr ? 'Graphe animé en boucle montrant le passage de relais entre Alex et Léa et le basculement automatique sur le relais SSH en cas de blocage pare-feu' : 'Looping animated graph showing Alex and Lea taking turns hosting and automatic SSH relay fallback when blocked by a firewall'}">
+          <svg class="arch-graph-svg" viewBox="0 0 960 310" fill="none" role="img" aria-label="${isFr ? 'Graphe animé en boucle fermée en 4 étapes montrant le passage de relais entre Alex et Léa et le basculement automatique sur le relais SSH en cas de blocage pare-feu' : 'Closed 4-step looping animated graph showing Alex and Lea taking turns hosting and automatic SSH relay fallback when blocked by a firewall'}">
             <defs>
               <filter id="ag-glow" x="-40%" y="-40%" width="180%" height="180%">
                 <feGaussianBlur stdDeviation="3" result="b"/>
@@ -1054,6 +1056,16 @@ function renderArchGraph(isFr) {
               <text x="193" y="204" text-anchor="middle" fill="#c7d2fe" font-family="Geist Mono, monospace" font-size="10.5">${isFr ? 'Sauvegarde auto' : 'Auto save'}</text>
             </g>
 
+            <g class="ag-edge" data-edge="storage-alex">
+              <path id="ag-storage-alex" d="M 348 236 Q 168 236 148 126" stroke="rgba(129,140,248,0.45)" stroke-width="2.2"/>
+              <path d="M 348 236 Q 168 236 148 126" stroke="#818cf8" stroke-width="2.2" class="graph-edge-flow slow"/>
+              <circle r="4.5" fill="#c7d2fe" filter="url(#ag-glow)">
+                <animateMotion dur="2.5s" repeatCount="indefinite"><mpath href="#ag-storage-alex"/></animateMotion>
+              </circle>
+              <rect x="122" y="188" width="136" height="24" rx="12" fill="#0d121f" stroke="rgba(129,140,248,0.42)"/>
+              <text x="190" y="204" text-anchor="middle" fill="#c7d2fe" font-family="Geist Mono, monospace" font-size="10.5">${isFr ? 'Monde à jour' : 'World synced'}</text>
+            </g>
+
             <g class="ag-edge" data-edge="storage-lea">
               <path id="ag-storage-lea" d="M 612 236 Q 792 236 812 126" stroke="rgba(129,140,248,0.45)" stroke-width="2.2"/>
               <path d="M 612 236 Q 792 236 812 126" stroke="#818cf8" stroke-width="2.2" class="graph-edge-flow slow"/>
@@ -1062,6 +1074,16 @@ function renderArchGraph(isFr) {
               </circle>
               <rect x="698" y="188" width="136" height="24" rx="12" fill="#0d121f" stroke="rgba(129,140,248,0.42)"/>
               <text x="766" y="204" text-anchor="middle" fill="#c7d2fe" font-family="Geist Mono, monospace" font-size="10.5">${isFr ? 'Monde à jour' : 'World synced'}</text>
+            </g>
+
+            <g class="ag-edge" data-edge="lea-save">
+              <path id="ag-lea-save" d="M 812 126 Q 792 236 612 236" stroke="rgba(129,140,248,0.45)" stroke-width="2.2"/>
+              <path d="M 812 126 Q 792 236 612 236" stroke="#818cf8" stroke-width="2.2" class="graph-edge-flow slow"/>
+              <circle r="4.5" fill="#818cf8" filter="url(#ag-glow)">
+                <animateMotion dur="2.5s" repeatCount="indefinite"><mpath href="#ag-lea-save"/></animateMotion>
+              </circle>
+              <rect x="692" y="188" width="142" height="24" rx="12" fill="#0d121f" stroke="rgba(129,140,248,0.42)"/>
+              <text x="763" y="204" text-anchor="middle" fill="#c7d2fe" font-family="Geist Mono, monospace" font-size="10.5">${isFr ? 'Sauvegarde auto' : 'Auto save'}</text>
             </g>
 
             <g class="ag-edge" data-edge="fw-alex-relay">
@@ -1122,24 +1144,29 @@ function renderArchGraph(isFr) {
               <rect class="node-box" x="348" y="194" width="264" height="94" rx="18" fill="#151b2e" stroke="rgba(129,140,248,0.65)" stroke-width="1.6"/>
               <text x="480" y="224" text-anchor="middle" fill="#f4f6f8" font-family="Geist, sans-serif" font-size="15.5" font-weight="600">${isFr ? 'Stockage partagé (0 €)' : 'Shared storage (€0)'}</text>
               <text x="480" y="246" text-anchor="middle" fill="#6ee7b7" font-family="Geist Mono, monospace" font-size="11">${isFr ? 'Oracle gratuit · ou votre serveur' : 'Free Oracle · or your own server'}</text>
-              <text id="ag-storage-sub" x="480" y="268" text-anchor="middle" fill="#a2abb8" font-family="Geist, sans-serif" font-size="11.5">${isFr ? 'En veille · Prêt' : 'Idle · Ready'}</text>
+              <text id="ag-storage-sub" x="480" y="268" text-anchor="middle" fill="#a2abb8" font-family="Geist, sans-serif" font-size="11.5">${isFr ? 'Monde sync · Prêt' : 'World synced · Ready'}</text>
             </g>
           </svg>
 
           <div class="arch-slider-box">
             <div class="arch-slider-steps" role="group" aria-label="${isFr ? 'Étapes d’une session KORE' : 'KORE session steps'}">
-              <button type="button" class="arch-step-btn active" data-arch-step="0" aria-pressed="true">${isFr ? '1. Alex héberge ce soir' : '1. Alex hosts tonight'}</button>
-              <button type="button" class="arch-step-btn" data-arch-step="1" aria-pressed="false">${isFr ? '2. Sauvegarde auto' : '2. Auto save'}</button>
-              <button type="button" class="arch-step-btn" data-arch-step="2" aria-pressed="false">${isFr ? '3. Léa reprend demain' : '3. Lea hosts tomorrow'}</button>
+              <button type="button" class="arch-step-btn active" data-arch-step="0" aria-pressed="true">${isFr ? '1. Alex héberge' : '1. Alex hosts'}</button>
+              <button type="button" class="arch-step-btn" data-arch-step="1" aria-pressed="false">${isFr ? '2. Alex sauvegarde' : '2. Alex saves'}</button>
+              <button type="button" class="arch-step-btn" data-arch-step="2" aria-pressed="false">${isFr ? '3. Léa héberge' : '3. Lea hosts'}</button>
+              <button type="button" class="arch-step-btn" data-arch-step="3" aria-pressed="false">${isFr ? '4. Léa sauvegarde' : '4. Lea saves'}</button>
             </div>
             <div class="arch-slider-footer">
+              <button type="button" id="arch-loop-toggle" class="arch-loop-toggle" aria-pressed="false">
+                ${PAUSE_ICON}
+                <span id="arch-loop-label">Pause</span>
+              </button>
               <button type="button" id="arch-fw-toggle" class="arch-fw-toggle" aria-pressed="false">
                 ${SHIELD_ICON}
                 <span id="arch-fw-label">${isFr ? 'Simuler un blocage pare-feu' : 'Simulate firewall block'}</span>
               </button>
               <span id="arch-fw-pill" class="arch-fw-pill" hidden></span>
             </div>
-            <p class="arch-graph-note" id="arch-phase-desc">${isFr ? '<strong>Ce soir :</strong> Alex clique sur « Héberger ». Son PC fait tourner Minecraft et les autres amis rejoignent en un clic — zéro port à ouvrir sur la box.' : '<strong>Tonight:</strong> Alex clicks “Host session”. Their PC runs Minecraft and friends join in one click — zero router ports to open.'}</p>
+            <p class="arch-graph-note" id="arch-phase-desc">${isFr ? '<strong>Étape 1 — Alex héberge :</strong> Alex récupère la dernière sauvegarde et lance la partie. Les autres joueurs rejoignent en un clic — zéro port à ouvrir sur la box.' : '<strong>Step 1 — Alex hosts:</strong> Alex grabs the latest save and starts the session. Friends join in one click — zero router ports to open.'}</p>
           </div>
         </div>`;
 }
@@ -1160,6 +1187,7 @@ function renderLanding(lang) {
     <section class="hero-x">
       <div class="hero-fx" aria-hidden="true">
         <div class="hero-grid-bg"></div>
+        <div class="hero-cursor-glow"></div>
         <div class="hero-orb hero-orb-1"></div>
         <div class="hero-orb hero-orb-2"></div>
         <div class="hero-orbit"></div>
@@ -1170,6 +1198,14 @@ function renderLanding(lang) {
       </div>
       <div class="wrap">
         <div class="hero-x-center">
+          <div class="hero-logo-stage" id="hero-logo-stage">
+            <div class="hero-logo-aura" aria-hidden="true"></div>
+            <div class="hero-logo-ring" aria-hidden="true"></div>
+            <div class="hero-logo-ring ring-2" aria-hidden="true"></div>
+            <button type="button" class="hero-logo-card" id="hero-logo-card" aria-label="${isFr ? 'Animer le logo KORE Launcher' : 'Animate KORE Launcher logo'}" title="${isFr ? 'Cliquer pour pulser' : 'Click to pulse'}">
+              <span class="hero-logo-k" aria-hidden="true">K</span>
+            </button>
+          </div>
           <div class="pill-row">
             <span class="mono-pill accent"><span class="pill-live-dot" aria-hidden="true"></span>${isFr ? '0 €/mois · Gratuit' : '€0/month · Free'}</span>
             <span class="mono-pill indigo">${isFr ? 'Sans hôte fixe' : 'Anyone can host'}</span>
