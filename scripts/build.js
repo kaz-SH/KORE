@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /**
  * KORE Launcher — Zero-dependency static site generator for GitHub Pages.
- * Minimalist obsidian design inspired by h1ve.online with logo/hero/pipeline animations.
+ * Minimalist obsidian design inspired by h1ve.online with logo/hero/pipeline animations,
+ * live interactive launcher demo, and automatic latest .exe release download resolver.
  * Reads Markdown sources from ./content/ and emits HTML into ./, ./docs/, ./en/, ./en/docs/,
  * plus ./assets/search-index.js.
  */
@@ -745,9 +746,9 @@ function renderFooter(lang, outFile, altOut) {
             <span class="brand-mark" aria-hidden="true"><span class="brand-k">K</span></span>
             <span class="brand-label">KORE.</span>
           </a>
-          <p class="footer-sig">${isFr ? 'Votre PC, le serveur.' : 'Your PC, the server.'}</p>
-          <div class="footer-tag">${isFr ? 'Host Anywhere · 0 €/mois · Open source' : 'Host Anywhere · €0/month · Open source'}</div>
-          <p class="footer-desc">${isFr ? 'Un launcher Minecraft moddé pensé pour jouer entre amis, sans location de serveur 24/7 ni configuration complexe.' : 'A modded Minecraft launcher built for playing with friends without renting a 24/7 server or dealing with complex setup.'}</p>
+          <p class="footer-sig">${isFr ? 'Votre monde, sans hôte fixe.' : 'Your world, anyone can host.'}</p>
+          <div class="footer-tag">Host Anywhere · Raspberry Pi / VPS / Oracle · Open source</div>
+          <p class="footer-desc">${isFr ? 'Un launcher Minecraft moddé pensé pour jouer entre amis, sans location de serveur 24/7 ni hôte obligé de rester en ligne.' : 'A modded Minecraft launcher built for playing with friends without renting a 24/7 server or keeping one host locked online.'}</p>
         </div>
         <div class="footer-cols">
           <div class="footer-col">
@@ -895,7 +896,7 @@ function renderDownload(lang) {
           <span class="mono-pill accent">${isFr ? '100 % open source' : '100% open source'}</span>
         </div>
         <h1>${isFr ? 'Télécharger' : 'Download'} <span class="grad">KORE Launcher.</span></h1>
-        <p>${isFr ? 'Installez Java 21 LTS puis le dernier exécutable officiel du launcher. Aucun compte payant, aucune dépendance cachée.' : 'Install Java 21 LTS, then grab the latest official launcher installer. No paid account, no hidden dependencies.'}</p>
+        <p>${isFr ? 'Installez Java 21 LTS puis lancez le téléchargement direct du dernier fichier <code>.exe</code> officiel — mis à jour automatiquement à chaque nouvelle release GitHub.' : 'Install Java 21 LTS, then start a direct download of the latest official <code>.exe</code> — automatically updated on every new GitHub Release.'}</p>
       </section>
 
       <section class="download-grid">
@@ -905,16 +906,17 @@ function renderDownload(lang) {
             <span class="mono-pill indigo">${isFr ? 'Recommandé' : 'Recommended'}</span>
           </div>
           <h2>KORE Launcher</h2>
-          <p>${isFr ? 'Installateur Windows officiel (<code>KORE-Setup-X.X.X.exe</code>) distribué directement via GitHub Releases.' : 'Official Windows installer (<code>KORE-Setup-X.X.X.exe</code>) distributed directly via GitHub Releases.'}</p>
+          <p>${isFr ? 'Installateur Windows officiel (<code>KORE-Setup-X.X.X.exe</code>) résolu automatiquement depuis la dernière release GitHub pour un téléchargement direct, sans stocker de gros binaire dans le dépôt du site.' : 'Official Windows installer (<code>KORE-Setup-X.X.X.exe</code>) resolved automatically from the latest GitHub Release for instant direct download without bloating the website repo with large binaries.'}</p>
           <ul>
             <li>${isFr ? '<strong>Compatible Windows 10 et 11</strong> (64 bits).' : '<strong>Supports Windows 10 and 11</strong> (64-bit).'}</li>
-            <li>${isFr ? '<strong>Mises à jour automatiques</strong> proposées dans le launcher dès qu’une nouvelle version est publiée.' : '<strong>Automatic updates</strong> prompted inside the launcher whenever a new release ships.'}</li>
+            <li>${isFr ? '<strong>Toujours à jour</strong> : le lien pointe vers le dernier <code>.exe</code> publié dès qu’une release sort.' : '<strong>Always up to date</strong>: automatically points to the latest published <code>.exe</code>.'}</li>
             <li>${isFr ? '<strong>Sécurisé par défaut</strong> : coffre Windows DPAPI et connexion SSH par clé Ed25519.' : '<strong>Secure by default</strong>: Windows DPAPI vault and Ed25519 SSH-key authentication.'}</li>
           </ul>
           <div class="download-card-actions">
-            <a class="btn btn-primary" href="${RELEASES_URL}" target="_blank" rel="noopener noreferrer">${DOWNLOAD_ICON}${isFr ? 'Télécharger la dernière release' : 'Download latest release'}</a>
+            <a class="btn btn-primary" data-latest-release-dl href="${RELEASES_URL}" target="_blank" rel="noopener noreferrer">${DOWNLOAD_ICON}${isFr ? 'Télécharger le launcher (.exe)' : 'Download launcher (.exe)'}</a>
             <a class="btn btn-ghost" href="${docsBase}${isFr ? 'installation-utilisateur.html' : 'user-installation.html'}">${isFr ? 'Guide joueur' : 'Player Guide'}</a>
           </div>
+          <p class="dl-meta" id="latest-dl-meta" hidden></p>
         </div>
 
         <div class="download-card oracle">
@@ -944,7 +946,7 @@ function renderDownload(lang) {
         <div class="step-mini">
           <div class="step-mini-num">${isFr ? 'ÉTAPE 02' : 'STEP 02'}</div>
           <h3>${isFr ? 'Installer KORE Launcher' : 'Install KORE Launcher'}</h3>
-          <p>${isFr ? `Exécutez <code>KORE-Setup-X.X.X.exe</code> fourni par votre administrateur ou depuis les <a href="${RELEASES_URL}" target="_blank" rel="noopener noreferrer">Releases GitHub</a>.` : `Run <code>KORE-Setup-X.X.X.exe</code> provided by your administrator or from <a href="${RELEASES_URL}" target="_blank" rel="noopener noreferrer">GitHub Releases</a>.`}</p>
+          <p>${isFr ? `Exécutez le fichier <code>KORE-Setup-X.X.X.exe</code> téléchargé ci-dessus (ou fourni par votre administrateur) — le lien se met à jour tout seul via <a href="${RELEASES_URL}" target="_blank" rel="noopener noreferrer">GitHub Releases</a>.` : `Run <code>KORE-Setup-X.X.X.exe</code> downloaded above (or provided by your admin) — the link updates automatically from <a href="${RELEASES_URL}" target="_blank" rel="noopener noreferrer">GitHub Releases</a>.`}</p>
         </div>
         <div class="step-mini">
           <div class="step-mini-num">${isFr ? 'ÉTAPE 03' : 'STEP 03'}</div>
@@ -969,8 +971,8 @@ function renderDownload(lang) {
     lang,
     title: isFr ? 'Télécharger — KORE Launcher' : 'Download — KORE Launcher',
     description: isFr
-      ? 'Téléchargez KORE Launcher pour Windows 10/11 et Java 21 LTS (Oracle). 100 % gratuit et open source.'
-      : 'Download KORE Launcher for Windows 10/11 and Oracle Java 21 LTS. 100% free and open source.',
+      ? 'Téléchargez directement le dernier installateur .exe de KORE Launcher pour Windows 10/11 et Java 21 LTS (Oracle). 100 % gratuit et open source.'
+      : 'Directly download the latest official KORE Launcher .exe installer for Windows 10/11 and Oracle Java 21 LTS. 100% free and open source.',
     outFile,
     altOut,
     activeNav: 'download',
@@ -990,33 +992,9 @@ function renderLanding(lang) {
   const p = relPrefix(outFile);
   const docsBase = isFr ? `${p}docs/` : `${p}en/docs/`;
   const dlUrl = isFr ? `${p}download.html` : `${p}en/download.html`;
-
-  const tabs = isFr
-    ? [
-        ['accueil-launcher.png', 'Accueil', 'Accueil — sélection du modpack, statut session et lancement'],
-        ['hebergement-serveur.png', 'Serveur hôte', 'Serveur hôte — verrouillage, lancement local et sauvegarde différentielle'],
-        ['admin-mods.png', 'Mods', 'Panel Admin — ajout et suppression de mods client et serveur'],
-        ['admin-sauvegardes.png', 'Sauvegardes', 'Panel Admin — sauvegardes versionnées et rollback en un clic'],
-        ['admin-config.png', 'Config', 'Panel Admin — éditeur server.properties intégré'],
-        ['admin-securite.png', 'Sécurité', 'Panel Admin — mot de passe, export .kore, maintenance et relais SSH'],
-        ['admin-console.png', 'Console', 'Panel Admin — console temps réel et espace disque VM']
-      ]
-    : [
-        ['accueil-launcher.png', 'Home', 'Home — modpack selector, session status, and play button'],
-        ['hebergement-serveur.png', 'Host', 'Host tab — lock, local server start, and differential save sync'],
-        ['admin-mods.png', 'Mods', 'Admin Panel — add and remove client and server mods'],
-        ['admin-sauvegardes.png', 'Saves', 'Admin Panel — versioned saves and one-click rollback'],
-        ['admin-config.png', 'Config', 'Admin Panel — built-in server.properties editor'],
-        ['admin-securite.png', 'Security', 'Admin Panel — password, .kore export, maintenance, and SSH relay'],
-        ['admin-console.png', 'Console', 'Admin Panel — live console and VM disk space']
-      ];
-
-  const tabsHtml = tabs
-    .map(
-      ([file, label, alt], i) =>
-        `<button type="button" class="app-tab" role="tab" aria-selected="${i === 0}" data-showcase-tab data-img-src="${p}assets/images/${file}" data-img-alt="${escapeHtml(alt)}">${escapeHtml(label)}</button>`
-    )
-    .join('\n            ');
+  const demoId = isFr ? 'apercu' : 'overview';
+  const startId = isFr ? 'demarrer' : 'start';
+  const demoSrc = isFr ? 'demo/launcher.html' : '../demo/launcher.html?lang=en';
 
   const bodyContent = `
   <main>
@@ -1026,19 +1004,21 @@ function renderLanding(lang) {
           <div class="hero-x-copy">
             <div class="pill-row">
               <span class="mono-pill indigo">Host Anywhere</span>
-              <span class="mono-pill">${isFr ? '0 €/mois' : '€0/month'}</span>
+              <span class="mono-pill">Raspberry Pi · VPS · Oracle</span>
               <span class="mono-pill accent">${isFr ? '100 % open source' : '100% open source'}</span>
             </div>
-            <h1 class="hx-title">${isFr ? 'Votre PC,<span class="grad">le serveur.</span>' : 'Your PC,<span class="grad">the server.</span>'}</h1>
-            <p class="hx-lead">${isFr ? 'Jouez à Minecraft moddé entre amis <strong>sans louer de serveur 24/7</strong>. Chacun héberge à tour de rôle ; mods, versions et sauvegardes se synchronisent en différentiel sur une VM gratuite <strong>Oracle Cloud Always Free</strong>.' : 'Play modded Minecraft with friends <strong>without renting a 24/7 server</strong>. Take turns hosting on your own PC while mods, versions, and saves sync differentially over a free <strong>Oracle Cloud Always Free</strong> VM.'}</p>
+            <h1 class="hx-title">${isFr ? 'Votre monde,<span class="grad">sans hôte fixe.</span>' : 'Your world,<span class="grad">anyone can host.</span>'}</h1>
+            <p class="hx-lead">${isFr
+              ? 'Contrairement à des mods comme <strong>Essential</strong> où le créateur du monde doit toujours rester connecté, ici <strong>n’importe quel ami peut lancer la partie à tour de rôle</strong>. Le monde et les mods se synchronisent automatiquement sur un minuscule stockage partagé.'
+              : 'Unlike mods such as <strong>Essential</strong> where the world owner must always stay online, here <strong>any friend can launch and host the session in turns</strong>. Your world and mods sync automatically over tiny shared storage.'}</p>
             <div class="hx-actions">
-              <a class="btn btn-primary btn-lg" href="${dlUrl}">${DOWNLOAD_ICON}${isFr ? 'Télécharger' : 'Download'}</a>
-              <a class="btn btn-ghost btn-lg" href="${docsBase}${isFr ? 'installation-administrateur.html' : 'admin-installation.html'}">${isFr ? 'Installer le serveur (0 €)' : 'Set up the server (€0)'}</a>
+              <a class="btn btn-primary btn-lg" href="#architecture">${isFr ? 'Comment ça marche' : 'How it works'}</a>
+              <a class="btn btn-ghost btn-lg" href="#${demoId}">${isFr ? 'Tester la démo' : 'Try live demo'}</a>
             </div>
             <div class="hx-meta">
-              <span>${CHECK_ICON}Windows 10/11</span>
-              <span>${CHECK_ICON}SFTP Ed25519</span>
-              <span>${CHECK_ICON}${isFr ? 'Zéro WinSCP' : 'Zero WinSCP'}</span>
+              <span>${CHECK_ICON}${isFr ? 'Aucun hôte bloqué' : 'No locked host'}</span>
+              <span>${CHECK_ICON}${isFr ? '~10 Mo RAM côté stockage' : '~10 MB RAM on storage'}</span>
+              <span>${CHECK_ICON}${isFr ? 'Zéro serveur 24/7 à louer' : 'Zero 24/7 server rental'}</span>
             </div>
           </div>
 
@@ -1074,33 +1054,10 @@ function renderLanding(lang) {
           </div>
         </div>
       </div>
-      <a class="hero-scroll-cue" href="#${isFr ? 'apercu' : 'overview'}">
+      <a class="hero-scroll-cue" href="#architecture">
         <span>${isFr ? 'Défiler' : 'Scroll'}</span>
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
       </a>
-    </section>
-
-    <hr class="x-divider">
-
-    <section class="x-section reveal" id="${isFr ? 'apercu' : 'overview'}">
-      <div class="wrap">
-        <div class="x-head">
-          <span class="x-eyebrow">Interface</span>
-          <h2 class="x-title">${isFr ? 'Tout dans <span class="grad">le launcher.</span>' : 'Everything in <span class="grad">one launcher.</span>'}</h2>
-          <p class="x-sub">${isFr ? 'Du lancement client au panneau d’administration complet, chaque action se fait sans terminal ni WinSCP.' : 'From one-click client launching to the full admin panel, every task runs without a terminal or WinSCP.'}</p>
-        </div>
-        <div class="app-tabs-wrap">
-          <div class="app-tabs" role="tablist" aria-label="KORE Launcher">
-            ${tabsHtml}
-          </div>
-        </div>
-        <div class="showcase-frame">
-          <button type="button" class="showcase-btn" id="showcase-trigger" data-lightbox aria-label="${escapeHtml(tabs[0][2])}">
-            <img id="showcase-img" src="${p}assets/images/${tabs[0][0]}" alt="${escapeHtml(tabs[0][2])}">
-          </button>
-          <p class="showcase-caption" id="showcase-caption">${escapeHtml(tabs[0][2])}</p>
-        </div>
-      </div>
     </section>
 
     <hr class="x-divider">
@@ -1110,8 +1067,9 @@ function renderLanding(lang) {
         <div class="x-head">
           <span class="x-eyebrow">Architecture</span>
           <h2 class="x-title">${isFr ? 'La synchro, <span class="grad">sans friction.</span>' : 'Sync, <span class="grad">without friction.</span>'}</h2>
-          <p class="x-sub">${isFr ? 'Seul le premier transfert est long. Les suivants ne transfèrent que les fichiers modifiés grâce aux empreintes locales et aux liens physiques SFTP.' : 'Only the very first transfer takes a while. Subsequent syncs send changed files only thanks to local checksums and SFTP hardlinks.'}</p>
+          <p class="x-sub">${isFr ? 'Seul le premier transfert est long. Les suivants n’envoient que les fichiers modifiés grâce aux empreintes locales et aux liens physiques SFTP.' : 'Only the very first transfer takes a while. Subsequent syncs send changed files only thanks to local checksums and SFTP hardlinks.'}</p>
         </div>
+
         <div class="pipeline-panel">
           <div class="pipeline-head">
             <h3>${isFr ? 'Flux Host Anywhere' : 'Host Anywhere flow'}</h3>
@@ -1121,8 +1079,8 @@ function renderLanding(lang) {
             <div class="pipeline-rail" aria-hidden="true"><span class="pipeline-packet"></span></div>
             <div class="pipeline-step">
               <div class="pipeline-node"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
-              <h4>${isFr ? 'Hôte PC' : 'PC Host'}</h4>
-              <p>${isFr ? 'Lance le serveur Minecraft local avec votre CPU et RAM.' : 'Runs the Minecraft server locally with your CPU and RAM.'}</p>
+              <h4>${isFr ? 'N’importe quel PC' : 'Any PC'}</h4>
+              <p>${isFr ? 'L’ami disponible héberge le jeu avec son CPU et sa RAM.' : 'Whoever is free hosts the game with their own CPU and RAM.'}</p>
             </div>
             <div class="pipeline-step">
               <div class="pipeline-node"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/></svg></div>
@@ -1136,11 +1094,12 @@ function renderLanding(lang) {
             </div>
             <div class="pipeline-step">
               <div class="pipeline-node"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg></div>
-              <h4>Oracle Always Free</h4>
-              <p>${isFr ? 'Conteneur Docker léger (~10 Mo RAM) gratuit à vie.' : 'Lightweight Docker container (~10 MB RAM) free for life.'}</p>
+              <h4>${isFr ? 'Mini stockage' : 'Tiny storage'}</h4>
+              <p>${isFr ? 'Raspberry Pi, petit VPS ou VM Oracle gratuite (~10 Mo RAM).' : 'Raspberry Pi, cheap VPS, or free Oracle VM (~10 MB RAM).'}</p>
             </div>
           </div>
         </div>
+
         <div class="mini-grid-3">
           <div class="mini-card">
             <span class="mini-card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
@@ -1155,9 +1114,41 @@ function renderLanding(lang) {
           <div class="mini-card">
             <span class="mini-card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg></span>
             <h3>${isFr ? 'Zéro WinSCP, zéro terminal' : 'Zero WinSCP, zero terminal'}</h3>
-            <p>${isFr ? 'Mods, <code>server.properties</code>, mises à jour du launcher, espace disque VM et console temps réel intégrés.' : 'Mods, <code>server.properties</code>, launcher updates, VM disk space, and live console built right in.'}</p>
+            <p>${isFr ? 'Mods, <code>server.properties</code>, mises à jour du launcher, espace disque et console temps réel intégrés.' : 'Mods, <code>server.properties</code>, launcher updates, disk space, and live console built right in.'}</p>
           </div>
         </div>
+
+        <div class="specs-panel">
+          <div class="specs-head">
+            <h3>${isFr ? 'Une machine minuscule suffit' : 'A tiny machine is all you need'}</h3>
+            <p>${isFr
+              ? 'Le stockage ne fait tourner aucun calcul Minecraft : un vieux <strong>Raspberry Pi</strong> ou un <strong>VPS premier prix</strong> héberge le conteneur Docker sans effort.'
+              : 'The storage host never runs Minecraft itself: an old <strong>Raspberry Pi</strong> or an entry-level <strong>VPS</strong> runs the Docker container effortlessly.'}</p>
+          </div>
+          <div class="specs-grid">
+            <div class="spec-item">
+              <span class="spec-label">${isFr ? 'Processeur' : 'Processor'}</span>
+              <span class="spec-val">1 vCPU</span>
+              <p class="spec-desc">${isFr ? 'ARM64 ou x86_64. Sert uniquement au SFTP et au relais SSH.' : 'ARM64 or x86_64. Handles SFTP sync and the SSH relay only.'}</p>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">${isFr ? 'Mémoire RAM' : 'Memory (RAM)'}</span>
+              <span class="spec-val accent">${isFr ? '~10 Mo' : '~10 MB'}</span>
+              <p class="spec-desc">${isFr ? 'Conso du conteneur (256–512 Mo sur la machine suffisent largement).' : 'Container footprint (256–512 MB system RAM is plenty).'}</p>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">${isFr ? 'Stockage' : 'Storage'}</span>
+              <span class="spec-val">${isFr ? '10 – 150 Go' : '10 – 150 GB'}</span>
+              <p class="spec-desc">${isFr ? 'Selon vos mondes. Aucun doublon grâce aux hardlinks SFTP.' : 'Depends on your worlds. Zero duplication thanks to SFTP hardlinks.'}</p>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">Compatible</span>
+              <span class="spec-val">Pi · VPS · Oracle</span>
+              <p class="spec-desc">${isFr ? 'Raspberry Pi, vieux mini-PC, petit VPS ou Oracle Always Free (0 €).' : 'Raspberry Pi, spare mini-PC, cheap VPS, or Oracle Always Free (€0).'}</p>
+            </div>
+          </div>
+        </div>
+
         <div class="opensource-banner">
           <div class="opensource-copy">
             <div class="opensource-badge">${CODE_ICON}${isFr ? '100 % open source' : '100% open source'}</div>
@@ -1171,32 +1162,72 @@ function renderLanding(lang) {
 
     <hr class="x-divider">
 
-    <section class="x-section reveal">
+    <section class="x-section reveal" id="${demoId}">
       <div class="wrap">
         <div class="x-head">
-          <span class="x-eyebrow">${isFr ? 'Démarrer' : 'Get started'}</span>
-          <h2 class="x-title">${isFr ? 'Par où commencer ?' : 'Where to start?'}</h2>
-          <p class="x-sub">${isFr ? 'Choisissez le guide adapté à votre rôle dans le groupe.' : 'Pick the guide matching your role in the group.'}</p>
+          <span class="x-eyebrow">Interface</span>
+          <h2 class="x-title">${isFr ? 'Testez le launcher <span class="grad">directement ici.</span>' : 'Try the launcher <span class="grad">right here.</span>'}</h2>
+          <p class="x-sub">${isFr
+            ? 'Naviguez dans une vraie réplique interactive de l’interface Electron : choisissez un modpack, simulez l’hébergement ou ouvrez le Panel Admin avec un compte fictif.'
+            : 'Explore a real interactive replica of the Electron interface: pick a modpack, simulate hosting a session, or unlock the Admin Panel with a mock account.'}</p>
         </div>
+
+        <div class="demo-shell">
+          <div class="demo-toolbar">
+            <div class="demo-toolbar-left">
+              <div class="demo-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <span class="demo-badge">${isFr ? 'Démo interactive' : 'Interactive demo'}</span>
+            </div>
+            <div class="demo-pills" role="group" aria-label="${isFr ? 'Vues de la démo' : 'Demo views'}">
+              <button type="button" class="demo-pill active" data-demo-jump="play">${isFr ? 'Jouer' : 'Play'}</button>
+              <button type="button" class="demo-pill" data-demo-jump="host">${isFr ? 'Serveur hôte' : 'Host'}</button>
+              <button type="button" class="demo-pill" data-demo-jump="admin">${isFr ? 'Panel Admin' : 'Admin Panel'}</button>
+              <button type="button" class="demo-pill" data-demo-jump="settings">${isFr ? 'Réglages' : 'Settings'}</button>
+            </div>
+          </div>
+          <iframe id="kore-demo-iframe" class="demo-iframe" src="${demoSrc}" title="${isFr ? 'Démo interactive KORE Launcher' : 'Interactive KORE Launcher demo'}"></iframe>
+        </div>
+        <p class="demo-hint">${isFr
+          ? `Compte fictif : <code>Alex</code> · Mot de passe admin : <code>admin</code> · Simulation 100 % locale · <a href="${demoSrc}" target="_blank" rel="noopener noreferrer">Ouvrir en plein écran</a>`
+          : `Mock account: <code>Alex</code> · Admin password: <code>admin</code> · 100% local simulation · <a href="${demoSrc}" target="_blank" rel="noopener noreferrer">Open fullscreen</a>`}</p>
+      </div>
+    </section>
+
+    <hr class="x-divider">
+
+    <section class="x-section reveal" id="${startId}">
+      <div class="wrap">
+        <div class="x-head">
+          <span class="x-eyebrow">${isFr ? 'Comment s’organiser' : 'How it works for groups'}</span>
+          <h2 class="x-title">${isFr ? 'Un seul admin suffit <span class="grad">pour tout le groupe.</span>' : 'One admin is enough <span class="grad">for everyone.</span>'}</h2>
+          <p class="x-sub">${isFr
+            ? 'Pas besoin d’être développeur ou expert Linux : une seule personne suit le guide d’installation une fois pour toutes. Tous les autres se contentent de jouer.'
+            : 'You don’t need to be a developer or Linux expert: one person follows the setup guide once and for all. Everyone else just plays.'}</p>
+        </div>
+
         <div class="roles-grid">
           <div class="role-panel">
-            <span class="role-kicker">${isFr ? 'Joueurs & hôtes' : 'Players & hosts'}</span>
-            <h3>${isFr ? 'Rejoindre ou héberger une partie' : 'Join or host a session'}</h3>
-            <p>${isFr ? 'Installez Java 21, KORE Launcher, importez votre fichier <code>.kore</code> et jouez en quelques minutes.' : 'Install Java 21, KORE Launcher, import your <code>.kore</code> file, and start playing in minutes.'}</p>
+            <span class="role-kicker">${isFr ? 'Tous les autres joueurs' : 'All other players'}</span>
+            <h3>${isFr ? 'Joueurs & hôtes' : 'Players & hosts'}</h3>
+            <p>${isFr
+              ? 'Rien à installer côté serveur ni aucune commande à taper. Vous importez le fichier <code>.kore</code> reçu de l’admin, vous jouez — et vous pouvez héberger la session quand vous voulez.'
+              : 'Nothing to configure on the server and zero commands to run. Import the <code>.kore</code> file your admin sends, play — and host a session whenever you like.'}</p>
             <ul class="role-links">
-              <li><a href="${dlUrl}"><span>${isFr ? 'Télécharger (Launcher & Java 21)' : 'Download (Launcher & Java 21)'}</span><span class="meta">Windows x64</span></a></li>
-              <li><a href="${docsBase}${isFr ? 'installation-utilisateur.html' : 'user-installation.html'}"><span>${isFr ? 'Guide d’installation joueur' : 'Player Installation Guide'}</span><span class="meta">${isFr ? 'Pas à pas' : 'Step by step'}</span></a></li>
-              <li><a href="${docsBase}troubleshooting.html"><span>${isFr ? 'Dépannage rapide' : 'Quick Troubleshooting'}</span><span class="meta">Java, SSH</span></a></li>
+              <li><a href="${dlUrl}"><span>${isFr ? 'Télécharger (Launcher & Java 21)' : 'Download (Launcher & Java 21)'}</span><span aria-hidden="true">→</span></a></li>
+              <li><a href="${docsBase}${isFr ? 'installation-utilisateur.html' : 'user-installation.html'}"><span>${isFr ? 'Guide d’installation joueur' : 'Player Installation Guide'}</span><span aria-hidden="true">→</span></a></li>
+              <li><a href="${docsBase}troubleshooting.html"><span>${isFr ? 'Dépannage rapide' : 'Quick Troubleshooting'}</span><span aria-hidden="true">→</span></a></li>
             </ul>
           </div>
           <div class="role-panel role-admin">
-            <span class="role-kicker">${isFr ? 'Administrateur' : 'Administrator'}</span>
-            <h3>${isFr ? 'Déployer le stockage et gérer les modpacks' : 'Deploy storage and manage modpacks'}</h3>
-            <p>${isFr ? 'Déployez Docker sur Oracle Cloud Always Free (0 €/mois) puis pilotez tout depuis le panel intégré.' : 'Run Docker on Oracle Cloud Always Free (€0/month), then manage everything from the built-in panel.'}</p>
+            <span class="role-kicker">${isFr ? '1 personne dans le groupe (sans expérience requise)' : '1 person in the group (no experience required)'}</span>
+            <h3>${isFr ? 'L’administrateur' : 'The administrator'}</h3>
+            <p>${isFr
+              ? 'Son rôle est très simple et guidé clic par clic : installer une seule fois le stockage, partager le fichier <code>.kore</code> aux amis, ajouter les mods depuis le launcher et débloquer une session ou restaurer une sauvegarde en un clic si besoin.'
+              : 'Their job is simple and click-by-click: set up the storage once, share the <code>.kore</code> file with friends, add mods inside the launcher, and unlock a session or roll back a save in one click if needed.'}</p>
             <ul class="role-links">
-              <li><a href="${docsBase}${isFr ? 'installation-administrateur.html' : 'admin-installation.html'}"><span>Oracle Cloud Always Free + Docker</span><span class="meta">${isFr ? '16 captures' : '16 screenshots'}</span></a></li>
-              <li><a href="${docsBase}${isFr ? 'panel-administrateur.html' : 'admin-panel.html'}"><span>${isFr ? 'Panel Administrateur' : 'Admin Panel'}</span><span class="meta">${isFr ? '7 onglets' : '7 tabs'}</span></a></li>
-              <li><a href="${docsBase}${isFr ? 'arborescence-stockage.html' : 'storage-structure.html'}"><span>${isFr ? 'Architecture /serveur' : 'Storage Structure'}</span><span class="meta">${isFr ? 'Fichiers & volumes' : 'Files & volumes'}</span></a></li>
+              <li><a href="${docsBase}${isFr ? 'installation-administrateur.html' : 'admin-installation.html'}"><span>${isFr ? 'Guide d’installation admin' : 'Admin Installation Guide'}</span><span aria-hidden="true">→</span></a></li>
+              <li><a href="${docsBase}${isFr ? 'panel-administrateur.html' : 'admin-panel.html'}"><span>${isFr ? 'Découvrir le Panel Administrateur' : 'Explore the Admin Panel'}</span><span aria-hidden="true">→</span></a></li>
+              <li><a href="${docsBase}${isFr ? 'arborescence-stockage.html' : 'storage-structure.html'}"><span>${isFr ? 'Organisation du stockage' : 'How storage is organized'}</span><span aria-hidden="true">→</span></a></li>
             </ul>
           </div>
         </div>
@@ -1207,10 +1238,10 @@ function renderLanding(lang) {
 
   return renderShell({
     lang,
-    title: isFr ? 'KORE Launcher — Votre PC, le serveur.' : 'KORE Launcher — Your PC, the server.',
+    title: isFr ? 'KORE Launcher — Votre monde, sans hôte fixe.' : 'KORE Launcher — Your world, anyone can host.',
     description: isFr
-      ? 'Launcher Minecraft moddé open source Host Anywhere : hébergez à tour de rôle sur votre PC, synchronisez mods et sauvegardes en différentiel sur un stockage gratuit Oracle Cloud Always Free.'
-      : 'Open-source Host Anywhere modded Minecraft launcher: take turns hosting on your PC while syncing mods and saves differentially over free Oracle Cloud Always Free storage.',
+      ? "Launcher Minecraft moddé open source Host Anywhere : contrairement à Essential, n'importe quel ami peut héberger à tour de rôle grâce à un minuscule stockage partagé (Raspberry Pi, petit VPS ou Oracle Always Free 0 €)."
+      : 'Open-source Host Anywhere modded Minecraft launcher: unlike Essential, any friend can take turns hosting thanks to a tiny shared storage container (Raspberry Pi, cheap VPS, or free Oracle Always Free).',
     outFile,
     altOut,
     activeNav: 'home',
@@ -1268,7 +1299,7 @@ function build() {
       section: 'Launcher & Java 21 Oracle',
       category: 'Démarrer',
       url: 'download.html',
-      snippet: 'Télécharger KORE Launcher pour Windows 10/11 et Java 21 LTS sur Oracle. 100 % open source sur GitHub.'
+      snippet: 'Télécharger directement KORE Launcher (.exe) pour Windows 10/11 et Java 21 LTS sur Oracle. 100 % open source sur GitHub.'
     },
     {
       lang: 'en',
@@ -1277,7 +1308,7 @@ function build() {
       section: 'Launcher & Oracle Java 21',
       category: 'Getting started',
       url: 'en/download.html',
-      snippet: 'Download KORE Launcher for Windows 10/11 and Oracle Java 21 LTS. 100% open source on GitHub.'
+      snippet: 'Directly download KORE Launcher (.exe) for Windows 10/11 and Oracle Java 21 LTS. 100% open source on GitHub.'
     }
   ];
 
