@@ -78,26 +78,27 @@
 
     <hr class="x-divider">
 
-    <!-- INTERACTIVE GRAPH WITH 3-STEP SLIDER + PLAIN CARDS + REALISTIC SPECS -->
+    <!-- INTERACTIVE GRAPH WITH 3-STEP SLIDER + FIREWALL RELAY SIMULATION -->
     <section class="x-section reveal" id="architecture">
       <div class="wrap">
         <div class="x-head">
           <span class="x-eyebrow">Comment ça marche</span>
           <h2 class="x-title">Tout le groupe joue, <span class="grad">zéro abonnement.</span></h2>
-          <p class="x-sub">Déplacez le curseur ci-dessous pour voir comment la partie passe d’un ami à l’autre, même quand le premier a éteint son PC.</p>
+          <p class="x-sub">Déplacez le curseur ci-dessous pour voir comment la partie passe d’un ami à l’autre — et testez le bouton pare-feu pour voir le relais SSH prendre automatiquement le relais.</p>
         </div>
 
-        <div class="arch-graph-panel" id="arch-graph-panel" data-phase="0">
+        <div class="arch-graph-panel" id="arch-graph-panel" data-phase="0" data-firewall="off">
           <div class="arch-graph-head">
             <h3>Le cycle d’une partie</h3>
             <div class="graph-legend">
               <span class="graph-legend-item"><span class="legend-swatch emerald"></span>Partie en direct</span>
               <span class="graph-legend-item"><span class="legend-swatch indigo"></span>Sauvegarde des modifs</span>
-              <span class="graph-legend-item"><span class="legend-swatch cyan"></span>Relais auto (0 réglage box)</span>
+              <span class="graph-legend-item"><span class="legend-swatch cyan"></span>Relais SSH (0 réglage box)</span>
+              <span class="graph-legend-item"><span class="legend-swatch rose"></span>Bloqué par pare-feu</span>
             </div>
           </div>
 
-          <svg class="arch-graph-svg" viewBox="0 0 960 310" fill="none" role="img" aria-label="Graphe interactif montrant le passage de relais entre Alex et Léa grâce au stockage partagé">
+          <svg class="arch-graph-svg" viewBox="0 0 960 310" fill="none" role="img" aria-label="Graphe interactif montrant le passage de relais entre Alex et Léa et le basculement automatique sur le relais SSH en cas de blocage pare-feu">
             <defs>
               <filter id="ag-glow" x="-40%" y="-40%" width="180%" height="180%">
                 <feGaussianBlur stdDeviation="3" result="b"/>
@@ -105,29 +106,45 @@
               </filter>
             </defs>
 
-            <!-- Edge: Alex <-> Friends -->
+            <!-- Edge: Alex <-> Friends (Direct, can be blocked by firewall) -->
             <g class="ag-edge" data-edge="alex-play">
-              <path id="ag-alex-play" d="M 260 80 L 368 80" stroke="rgba(52,211,153,0.45)" stroke-width="2.4"/>
+              <path id="ag-alex-play" class="ag-direct-base" d="M 260 80 L 368 80" stroke="rgba(52,211,153,0.45)" stroke-width="2.4"/>
               <path d="M 260 80 L 368 80" stroke="#34d399" stroke-width="2.4" class="graph-edge-flow"/>
-              <circle r="4.5" fill="#34d399" filter="url(#ag-glow)">
+              <circle class="ag-direct-dot" r="4.5" fill="#34d399" filter="url(#ag-glow)">
                 <animateMotion dur="1.8s" repeatCount="indefinite"><mpath href="#ag-alex-play"/></animateMotion>
               </circle>
-              <rect x="272" y="42" width="84" height="22" rx="11" fill="#0d121f" stroke="rgba(52,211,153,0.4)"/>
-              <text x="314" y="57" text-anchor="middle" fill="#6ee7b7" font-family="Geist Mono, monospace" font-size="10.5">En direct</text>
+              <g class="ag-live-pill">
+                <rect x="272" y="42" width="84" height="22" rx="11" fill="#0d121f" stroke="rgba(52,211,153,0.4)"/>
+                <text x="314" y="57" text-anchor="middle" fill="#6ee7b7" font-family="Geist Mono, monospace" font-size="10.5">En direct</text>
+              </g>
+              <g class="ag-blocked-badge">
+                <circle cx="314" cy="80" r="12" fill="#2a0f14" stroke="#f87171" stroke-width="1.8"/>
+                <path d="M 309 75 L 319 85 M 319 75 L 309 85" stroke="#fca5a5" stroke-width="2" stroke-linecap="round"/>
+                <rect x="274" y="42" width="80" height="22" rx="11" fill="#2a0f14" stroke="rgba(248,113,113,0.65)"/>
+                <text x="314" y="57" text-anchor="middle" fill="#fca5a5" font-family="Geist Mono, monospace" font-size="10.5">Bloqué</text>
+              </g>
             </g>
 
-            <!-- Edge: Lea <-> Friends -->
+            <!-- Edge: Lea <-> Friends (Direct, can be blocked by firewall) -->
             <g class="ag-edge" data-edge="lea-play">
-              <path id="ag-lea-play" d="M 700 80 L 592 80" stroke="rgba(52,211,153,0.45)" stroke-width="2.4"/>
+              <path id="ag-lea-play" class="ag-direct-base" d="M 700 80 L 592 80" stroke="rgba(52,211,153,0.45)" stroke-width="2.4"/>
               <path d="M 700 80 L 592 80" stroke="#34d399" stroke-width="2.4" class="graph-edge-flow"/>
-              <circle r="4.5" fill="#34d399" filter="url(#ag-glow)">
+              <circle class="ag-direct-dot" r="4.5" fill="#34d399" filter="url(#ag-glow)">
                 <animateMotion dur="1.8s" repeatCount="indefinite"><mpath href="#ag-lea-play"/></animateMotion>
               </circle>
-              <rect x="604" y="42" width="84" height="22" rx="11" fill="#0d121f" stroke="rgba(52,211,153,0.4)"/>
-              <text x="646" y="57" text-anchor="middle" fill="#6ee7b7" font-family="Geist Mono, monospace" font-size="10.5">En direct</text>
+              <g class="ag-live-pill">
+                <rect x="604" y="42" width="84" height="22" rx="11" fill="#0d121f" stroke="rgba(52,211,153,0.4)"/>
+                <text x="646" y="57" text-anchor="middle" fill="#6ee7b7" font-family="Geist Mono, monospace" font-size="10.5">En direct</text>
+              </g>
+              <g class="ag-blocked-badge">
+                <circle cx="646" cy="80" r="12" fill="#2a0f14" stroke="#f87171" stroke-width="1.8"/>
+                <path d="M 641 75 L 651 85 M 651 75 L 641 85" stroke="#fca5a5" stroke-width="2" stroke-linecap="round"/>
+                <rect x="606" y="42" width="80" height="22" rx="11" fill="#2a0f14" stroke="rgba(248,113,113,0.65)"/>
+                <text x="646" y="57" text-anchor="middle" fill="#fca5a5" font-family="Geist Mono, monospace" font-size="10.5">Bloqué</text>
+              </g>
             </g>
 
-            <!-- Edge: Alex -> Storage -->
+            <!-- Edge: Alex -> Storage (Auto save) -->
             <g class="ag-edge" data-edge="alex-save">
               <path id="ag-alex-save" d="M 148 126 Q 168 236 348 236" stroke="rgba(129,140,248,0.45)" stroke-width="2.2"/>
               <path d="M 148 126 Q 168 236 348 236" stroke="#818cf8" stroke-width="2.2" class="graph-edge-flow slow"/>
@@ -138,7 +155,7 @@
               <text x="193" y="204" text-anchor="middle" fill="#c7d2fe" font-family="Geist Mono, monospace" font-size="10.5">Sauvegarde auto</text>
             </g>
 
-            <!-- Edge: Storage -> Lea -->
+            <!-- Edge: Storage -> Lea (Sync world) -->
             <g class="ag-edge" data-edge="storage-lea">
               <path id="ag-storage-lea" d="M 612 236 Q 792 236 812 126" stroke="rgba(129,140,248,0.45)" stroke-width="2.2"/>
               <path d="M 612 236 Q 792 236 812 126" stroke="#818cf8" stroke-width="2.2" class="graph-edge-flow slow"/>
@@ -149,14 +166,37 @@
               <text x="766" y="204" text-anchor="middle" fill="#c7d2fe" font-family="Geist Mono, monospace" font-size="10.5">Monde à jour</text>
             </g>
 
+            <!-- Firewall Detour Edge: Alex -> Storage (SSH Relay) -->
+            <g class="ag-edge" data-edge="fw-alex-relay">
+              <path id="ag-fw-alex-relay" d="M 196 126 Q 230 212 348 212" stroke="rgba(56,189,248,0.34)" stroke-width="2.4"/>
+              <path d="M 196 126 Q 230 212 348 212" stroke="#38bdf8" stroke-width="2.6" class="graph-edge-flow"/>
+              <circle r="4.5" fill="#38bdf8" filter="url(#ag-glow)">
+                <animateMotion dur="1.6s" repeatCount="indefinite"><mpath href="#ag-fw-alex-relay"/></animateMotion>
+              </circle>
+              <rect x="198" y="164" width="118" height="22" rx="11" fill="#0b1524" stroke="rgba(56,189,248,0.65)"/>
+              <text x="257" y="179" text-anchor="middle" fill="#7dd3fc" font-family="Geist Mono, monospace" font-size="10.5">Via relais SSH</text>
+            </g>
+
+            <!-- Firewall Detour Edge: Lea -> Storage (SSH Relay) -->
+            <g class="ag-edge" data-edge="fw-lea-relay">
+              <path id="ag-fw-lea-relay" d="M 764 126 Q 730 212 612 212" stroke="rgba(56,189,248,0.34)" stroke-width="2.4"/>
+              <path d="M 764 126 Q 730 212 612 212" stroke="#38bdf8" stroke-width="2.6" class="graph-edge-flow"/>
+              <circle r="4.5" fill="#38bdf8" filter="url(#ag-glow)">
+                <animateMotion dur="1.6s" repeatCount="indefinite"><mpath href="#ag-fw-lea-relay"/></animateMotion>
+              </circle>
+              <rect x="644" y="164" width="118" height="22" rx="11" fill="#0b1524" stroke="rgba(56,189,248,0.65)"/>
+              <text x="703" y="179" text-anchor="middle" fill="#7dd3fc" font-family="Geist Mono, monospace" font-size="10.5">Via relais SSH</text>
+            </g>
+
             <!-- Edge: Relay fallback (Storage -> Friends) -->
             <g class="ag-edge" data-edge="relay-fallback">
               <path id="ag-relay-a" d="M 480 194 L 480 126" stroke="rgba(56,189,248,0.38)" stroke-width="2" stroke-dasharray="5 5"/>
-              <circle r="3.5" fill="#38bdf8" filter="url(#ag-glow)">
-                <animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#ag-relay-a"/></animateMotion>
+              <path d="M 480 194 L 480 126" stroke="#38bdf8" stroke-width="2.6" class="graph-edge-flow ag-relay-active-line"/>
+              <circle r="4" fill="#38bdf8" filter="url(#ag-glow)">
+                <animateMotion dur="1.5s" repeatCount="indefinite"><mpath href="#ag-relay-a"/></animateMotion>
               </circle>
-              <rect x="430" y="149" width="100" height="22" rx="11" fill="#0d121f" stroke="rgba(56,189,248,0.38)"/>
-              <text x="480" y="164" text-anchor="middle" fill="#7dd3fc" font-family="Geist Mono, monospace" font-size="10.5">Relais auto</text>
+              <rect x="418" y="149" width="124" height="22" rx="11" fill="#0d121f" stroke="rgba(56,189,248,0.45)"/>
+              <text id="ag-relay-label" x="480" y="164" text-anchor="middle" fill="#7dd3fc" font-family="Geist Mono, monospace" font-size="10.5">Relais auto</text>
             </g>
 
             <!-- Node: PC d'Alex -->
@@ -195,13 +235,20 @@
             </g>
           </svg>
 
-          <!-- Interactive 3-Step Timeline Slider -->
+          <!-- Interactive 3-Step Timeline Slider + Firewall Block Toggle -->
           <div class="arch-slider-box">
             <input type="range" id="arch-phase-slider" class="arch-slider" min="0" max="2" step="1" value="0" aria-label="Étapes d’une session KORE">
             <div class="arch-slider-steps" role="group" aria-label="Choisir une étape">
               <button type="button" class="arch-step-btn active" data-arch-step="0" aria-pressed="true">1. Alex héberge ce soir</button>
               <button type="button" class="arch-step-btn" data-arch-step="1" aria-pressed="false">2. Sauvegarde auto</button>
               <button type="button" class="arch-step-btn" data-arch-step="2" aria-pressed="false">3. Léa reprend demain</button>
+            </div>
+            <div class="arch-slider-footer">
+              <button type="button" id="arch-fw-toggle" class="arch-fw-toggle" aria-pressed="false">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="9" y1="9" x2="15" y2="15"/><line x1="15" y1="9" x2="9" y2="15"/></svg>
+                <span id="arch-fw-label">Simuler un blocage pare-feu</span>
+              </button>
+              <span id="arch-fw-pill" class="arch-fw-pill" hidden></span>
             </div>
             <p class="arch-graph-note" id="arch-phase-desc"><strong>Ce soir :</strong> Alex clique sur « Héberger ». Son PC fait tourner Minecraft et les autres amis rejoignent en un clic — zéro port à ouvrir sur la box.</p>
           </div>
