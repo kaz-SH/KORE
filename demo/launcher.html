@@ -177,20 +177,76 @@
     .btn-primary-action:hover:not(:disabled) { background-color: #5558e6; }
     .btn-primary-action:active:not(:disabled) { transform: scale(0.98); }
 
-    /* Custom Range Input */
-    input[type=range] { -webkit-appearance: none; appearance: none; background: transparent; }
+    /* Custom Range Input (cross-browser: Chromium, Safari, Firefox) */
+    input[type=range] {
+      -webkit-appearance: none;
+      appearance: none;
+      display: block;
+      width: 100%;
+      height: 22px;
+      margin: 0;
+      padding: 0;
+      background: transparent;
+      cursor: pointer;
+      outline: none;
+    }
     input[type=range]::-webkit-slider-runnable-track {
-      width: 100%; height: 6px; cursor: pointer;
-      background: rgba(255, 255, 255, 0.1); border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.06);
+      width: 100%;
+      height: 8px;
+      cursor: pointer;
+      border: 0;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #6366f1 0%, #818cf8 var(--range-pct, 25%), rgba(255, 255, 255, 0.18) var(--range-pct, 25%));
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+    }
+    input[type=range]::-moz-range-track {
+      width: 100%;
+      height: 8px;
+      cursor: pointer;
+      border: 0;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #6366f1 0%, #818cf8 var(--range-pct, 25%), rgba(255, 255, 255, 0.18) var(--range-pct, 25%));
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
     }
     input[type=range]::-webkit-slider-thumb {
-      -webkit-appearance: none; height: 16px; width: 16px; border-radius: 50%;
-      background: #ffffff; border: 3px solid var(--accent); cursor: pointer;
-      margin-top: -6px; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
-      transition: transform 0.15s ease-out;
+      -webkit-appearance: none;
+      appearance: none;
+      box-sizing: border-box;
+      height: 18px;
+      width: 18px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 3px solid var(--accent);
+      cursor: pointer;
+      margin-top: -5px;
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.25), 0 2px 6px rgba(0, 0, 0, 0.45);
+      transition: transform 0.15s ease-out, box-shadow 0.15s ease-out;
     }
-    input[type=range]::-webkit-slider-thumb:hover { transform: scale(1.12); }
+    input[type=range]::-moz-range-thumb {
+      box-sizing: border-box;
+      height: 18px;
+      width: 18px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 3px solid var(--accent);
+      cursor: pointer;
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.25), 0 2px 6px rgba(0, 0, 0, 0.45);
+      transition: transform 0.15s ease-out, box-shadow 0.15s ease-out;
+    }
+    input[type=range]::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+      box-shadow: 0 0 0 5px rgba(99, 102, 241, 0.32), 0 2px 8px rgba(0, 0, 0, 0.55);
+    }
+    input[type=range]::-moz-range-thumb:hover {
+      transform: scale(1.12);
+      box-shadow: 0 0 0 5px rgba(99, 102, 241, 0.32), 0 2px 8px rgba(0, 0, 0, 0.55);
+    }
+    input[type=range]:focus-visible::-webkit-slider-thumb {
+      box-shadow: 0 0 0 5px rgba(129, 140, 248, 0.45), 0 2px 8px rgba(0, 0, 0, 0.55);
+    }
+    input[type=range]:focus-visible::-moz-range-thumb {
+      box-shadow: 0 0 0 5px rgba(129, 140, 248, 0.45), 0 2px 8px rgba(0, 0, 0, 0.55);
+    }
 
     /* Scrollbar & Terminal */
     .custom-scroll::-webkit-scrollbar { width: 5px; }
@@ -1238,9 +1294,20 @@
       document.getElementById('btn-debug-toggle').addEventListener('click', () => document.getElementById('debug-overlay').classList.remove('hidden'));
       document.getElementById('btn-debug-close').addEventListener('click', () => document.getElementById('debug-overlay').classList.add('hidden'));
 
-      // Settings sliders
-      document.getElementById('slider-ram-client').addEventListener('input', (e) => { document.getElementById('val-ram-client').textContent = e.target.value + 'G'; });
-      document.getElementById('slider-ram-server').addEventListener('input', (e) => { document.getElementById('val-ram-server').textContent = e.target.value + 'G'; });
+      // Settings sliders (sync filled progress track + readout across all browsers)
+      function syncRamSlider(input, labelId) {
+        const min = Number(input.min) || 0;
+        const max = Number(input.max) || 100;
+        const pct = ((Number(input.value) - min) / (max - min)) * 100;
+        input.style.setProperty('--range-pct', pct + '%');
+        document.getElementById(labelId).textContent = input.value + 'G';
+      }
+      const ramClientSlider = document.getElementById('slider-ram-client');
+      const ramServerSlider = document.getElementById('slider-ram-server');
+      ramClientSlider.addEventListener('input', () => syncRamSlider(ramClientSlider, 'val-ram-client'));
+      ramServerSlider.addEventListener('input', () => syncRamSlider(ramServerSlider, 'val-ram-server'));
+      syncRamSlider(ramClientSlider, 'val-ram-client');
+      syncRamSlider(ramServerSlider, 'val-ram-server');
       document.getElementById('btn-load-config').addEventListener('click', () => toast(isEn ? 'Simulated .kore file loaded!' : 'Fichier .kore fictif importé avec succès !'));
 
       // Admin tabs
