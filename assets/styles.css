@@ -579,7 +579,8 @@ body.scrolled .topbar, body.docs-body .topbar {
 .graph-legend-item { display: inline-flex; align-items: center; gap: 7px; }
 .legend-swatch { width: 18px; height: 2.5px; border-radius: 99px; display: inline-block; }
 .legend-swatch.emerald { background: var(--emerald); }
-.legend-swatch.indigo { background: var(--accent-bright); }\n.legend-swatch.cyan { background: transparent; border-top: 2px dashed var(--cyan); height: 0; }
+.legend-swatch.indigo { background: var(--accent-bright); }
+.legend-swatch.cyan { background: transparent; border-top: 2px dashed var(--cyan); height: 0; }
 .legend-swatch.rose { background: var(--rose); }
 
 .arch-graph-svg { display: block; width: 100%; height: auto; overflow: visible; }
