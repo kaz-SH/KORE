@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>KORE Launcher — Votre monde, sans hôte fixe.</title>
-  <meta name="description" content="Launcher Minecraft moddé open source Host Anywhere : contrairement à Essential, n'importe quel ami peut héberger à tour de rôle grâce à un minuscule stockage partagé (Raspberry Pi, petit VPS ou Oracle Always Free 0 €).">
+  <title>KORE Launcher — Votre monde Minecraft, gratuit et sans hôte fixe.</title>
+  <meta name="description" content="Jouez à Minecraft moddé entre amis sans jamais payer de serveur : contrairement à Essential, n'importe qui peut lancer la partie à tour de rôle grâce à un petit stockage gratuit (Oracle ou votre propre serveur).">
   <link rel="icon" href="favicon.ico">
   <link rel="stylesheet" href="assets/styles.css">
 </head>
@@ -20,7 +20,7 @@
         <nav class="top-nav" aria-label="Navigation principale">
           <a href="docs/index.html">Documentation</a>
           <a href="docs/installation-utilisateur.html">Guide joueur</a>
-          <a href="docs/installation-administrateur.html">Oracle + Docker</a>
+          <a href="docs/installation-administrateur.html">Guide admin</a>
           <a href="docs/troubleshooting.html">Dépannage</a>
         </nav>
       </div>
@@ -46,63 +46,125 @@
   </header>
 
   <main>
-    <!-- HERO -->
+    <!-- HERO WITH LIVE TOPOLOGY GRAPH -->
     <section class="hero-x">
       <div class="wrap">
         <div class="hero-x-grid">
           <div class="hero-x-copy">
             <div class="pill-row">
-              <span class="mono-pill indigo">Host Anywhere</span>
-              <span class="mono-pill">Raspberry Pi · VPS · Oracle</span>
-              <span class="mono-pill accent">100 % open source</span>
+              <span class="mono-pill accent">0 €/mois · Gratuit</span>
+              <span class="mono-pill indigo">Sans hôte fixe</span>
+              <span class="mono-pill">Open source</span>
             </div>
-            <h1 class="hx-title">Votre monde,<span class="grad">sans hôte fixe.</span></h1>
+            <h1 class="hx-title">Votre monde,<span class="grad">gratuit et sans hôte fixe.</span></h1>
             <p class="hx-lead">
-              Contrairement à des mods comme <strong>Essential</strong> où le créateur du monde doit toujours rester connecté, ici <strong>n’importe quel ami peut lancer la partie à tour de rôle</strong>. Le monde et les mods se synchronisent automatiquement sur un minuscule stockage partagé.
+              Le but est simple : <strong>ne jamais payer de serveur Minecraft</strong>. Contrairement à <strong>Essential</strong> où le créateur doit toujours rester connecté, ici <strong>n’importe quel ami peut lancer la partie à tour de rôle</strong>. Utilisez un hébergement gratuit chez Oracle — ou directement votre propre petit serveur si vous en avez déjà un.
             </p>
             <div class="hx-actions">
               <a class="btn btn-primary btn-lg" href="#architecture">Comment ça marche</a>
               <a class="btn btn-ghost btn-lg" href="#apercu">Tester la démo</a>
             </div>
             <div class="hx-meta">
-              <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Aucun hôte bloqué</span>
-              <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>~10 Mo RAM côté stockage</span>
-              <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Zéro serveur 24/7 à louer</span>
+              <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>0 € à vie</span>
+              <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>N’importe qui peut héberger</span>
+              <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Tout se fait dans l’interface</span>
             </div>
           </div>
 
-          <div class="hero-emblem" aria-hidden="true">
-            <svg class="hero-emblem-svg" viewBox="0 0 400 400" fill="none">
+          <!-- Animated Topology Graph replacing spinning emblem -->
+          <div class="hero-graph-wrap">
+            <svg class="hero-graph-svg" viewBox="0 0 520 400" fill="none" role="img" aria-label="Schéma montrant comment les amis hébergent à tour de rôle grâce à un stockage partagé gratuit">
               <defs>
-                <linearGradient id="kore-ring-grad" x1="0" y1="0" x2="400" y2="400" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#818cf8" stop-opacity="0.55"/>
-                  <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.18"/>
-                  <stop offset="100%" stop-color="#818cf8" stop-opacity="0.45"/>
-                </linearGradient>
+                <filter id="hg-glow-e" x="-40%" y="-40%" width="180%" height="180%">
+                  <feGaussianBlur stdDeviation="3" result="b"/>
+                  <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+                <filter id="hg-glow-i" x="-40%" y="-40%" width="180%" height="180%">
+                  <feGaussianBlur stdDeviation="3" result="b"/>
+                  <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
               </defs>
-              <g class="emblem-orbit">
-                <circle cx="200" cy="200" r="176" stroke="url(#kore-ring-grad)" stroke-width="1" stroke-dasharray="6 10"/>
-                <circle class="emblem-node" cx="200" cy="24" r="3.5" fill="#818cf8"/>
-                <circle class="emblem-node d3" cx="352" cy="288" r="3" fill="#38bdf8"/>
-                <circle class="emblem-node d5" cx="48" cy="288" r="3" fill="#818cf8"/>
+
+              <!-- Curved paths -->
+              <path id="hg-direct" d="M 192 84 Q 260 56 328 84" stroke="rgba(52,211,153,0.45)" stroke-width="2"/>
+              <path d="M 192 84 Q 260 56 328 84" stroke="#34d399" stroke-width="2" class="graph-edge-flow"/>
+
+              <path id="hg-upload" d="M 110 124 Q 126 196 168 206" stroke="rgba(129,140,248,0.42)" stroke-width="2"/>
+              <path d="M 110 124 Q 126 196 168 206" stroke="#818cf8" stroke-width="2" class="graph-edge-flow slow"/>
+
+              <path id="hg-relay" d="M 352 206 Q 394 196 410 124" stroke="rgba(56,189,248,0.35)" stroke-width="1.8" stroke-dasharray="5 5"/>
+              <path d="M 352 206 Q 394 196 410 124" stroke="#38bdf8" stroke-width="1.8" class="graph-edge-flow slow"/>
+
+              <path id="hg-handoff" d="M 260 250 L 260 302" stroke="rgba(129,140,248,0.42)" stroke-width="2"/>
+              <path d="M 260 250 L 260 302" stroke="#818cf8" stroke-width="2" class="graph-edge-flow slow"/>
+
+              <!-- Moving glowing packets -->
+              <circle r="4" fill="#34d399" filter="url(#hg-glow-e)">
+                <animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#hg-direct"/></animateMotion>
+              </circle>
+              <circle r="3.5" fill="#818cf8" filter="url(#hg-glow-i)">
+                <animateMotion dur="2.9s" repeatCount="indefinite"><mpath href="#hg-upload"/></animateMotion>
+              </circle>
+              <circle r="3.5" fill="#38bdf8" filter="url(#hg-glow-i)">
+                <animateMotion dur="3.4s" repeatCount="indefinite"><mpath href="#hg-relay"/></animateMotion>
+              </circle>
+              <circle r="3.5" fill="#c7d2fe" filter="url(#hg-glow-i)">
+                <animateMotion dur="2.2s" repeatCount="indefinite"><mpath href="#hg-handoff"/></animateMotion>
+              </circle>
+
+              <!-- Edge labels -->
+              <g font-family="Geist Mono, monospace" font-size="10.5" text-anchor="middle">
+                <rect x="198" y="34" width="124" height="20" rx="10" fill="#0d121f" stroke="rgba(52,211,153,0.35)"/>
+                <text x="260" y="48" fill="#6ee7b7">Connexion directe</text>
+
+                <rect x="30" y="160" width="112" height="20" rx="10" fill="#0d121f" stroke="rgba(129,140,248,0.35)"/>
+                <text x="86" y="174" fill="#c7d2fe">Sauvegarde auto</text>
+
+                <rect x="378" y="160" width="118" height="20" rx="10" fill="#0d121f" stroke="rgba(56,189,248,0.35)"/>
+                <text x="437" y="174" fill="#7dd3fc">Relais si besoin</text>
+
+                <rect x="274" y="264" width="134" height="20" rx="10" fill="#0d121f" stroke="rgba(129,140,248,0.35)"/>
+                <text x="341" y="278" fill="#c7d2fe">Monde toujours à jour</text>
               </g>
-              <g class="emblem-orbit-rev">
-                <circle cx="200" cy="200" r="134" stroke="rgba(255,255,255,0.08)" stroke-width="1" stroke-dasharray="2 8"/>
-                <circle class="emblem-node d2" cx="334" cy="200" r="2.8" fill="#c7d2fe"/>
-                <circle class="emblem-node d4" cx="66" cy="200" r="2.8" fill="#38bdf8"/>
+
+              <!-- Node: PC d'Alex (Active Host) -->
+              <g class="graph-node">
+                <rect class="node-box" x="26" y="48" width="166" height="76" rx="14" fill="#121724" stroke="rgba(52,211,153,0.55)" stroke-width="1.3"/>
+                <circle class="graph-live-dot" cx="46" cy="70" r="4.5" fill="#34d399"/>
+                <text x="58" y="74" fill="#f4f6f8" font-family="Geist, sans-serif" font-size="14" font-weight="600">PC d’Alex</text>
+                <text x="42" y="96" fill="#6ee7b7" font-family="Geist Mono, monospace" font-size="10.5">Hôte ce soir</text>
+                <text x="42" y="112" fill="#8a94a2" font-family="Geist, sans-serif" font-size="11">Fait tourner la partie</text>
               </g>
-              <polygon points="200,74 309,137 309,263 200,326 91,263 91,137" stroke="rgba(255,255,255,0.09)" stroke-width="1"/>
-              <line x1="200" y1="74" x2="200" y2="124" stroke="rgba(129,140,248,0.28)" stroke-width="1"/>
-              <line x1="309" y1="137" x2="274" y2="158" stroke="rgba(56,189,248,0.25)" stroke-width="1"/>
-              <line x1="309" y1="263" x2="274" y2="242" stroke="rgba(129,140,248,0.25)" stroke-width="1"/>
-              <line x1="200" y1="326" x2="200" y2="276" stroke="rgba(56,189,248,0.25)" stroke-width="1"/>
-              <line x1="91" y1="263" x2="126" y2="242" stroke="rgba(129,140,248,0.25)" stroke-width="1"/>
-              <line x1="91" y1="137" x2="126" y2="158" stroke="rgba(56,189,248,0.25)" stroke-width="1"/>
+
+              <!-- Node: PC de Sam (Friend joining) -->
+              <g class="graph-node">
+                <rect class="node-box" x="328" y="48" width="166" height="76" rx="14" fill="#121724" stroke="rgba(255,255,255,0.14)" stroke-width="1.2"/>
+                <circle cx="348" cy="70" r="4" fill="#38bdf8"/>
+                <text x="360" y="74" fill="#f4f6f8" font-family="Geist, sans-serif" font-size="14" font-weight="600">PC de Sam</text>
+                <text x="344" y="96" fill="#7dd3fc" font-family="Geist Mono, monospace" font-size="10.5">Joueur invité</text>
+                <text x="344" y="112" fill="#8a94a2" font-family="Geist, sans-serif" font-size="11">Rejoint en un clic</text>
+              </g>
+
+              <!-- Node: Shared Storage Hub -->
+              <g class="graph-node">
+                <rect class="node-box" x="150" y="176" width="220" height="74" rx="16" fill="#151b2e" stroke="rgba(129,140,248,0.65)" stroke-width="1.6"/>
+                <circle cx="174" cy="204" r="10" fill="rgba(99,102,241,0.22)" stroke="rgba(129,140,248,0.6)"/>
+                <text x="174" y="208" text-anchor="middle" fill="#c7d2fe" font-family="Poppins, sans-serif" font-size="11" font-weight="900">K</text>
+                <text x="193" y="204" fill="#f4f6f8" font-family="Geist, sans-serif" font-size="14.5" font-weight="600">Stockage partagé</text>
+                <text x="193" y="222" fill="#6ee7b7" font-family="Geist Mono, monospace" font-size="10.5">0 €/mois · Oracle ou chez vous</text>
+                <text x="260" y="240" text-anchor="middle" fill="#a2abb8" font-family="Geist, sans-serif" font-size="11">Garde le monde et les mods</text>
+              </g>
+
+              <!-- Node: PC de Léa (Next Host) -->
+              <g class="graph-node">
+                <rect class="node-box" x="166" y="304" width="188" height="74" rx="14" fill="#121724" stroke="rgba(255,255,255,0.14)" stroke-width="1.2"/>
+                <circle cx="186" cy="328" r="4" fill="#818cf8"/>
+                <text x="198" y="332" fill="#f4f6f8" font-family="Geist, sans-serif" font-size="14" font-weight="600">PC de Léa</text>
+                <text x="182" y="352" fill="#c7d2fe" font-family="Geist Mono, monospace" font-size="10.5">Hôte demain</text>
+                <text x="182" y="368" fill="#8a94a2" font-family="Geist, sans-serif" font-size="11">Prend le relais sans Alex</text>
+              </g>
             </svg>
-            <div class="hero-k-center">
-              <span class="hero-k-glyph">K</span>
-              <span class="hero-k-beam"></span>
-            </div>
+            <p class="hero-graph-caption">Le monde n’est plus bloqué sur le PC d’une seule personne.</p>
           </div>
         </div>
       </div>
@@ -114,99 +176,146 @@
 
     <hr class="x-divider">
 
-    <!-- ARCHITECTURE PIPELINE + MINIMAL SPECS + OPEN SOURCE -->
+    <!-- ARCHITECTURE GRAPH + PLAIN CARDS + REALISTIC SPECS + OPEN SOURCE -->
     <section class="x-section reveal" id="architecture">
       <div class="wrap">
         <div class="x-head">
-          <span class="x-eyebrow">Architecture</span>
-          <h2 class="x-title">La synchro, <span class="grad">sans friction.</span></h2>
-          <p class="x-sub">Seul le premier transfert est long. Les suivants n’envoient que les fichiers modifiés grâce aux empreintes locales et aux liens physiques SFTP.</p>
+          <span class="x-eyebrow">Comment ça marche</span>
+          <h2 class="x-title">Tout le groupe joue, <span class="grad">zéro abonnement.</span></h2>
+          <p class="x-sub">Au lieu de louer un serveur cher allumé 24h/24, le jeu tourne sur le PC de l’ami qui lance la partie. Le stockage garde simplement le monde et les mods au chaud entre deux sessions.</p>
         </div>
 
-        <div class="pipeline-panel">
-          <div class="pipeline-head">
-            <h3>Flux Host Anywhere</h3>
-            <p>Aucun port à ouvrir sur votre box et aucune donnée dupliquée entre vos sauvegardes versionnées.</p>
-          </div>
-          <div class="pipeline-track">
-            <div class="pipeline-rail" aria-hidden="true">
-              <span class="pipeline-packet"></span>
-            </div>
-            <div class="pipeline-step">
-              <div class="pipeline-node">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
-              </div>
-              <h4>N’importe quel PC</h4>
-              <p>L’ami disponible héberge le jeu avec son CPU et sa RAM.</p>
-            </div>
-            <div class="pipeline-step">
-              <div class="pipeline-node">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>
-              </div>
-              <h4>Tunnel auto</h4>
-              <p>Hyperswarm P2P direct ou relais Reverse SSH de secours.</p>
-            </div>
-            <div class="pipeline-step">
-              <div class="pipeline-node">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
-              </div>
-              <h4>Sync différentielle</h4>
-              <p>Cache MD5 local et liens physiques SFTP <code>hardlink</code>.</p>
-            </div>
-            <div class="pipeline-step">
-              <div class="pipeline-node">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
-              </div>
-              <h4>Mini stockage</h4>
-              <p>Raspberry Pi, petit VPS ou VM Oracle gratuite (~10 Mo RAM).</p>
+        <div class="arch-graph-panel">
+          <div class="arch-graph-head">
+            <h3>Le flux en un coup d’œil</h3>
+            <div class="graph-legend">
+              <span class="graph-legend-item"><span class="legend-swatch emerald"></span>Connexion directe en jeu</span>
+              <span class="graph-legend-item"><span class="legend-swatch indigo"></span>Envoi des fichiers modifiés</span>
+              <span class="graph-legend-item"><span class="legend-swatch cyan"></span>Relais auto (0 réglage box)</span>
             </div>
           </div>
+
+          <svg class="arch-graph-svg" viewBox="0 0 960 300" fill="none" role="img" aria-label="Graphe du fonctionnement entre joueurs et stockage partagé">
+            <defs>
+              <filter id="ag-glow" x="-40%" y="-40%" width="180%" height="180%">
+                <feGaussianBlur stdDeviation="3" result="b"/>
+                <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+
+            <!-- Edges -->
+            <path id="ag-play" d="M 248 82 L 712 82" stroke="rgba(52,211,153,0.42)" stroke-width="2.2"/>
+            <path d="M 248 82 L 712 82" stroke="#34d399" stroke-width="2.2" class="graph-edge-flow"/>
+
+            <path id="ag-save" d="M 148 134 Q 170 218 358 218" stroke="rgba(129,140,248,0.42)" stroke-width="2"/>
+            <path d="M 148 134 Q 170 218 358 218" stroke="#818cf8" stroke-width="2" class="graph-edge-flow slow"/>
+
+            <path id="ag-relay" d="M 602 218 Q 790 218 812 134" stroke="rgba(56,189,248,0.34)" stroke-width="2" stroke-dasharray="6 6"/>
+            <path d="M 602 218 Q 790 218 812 134" stroke="#38bdf8" stroke-width="2" class="graph-edge-flow slow"/>
+
+            <path id="ag-next" d="M 480 176 L 480 128" stroke="rgba(129,140,248,0.42)" stroke-width="2"/>
+
+            <!-- Animated dots -->
+            <circle r="4.5" fill="#34d399" filter="url(#ag-glow)">
+              <animateMotion dur="3.1s" repeatCount="indefinite"><mpath href="#ag-play"/></animateMotion>
+            </circle>
+            <circle r="4" fill="#818cf8" filter="url(#ag-glow)">
+              <animateMotion dur="2.8s" repeatCount="indefinite"><mpath href="#ag-save"/></animateMotion>
+            </circle>
+            <circle r="4" fill="#38bdf8" filter="url(#ag-glow)">
+              <animateMotion dur="3.5s" repeatCount="indefinite"><mpath href="#ag-relay"/></animateMotion>
+            </circle>
+
+            <!-- Edge Pill Labels -->
+            <g font-family="Geist Mono, monospace" font-size="11.5" text-anchor="middle">
+              <rect x="358" y="48" width="244" height="24" rx="12" fill="#0d121f" stroke="rgba(52,211,153,0.38)"/>
+              <text x="480" y="64" fill="#6ee7b7">Partie en direct sans lag</text>
+
+              <rect x="114" y="198" width="194" height="24" rx="12" fill="#0d121f" stroke="rgba(129,140,248,0.38)"/>
+              <text x="211" y="214" fill="#c7d2fe">Sauvegarde à l’arrêt</text>
+
+              <rect x="652" y="198" width="204" height="24" rx="12" fill="#0d121f" stroke="rgba(56,189,248,0.38)"/>
+              <text x="754" y="214" fill="#7dd3fc">Relais si la box bloque</text>
+            </g>
+
+            <!-- Node 1: Host -->
+            <g class="graph-node">
+              <rect class="node-box" x="30" y="40" width="218" height="94" rx="16" fill="#121724" stroke="rgba(52,211,153,0.52)" stroke-width="1.3"/>
+              <circle class="graph-live-dot" cx="54" cy="68" r="4.5" fill="#34d399"/>
+              <text x="68" y="72" fill="#f4f6f8" font-family="Geist, sans-serif" font-size="15" font-weight="600">L’ami qui héberge</text>
+              <text x="50" y="96" fill="#a2abb8" font-family="Geist, sans-serif" font-size="12">Clique sur « Héberger ».</text>
+              <text x="50" y="114" fill="#8a94a2" font-family="Geist, sans-serif" font-size="11.5">Son PC fait tourner le monde.</text>
+            </g>
+
+            <!-- Node 2: Friends -->
+            <g class="graph-node">
+              <rect class="node-box" x="712" y="40" width="218" height="94" rx="16" fill="#121724" stroke="rgba(56,189,248,0.42)" stroke-width="1.3"/>
+              <circle cx="736" cy="68" r="4.5" fill="#38bdf8"/>
+              <text x="750" y="72" fill="#f4f6f8" font-family="Geist, sans-serif" font-size="15" font-weight="600">Les autres joueurs</text>
+              <text x="732" y="96" fill="#a2abb8" font-family="Geist, sans-serif" font-size="12">Cliquent sur « Rejoindre ».</text>
+              <text x="732" y="114" fill="#8a94a2" font-family="Geist, sans-serif" font-size="11.5">Aucun port box à ouvrir.</text>
+            </g>
+
+            <!-- Node 3: Storage -->
+            <g class="graph-node">
+              <rect class="node-box" x="358" y="176" width="244" height="96" rx="18" fill="#151b2e" stroke="rgba(129,140,248,0.65)" stroke-width="1.6"/>
+              <text x="480" y="206" text-anchor="middle" fill="#f4f6f8" font-family="Geist, sans-serif" font-size="15.5" font-weight="600">Stockage partagé (0 €)</text>
+              <text x="480" y="229" text-anchor="middle" fill="#6ee7b7" font-family="Geist Mono, monospace" font-size="11">Oracle gratuit · ou votre serveur</text>
+              <text x="480" y="251" text-anchor="middle" fill="#a2abb8" font-family="Geist, sans-serif" font-size="12">Le monde et les mods restent dispo</text>
+            </g>
+
+            <!-- Mini label connecting tomorrow's relay -->
+            <rect x="380" y="128" width="200" height="22" rx="11" fill="#0d121f" stroke="rgba(129,140,248,0.28)"/>
+            <text x="480" y="143" text-anchor="middle" fill="#a2abb8" font-family="Geist Mono, monospace" font-size="10.5">Demain, n’importe qui relance</text>
+          </svg>
+
+          <p class="arch-graph-note"><strong>Seul le premier téléchargement est long.</strong> Ensuite, le launcher envoie uniquement les fichiers qui ont vraiment changé.</p>
         </div>
 
         <div class="mini-grid-3">
           <div class="mini-card">
             <span class="mini-card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
-            <h3>Une clé .kore, zéro mot de passe</h3>
-            <p>Authentification <strong>Ed25519</strong> dans un fichier scellé AES-256-GCM, coffre local <strong>Windows DPAPI</strong> et moteur SFTP 100 % en mémoire.</p>
+            <h3>Un seul fichier d’invitation</h3>
+            <p>Votre admin vous envoie un petit fichier <code>.kore</code> à importer au premier lancement. Aucun mot de passe serveur à retenir et vos accès restent protégés automatiquement.</p>
           </div>
           <div class="mini-card">
             <span class="mini-card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="9"/></svg></span>
-            <h3>Sauvegardes versionnées</h3>
-            <p>Rollback en un clic depuis le panel et verrou anti-conflit <code>start.txt</code> déblocable sans ligne de commande.</p>
+            <h3>Sauvegardes automatiques</h3>
+            <p>À la fin de chaque session, vos progrès sont envoyés tout seuls et l’historique est conservé. Si un souci arrive, l’admin restaure une ancienne sauvegarde en un clic.</p>
           </div>
           <div class="mini-card">
-            <span class="mini-card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg></span>
-            <h3>Zéro WinSCP, zéro terminal</h3>
-            <p>Mods, <code>server.properties</code>, mises à jour du launcher, espace disque et console temps réel intégrés.</p>
+            <span class="mini-card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/></svg></span>
+            <h3>Tout se fait dans l’interface</h3>
+            <p>Pas besoin de toucher à un terminal ni de taper des commandes : ajout de mods, réglages du serveur, mises à jour du launcher et console en direct sont intégrés dans l’app.</p>
           </div>
         </div>
 
-        <!-- Minimal Hardware Specs -->
+        <!-- Realistic Specs + Zero Cost / Existing Server Choice -->
         <div class="specs-panel">
           <div class="specs-head">
-            <h3>Une machine minuscule suffit</h3>
-            <p>Le stockage ne fait tourner aucun calcul Minecraft : un vieux <strong>Raspberry Pi</strong> ou un <strong>VPS premier prix</strong> héberge le conteneur Docker sans effort.</p>
+            <h3>Gratuit à vie — ou sur votre propre machine</h3>
+            <p>Le but est de <strong>ne rien payer</strong>. Si vous avez déjà un petit serveur, un <strong>Raspberry Pi</strong> ou un mini-PC chez vous, posez-y simplement le stockage : vous évitez ainsi l’installation un peu longue d’<strong>Oracle gratuit</strong>.</p>
           </div>
           <div class="specs-grid">
             <div class="spec-item">
+              <span class="spec-label">Coût</span>
+              <span class="spec-val accent">0 €/mois</span>
+              <p class="spec-desc">Oracle gratuit à vie, ou votre propre machine déjà dispo à la maison.</p>
+            </div>
+            <div class="spec-item">
               <span class="spec-label">Processeur</span>
-              <span class="spec-val">1 vCPU</span>
-              <p class="spec-desc">ARM64 ou x86_64. Sert uniquement au SFTP et au relais SSH.</p>
+              <span class="spec-val">1 cœur</span>
+              <p class="spec-desc">Le jeu ne tourne pas dessus : sert juste à garder vos fichiers.</p>
             </div>
             <div class="spec-item">
               <span class="spec-label">Mémoire RAM</span>
-              <span class="spec-val accent">~10 Mo</span>
-              <p class="spec-desc">Conso du conteneur (256–512 Mo sur la machine suffisent largement).</p>
+              <span class="spec-val">512 Mo – 1 Go</span>
+              <p class="spec-desc">Réaliste pour faire tourner le système et garder des transferts fluides.</p>
             </div>
             <div class="spec-item">
-              <span class="spec-label">Stockage</span>
-              <span class="spec-val">10 – 150 Go</span>
-              <p class="spec-desc">Selon vos mondes. Aucun doublon grâce aux hardlinks SFTP.</p>
-            </div>
-            <div class="spec-item">
-              <span class="spec-label">Compatible</span>
-              <span class="spec-val">Pi · VPS · Oracle</span>
-              <p class="spec-desc">Raspberry Pi, vieux mini-PC, petit VPS ou Oracle Always Free (0 €).</p>
+              <span class="spec-label">Espace disque</span>
+              <span class="spec-val">20 – 150 Go</span>
+              <p class="spec-desc">Selon vos mondes. Les anciennes sauvegardes ne doublent pas la place.</p>
             </div>
           </div>
         </div>
@@ -217,8 +326,8 @@
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
               100 % open source
             </div>
-            <h3>Tout le projet est ouvert et auditable.</h3>
-            <p>Le launcher Electron, l’image Docker <code>ghcr.io/kaz-sh/kore-server:latest</code> et cette documentation sont entièrement <strong>open source</strong>. L’intégralité du code a été générée par IA : les retours, corrections et contributions sont accueillis avec grand plaisir.</p>
+            <h3>Tout le projet est ouvert et transparent.</h3>
+            <p>Le launcher, l’image serveur <code>ghcr.io/kaz-sh/kore-server:latest</code> et cette documentation sont entièrement <strong>open source</strong>. L’intégralité du code a été générée par IA : les retours, corrections et contributions sont accueillis avec grand plaisir.</p>
           </div>
           <a class="btn btn-ghost" href="https://github.com/kaz-SH/KORE_launcher" target="_blank" rel="noopener noreferrer">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.36.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.79-.01 3.17 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
@@ -230,13 +339,13 @@
 
     <hr class="x-divider">
 
-    <!-- LIVE INTERACTIVE LAUNCHER DEMO -->
+    <!-- LIVE INTERACTIVE LAUNCHER DEMO (EXACT REAL UI) -->
     <section class="x-section reveal" id="apercu">
       <div class="wrap">
         <div class="x-head">
           <span class="x-eyebrow">Interface</span>
-          <h2 class="x-title">Testez le launcher <span class="grad">directement ici.</span></h2>
-          <p class="x-sub">Naviguez dans une vraie réplique interactive de l’interface Electron : choisissez un modpack, simulez l’hébergement ou ouvrez le Panel Admin avec un compte fictif.</p>
+          <h2 class="x-title">Testez le vrai launcher <span class="grad">directement ici.</span></h2>
+          <p class="x-sub">Cliquez librement dans une réplique fidèle de l’application : lancez un modpack, simulez une session hôte ou ouvrez le Panel Admin avec le compte fictif.</p>
         </div>
 
         <div class="demo-shell">
@@ -266,14 +375,14 @@
         <div class="x-head">
           <span class="x-eyebrow">Comment s’organiser</span>
           <h2 class="x-title">Un seul admin suffit <span class="grad">pour tout le groupe.</span></h2>
-          <p class="x-sub">Pas besoin d’être développeur ou expert Linux : une seule personne suit le guide d’installation une fois pour toutes. Tous les autres se contentent de jouer.</p>
+          <p class="x-sub">Pas besoin d’être informaticien : une seule personne suit le guide d’installation une fois pour toutes. Tous les autres se contentent de jouer.</p>
         </div>
 
         <div class="roles-grid">
           <div class="role-panel">
             <span class="role-kicker">Tous les autres joueurs</span>
             <h3>Joueurs &amp; hôtes</h3>
-            <p>Rien à installer côté serveur ni aucune commande à taper. Vous importez le fichier <code>.kore</code> reçu de l’admin, vous jouez — et vous pouvez héberger la session quand vous voulez.</p>
+            <p>Rien à installer côté serveur ni aucune commande à taper. Vous importez le fichier <code>.kore</code> reçu de l’admin, vous jouez — et vous pouvez lancer la partie quand vous voulez.</p>
             <ul class="role-links">
               <li><a href="download.html"><span>Télécharger (Launcher &amp; Java 21)</span><span aria-hidden="true">→</span></a></li>
               <li><a href="docs/installation-utilisateur.html"><span>Guide d’installation joueur</span><span aria-hidden="true">→</span></a></li>
@@ -283,9 +392,9 @@
           <div class="role-panel role-admin">
             <span class="role-kicker">1 personne dans le groupe (sans expérience requise)</span>
             <h3>L’administrateur</h3>
-            <p>Son rôle est très simple et guidé clic par clic : installer une seule fois le stockage, partager le fichier <code>.kore</code> aux amis, ajouter les mods depuis le launcher et débloquer une session ou restaurer une sauvegarde en un clic si besoin.</p>
+            <p>Son rôle est très simple et guidé clic par clic : installer une seule fois le stockage (gratuit sur Oracle ou sur un serveur déjà chez vous), partager le fichier <code>.kore</code>, ajouter les mods et restaurer une sauvegarde si besoin.</p>
             <ul class="role-links">
-              <li><a href="docs/installation-administrateur.html"><span>Guide d’installation admin</span><span aria-hidden="true">→</span></a></li>
+              <li><a href="docs/installation-administrateur.html"><span>Guide admin</span><span aria-hidden="true">→</span></a></li>
               <li><a href="docs/panel-administrateur.html"><span>Découvrir le Panel Administrateur</span><span aria-hidden="true">→</span></a></li>
               <li><a href="docs/arborescence-stockage.html"><span>Organisation du stockage</span><span aria-hidden="true">→</span></a></li>
             </ul>
@@ -303,9 +412,9 @@
             <span class="brand-mark" aria-hidden="true"><span class="brand-k">K</span></span>
             <span class="brand-label">KORE.</span>
           </a>
-          <p class="footer-sig">Votre monde, sans hôte fixe.</p>
-          <div class="footer-tag">Host Anywhere · Raspberry Pi / VPS / Oracle · Open source</div>
-          <p class="footer-desc">Un launcher Minecraft moddé pensé pour jouer entre amis, sans location de serveur 24/7 ni hôte obligé de rester en ligne.</p>
+          <p class="footer-sig">Gratuit, et sans hôte fixe.</p>
+          <div class="footer-tag">0 €/mois · Oracle gratuit ou votre serveur · Open source</div>
+          <p class="footer-desc">Un launcher Minecraft moddé pensé pour jouer entre amis sans jamais payer d’abonnement ni bloquer le PC d’un seul joueur.</p>
         </div>
         <div class="footer-cols">
           <div class="footer-col">
@@ -320,9 +429,9 @@
           <div class="footer-col">
             <h4>Administration</h4>
             <ul>
-              <li><a href="docs/installation-administrateur.html">Oracle Cloud + Docker</a></li>
+              <li><a href="docs/installation-administrateur.html">Guide admin</a></li>
               <li><a href="docs/panel-administrateur.html">Panel Administrateur</a></li>
-              <li><a href="docs/arborescence-stockage.html">Arborescence /serveur</a></li>
+              <li><a href="docs/arborescence-stockage.html">Organisation du stockage</a></li>
             </ul>
           </div>
           <div class="footer-col">
@@ -339,8 +448,8 @@
       <div class="footer-bottom">
         <span>KORE Launcher · 100 % open source · Code généré par IA</span>
         <div class="footer-checks">
-          <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>0 €/mois Oracle Always Free</span>
-          <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>SFTP 100 % en mémoire</span>
+          <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>0 €/mois sans serveur loué</span>
+          <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Tout se fait dans l’interface</span>
           <span><a href="index.html">FR</a> · <a href="en/index.html">EN</a></span>
         </div>
       </div>
