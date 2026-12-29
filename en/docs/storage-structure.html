@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Storage Structure — KORE Launcher</title>
+  <meta name="description" content="Exact /serveur remote directory layout, file roles, SFTP hardlinks, and Docker volumes.">
+  <link rel="icon" href="../../favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body data-base="../../">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="docs-sidebar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg></button>
+        <a class="brand" href="../../en/index.html">
+          <span class="brand-mark" aria-hidden="true"><span class="brand-k">K</span></span>
+          <span class="brand-label">KORE<span class="brand-suffix"> Launcher</span></span>
+        </a>
+        <nav class="top-nav" aria-label="Navigation principale">
+          <a href="../../en/index.html">Home</a>
+          <a href="../../en/docs/index.html" aria-current="page">Documentation</a>
+          <a href="../../en/docs/user-installation.html">Player Guide</a>
+          <a href="../../en/docs/admin-installation.html">Admin Setup</a>
+          <a href="../../en/docs/troubleshooting.html">Troubleshooting</a>
+        </nav>
+      </div>
+      <div class="topbar-right">
+        <button type="button" class="search-trigger" data-search-open aria-label="Search">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="search-label">Search</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <a href="../../docs/arborescence-stockage.html" class="" hreflang="fr">FR</a>
+          <a href="#" class="active" hreflang="en">EN</a>
+        </div>
+        <a class="icon-btn" href="https://github.com/kaz-SH/KORE_launcher" target="_blank" rel="noopener noreferrer" title="KORE Launcher GitHub repository" aria-label="KORE Launcher GitHub repository">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.36.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.79-.01 3.17 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  
+  <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+  <div class="docs-shell">
+    <aside class="sidebar" id="docs-sidebar" aria-label="Documentation">
+      <div class="sidebar-group"><h2 class="sidebar-group-title">Getting started</h2><ul class="sidebar-nav"><li><a href="index.html">Wiki Overview</a></li><li><a href="user-installation.html">Player Guide</a></li></ul></div><div class="sidebar-group"><h2 class="sidebar-group-title">Administration</h2><ul class="sidebar-nav"><li><a href="admin-installation.html">Oracle Cloud + Docker</a></li><li><a href="admin-panel.html">Admin Panel</a></li><li><a href="storage-structure.html" aria-current="page">Storage Structure</a></li></ul></div><div class="sidebar-group"><h2 class="sidebar-group-title">Help</h2><ul class="sidebar-nav"><li><a href="troubleshooting.html">Troubleshooting</a></li></ul></div>
+    </aside>
+    <main class="docs-main">
+      <article class="docs-article">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="index.html">Documentation</a><span class="sep">/</span><span class="current">Storage Structure</span></nav>
+        <div class="prose">
+          <h1 id="storage-structure-serveur">Storage Structure (<code>/serveur</code>)</h1>
+<p>This page shows the exact layout stored on the remote SFTP server (Docker container or Linux NAS) and explains the Docker volumes.</p>
+<hr>
+<h2 id="1-directory-tree">1. Directory Tree<a class="heading-anchor" href="#1-directory-tree" aria-label="Lien direct">#</a></h2>
+<div class="code-block"><div class="code-header"><span class="code-lang">text</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">/serveur/
+├── modpacks/
+│   └── &lt;ModpackName&gt;/
+│       ├── mods/                  # Client .jar mods
+│       ├── saves/
+│       │   ├── sauvegarde1/       # Versioned server save #1 (+ checksums.json)
+│       │   └── sauvegarde2/       # Versioned server save #2 (+ checksums.json)
+│       ├── version.txt            # Minecraft version (e.g. 1.20.1)
+│       ├── f_ver.txt              # Forge / NeoForge version (e.g. 47.2.0)
+│       ├── m_ver.txt              # Modpack version (e.g. 1.0)
+│       ├── type.txt               # Modloader: &quot;forge&quot; or &quot;neoforge&quot;
+│       ├── start.txt              # Active session lock (created by the host)
+│       ├── p2p.txt                # Active Hyperswarm P2P topic
+│       ├── ssh_tunnel.txt         # Active Reverse SSH relay loopback port
+│       ├── live_console.log       # Temporary live console log tail (active session only)
+│       ├── cmd_remote.txt         # Remote console command queue
+│       └── version_manifest.json  # Latest active save ID
+├── launcher_update/               # KORE-Setup-X.X.X.exe installers
+├── mdp.txt                        # Global Admin Panel password
+├── maintenance.txt                # (Optional) Enables global maintenance mode
+└── force_ssh_relay.txt            # (Optional) Forces Reverse SSH relay</code></pre></div>
+<hr>
+<h2 id="2-file-reference">2. File Reference<a class="heading-anchor" href="#2-file-reference" aria-label="Lien direct">#</a></h2>
+<h3 id="at-serveur-root">At <code>/serveur/</code> root<a class="heading-anchor" href="#at-serveur-root" aria-label="Lien direct">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>File / Folder</th><th>Purpose</th></tr></thead><tbody><tr><td><code>modpacks/</code></td><td>One isolated folder per modpack. Empty on a fresh install (no automatic <code>Default</code>).</td></tr><tr><td><code>launcher_update/</code></td><td>Stores <code>KORE-Setup-X.Y.Z.exe</code> installers for the auto-updater.</td></tr><tr><td><code>mdp.txt</code></td><td>Admin Panel password checked across all admins.</td></tr><tr><td><code>maintenance.txt</code></td><td>When present, shows the global maintenance screen <em>(optional text = estimated return time)</em>.</td></tr><tr><td><code>force_ssh_relay.txt</code></td><td>When present, forces all players onto the Reverse SSH relay instead of direct P2P.</td></tr></tbody></table></div>
+<h3 id="inside-serveurmodpacksmodpackname">Inside <code>/serveur/modpacks/&lt;ModpackName&gt;/</code><a class="heading-anchor" href="#inside-serveurmodpacksmodpackname" aria-label="Lien direct">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>File / Folder</th><th>Purpose</th></tr></thead><tbody><tr><td><code>mods/</code></td><td><code>.jar</code> mods synced to the <strong>Client</strong> before launch.</td></tr><tr><td><code>saves/sauvegardeN/</code></td><td>Versioned server snapshots (world, configs, server mods, <code>checksums.json</code>). Unchanged files use <strong>SFTP hardlinks (<code>hardlink@openssh.com</code>)</strong>: zero duplicated disk space.</td></tr><tr><td><code>version_manifest.json</code></td><td><code>{&quot;version&quot;: N}</code> pointing to the latest active <code>sauvegardeN</code>.</td></tr><tr><td><code>version.txt</code></td><td>Target Minecraft version.</td></tr><tr><td><code>f_ver.txt</code></td><td>Exact Forge or NeoForge version.</td></tr><tr><td><code>m_ver.txt</code></td><td>Modpack version.</td></tr><tr><td><code>type.txt</code></td><td>Modloader: <code>forge</code> or <code>neoforge</code> <em>(defaults to <code>forge</code> if missing)</em>.</td></tr><tr><td><code>start.txt</code></td><td><strong>Conflict lock</strong>: exists only while a host is running a session.</td></tr><tr><td><code>p2p.txt</code></td><td>Active Hyperswarm topic published by the host.</td></tr><tr><td><code>ssh_tunnel.txt</code></td><td>Loopback port opened on the VPS for the Reverse SSH fallback relay.</td></tr><tr><td><code>live_console.log</code></td><td>Latest console log lines published by the active host (32 KB max) for the Admin Panel <strong>Console</strong> tab; deleted automatically on shutdown.</td></tr><tr><td><code>cmd_remote.txt</code></td><td>Command written by an admin and executed by the active host within 5 s.</td></tr></tbody></table></div>
+<hr>
+<h2 id="3-docker-isolation--named-volumes">3. Docker Isolation &amp; Named Volumes<a class="heading-anchor" href="#3-docker-isolation--named-volumes" aria-label="Lien direct">#</a></h2>
+<p>Inside the official container (<code>ghcr.io/kaz-sh/kore-server:latest</code>):</p>
+<ul><li>User <code>kore_sftp</code> is jailed in <strong>Chroot <code>/srv/kore</code></strong> (<code>root:root</code>, <code>755</code>), so the launcher sees <code>/serveur</code> (physically <code>/srv/kore/serveur</code>).</li>
+<li><p>Data lives in <strong>3 named Docker volumes</strong>, completely separate from the container (removing the container does not delete them):</p>
+<ul><li><strong><code>kore_serveur</code></strong> → <code>/srv/kore/serveur</code> (modpacks, saves, <code>mdp.txt</code>, <code>launcher_update</code>).</li>
+<li><strong><code>kore_keys</code></strong> → <code>/keys</code> (authorized SSH public key for <code>kore_sftp</code>).</li>
+<li><strong><code>kore_host_keys</code></strong> → <code>/etc/ssh/host_keys</code> (SSH host keys, preventing fingerprint warnings on restart).</li></ul></li></ul>
+        </div>
+        <nav class="doc-pager" aria-label="Pagination"><a class="pager-link prev" href="admin-panel.html"><span class="pager-dir">← Previous</span><span class="pager-title">Admin Panel</span></a><a class="pager-link next" href="troubleshooting.html"><span class="pager-dir">Next →</span><span class="pager-title">Troubleshooting</span></a></nav>
+      </article>
+    </main>
+    <aside class="toc" aria-label="On this page">
+      <h2 class="toc-title">On this page</h2><ul class="toc-list"><li><a href="#1-directory-tree" class="toc-h2">1. Directory Tree</a></li><li><a href="#2-file-reference" class="toc-h2">2. File Reference</a></li><li><a href="#at-serveur-root" class="toc-h3">At /serveur/ root</a></li><li><a href="#inside-serveurmodpacksmodpackname" class="toc-h3">Inside /serveur/modpacks/&lt;ModpackName&gt;/</a></li><li><a href="#3-docker-isolation--named-volumes" class="toc-h2">3. Docker Isolation &amp; Named Volumes</a></li></ul>
+    </aside>
+  </div>
+
+  <div class="modal-backdrop" id="search-modal" hidden>
+    <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search">
+      <div class="search-input-row">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="search-input" type="search" placeholder="Search documentation…" autocomplete="off">
+      </div>
+      <div class="search-results" id="search-results"></div>
+      <div class="search-hint">
+        <span>Enter to open · Esc to close</span>
+        <span>KORE Wiki</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true">
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+    <img id="lightbox-img" src="" alt="">
+    <div class="lightbox-caption" id="lightbox-caption"></div>
+  </div>
+
+  <script src="../../assets/search-index.js"></script>
+  <script src="../../assets/app.js"></script>
+</body>
+</html>

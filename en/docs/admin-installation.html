@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administrator Installation Guide — KORE Launcher</title>
+  <meta name="description" content="Deploy a free (€0/month) KORE storage server on Oracle Cloud Always Free with Docker.">
+  <link rel="icon" href="../../favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body data-base="../../">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="docs-sidebar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg></button>
+        <a class="brand" href="../../en/index.html">
+          <span class="brand-mark" aria-hidden="true"><span class="brand-k">K</span></span>
+          <span class="brand-label">KORE<span class="brand-suffix"> Launcher</span></span>
+        </a>
+        <nav class="top-nav" aria-label="Navigation principale">
+          <a href="../../en/index.html">Home</a>
+          <a href="../../en/docs/index.html">Documentation</a>
+          <a href="../../en/docs/user-installation.html">Player Guide</a>
+          <a href="../../en/docs/admin-installation.html" aria-current="page">Admin Setup</a>
+          <a href="../../en/docs/troubleshooting.html">Troubleshooting</a>
+        </nav>
+      </div>
+      <div class="topbar-right">
+        <button type="button" class="search-trigger" data-search-open aria-label="Search">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="search-label">Search</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <a href="../../docs/installation-administrateur.html" class="" hreflang="fr">FR</a>
+          <a href="#" class="active" hreflang="en">EN</a>
+        </div>
+        <a class="icon-btn" href="https://github.com/kaz-SH/KORE_launcher" target="_blank" rel="noopener noreferrer" title="KORE Launcher GitHub repository" aria-label="KORE Launcher GitHub repository">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.36.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.79-.01 3.17 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  
+  <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+  <div class="docs-shell">
+    <aside class="sidebar" id="docs-sidebar" aria-label="Documentation">
+      <div class="sidebar-group"><h2 class="sidebar-group-title">Getting started</h2><ul class="sidebar-nav"><li><a href="index.html">Wiki Overview</a></li><li><a href="user-installation.html">Player Guide</a></li></ul></div><div class="sidebar-group"><h2 class="sidebar-group-title">Administration</h2><ul class="sidebar-nav"><li><a href="admin-installation.html" aria-current="page">Oracle Cloud + Docker</a></li><li><a href="admin-panel.html">Admin Panel</a></li><li><a href="storage-structure.html">Storage Structure</a></li></ul></div><div class="sidebar-group"><h2 class="sidebar-group-title">Help</h2><ul class="sidebar-nav"><li><a href="troubleshooting.html">Troubleshooting</a></li></ul></div>
+    </aside>
+    <main class="docs-main">
+      <article class="docs-article">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="index.html">Documentation</a><span class="sep">/</span><span class="current">Oracle Cloud + Docker</span></nav>
+        <div class="prose">
+          <h1 id="administrator-installation-guide--oracle-cloud-always-free--docker">Administrator Installation Guide — Oracle Cloud (Always Free) + Docker</h1>
+<p>This step-by-step guide deploys a <strong>100% free (€0/month)</strong> KORE storage server on an Oracle Cloud VM, set up once to run for years (<em>setup &amp; forget</em>).</p>
+<div class="callout"><p><strong>No GitHub clone is needed on the VM</strong>: the official image <code>ghcr.io/kaz-sh/kore-server:latest</code> (multi-arch <code>amd64</code> + <code>arm64</code>) already contains the SSH config, restricted user, and KORE folder layout.</p></div>
+<hr>
+<h2 id="always-free-quotas-to-respect-0month">Always Free Quotas to Respect (€0/month)<a class="heading-anchor" href="#always-free-quotas-to-respect-0month" aria-label="Lien direct">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>Resource</th><th>Oracle Always Free limit</th><th>Recommended for KORE</th></tr></thead><tbody><tr><td><strong>Ampere VM (ARM64)</strong></td><td>Up to <strong>4 OCPU / 24 GB RAM</strong> total</td><td><code>VM.Standard.A1.Flex</code> — <strong>1 OCPU / 6 GB RAM</strong></td></tr><tr><td><strong>AMD VM (x86_64)</strong></td><td>Up to <strong>2</strong> <code>VM.Standard.E2.1.Micro</code> (1/8 OCPU / 1 GB RAM)</td><td><strong>Enough</strong> for KORE (SFTP + SSH relay)</td></tr><tr><td><strong>Storage (Boot + Block)</strong></td><td><strong>200 GB max</strong> total per account</td><td>Boot volume at <strong>150 GB</strong> (VPU = <strong><code>10</code></strong> default)</td></tr><tr><td><strong>Outbound bandwidth</strong></td><td><strong>10 TB / month</strong> free</td><td>Far above a friend group's needs</td></tr><tr><td><strong>Public IPv4</strong></td><td>1 per Always Free VM</td><td>Included</td></tr></tbody></table></div>
+<p><strong>Golden rules to avoid charges:</strong></p>
+<ul><li>Check the <strong><code>Always Free-eligible</code></strong> badge at every choice in the Oracle console.</li>
+<li><strong>Never exceed 200 GB</strong> of combined storage.</li>
+<li>Do <strong>not</strong> enable paid <em>Boot volume backup policies</em> or paid <em>Load Balancers</em>.</li>
+<li>After the 30-day free trial credits expire, <strong>Oracle does not charge you</strong> unless you manually upgrade to a paid account.</li></ul>
+<hr>
+<h2 id="step-1--create-a-free-oracle-cloud-account">Step 1 — Create a Free Oracle Cloud Account<a class="heading-anchor" href="#step-1--create-a-free-oracle-cloud-account" aria-label="Lien direct">#</a></h2>
+<ol><li>Go to <a href="https://www.oracle.com/cloud/free/" target="_blank" rel="noopener noreferrer">cloud.oracle.com/free</a> and create an <strong>Always Free</strong> account.</li>
+<li>Pick your <strong>Home Region</strong> (<strong>permanent</strong>, cannot be changed later) — choose the region closest to your players (e.g. <code>France Central (Paris)</code> or <code>France South (Marseille)</code>).</li>
+<li>A credit card is required only for identity verification (temporary ~€1 hold, immediately released).</li>
+<li>Confirm your email and sign in to the Oracle Cloud console.</li></ol>
+<hr>
+<h2 id="step-2--create-the-vm-click-by-click">Step 2 — Create the VM (Click by Click)<a class="heading-anchor" href="#step-2--create-the-vm-click-by-click" aria-label="Lien direct">#</a></h2>
+<p>In the Oracle console: <strong>☰ (top left) → Compute → Instances</strong> (or click <strong>Instances</strong> under <strong>Pinned</strong> on the home screen), then <strong>Create instance</strong>:</p>
+<figure class="doc-figure"><button type="button" class="doc-figure-btn" data-lightbox aria-label="Quick shortcut to Instances from the Oracle Cloud home screen"><img src="../../assets/images/oracle/oracle-10-open-instances.png" alt="Quick shortcut to Instances from the Oracle Cloud home screen"></button><figcaption>Quick shortcut to Instances from the Oracle Cloud home screen</figcaption></figure>
+<ol><li><strong>Basic information — Name &amp; Placement</strong>: enter <code>kore-server</code> and leave the default Availability Domain.</li>
+<li><p><strong>Image</strong>: click <strong>Change image</strong> → select <strong><code>Canonical Ubuntu</code></strong> → <strong><code>24.04</code></strong> (or <code>22.04</code>) → check <strong>Free</strong> / <strong><code>Always Free-eligible</code></strong> → <strong>Select image</strong>.</p>
+<figure class="doc-figure"><button type="button" class="doc-figure-btn" data-lightbox aria-label="Default Image and Shape step"><img src="../../assets/images/oracle/oracle-01-image-shape.png" alt="Default Image and Shape step"></button><figcaption>Default Image and Shape step</figcaption></figure>
+<figure class="doc-figure"><button type="button" class="doc-figure-btn" data-lightbox aria-label="Selecting Canonical Ubuntu 24.04"><img src="../../assets/images/oracle/oracle-02-select-ubuntu.png" alt="Selecting Canonical Ubuntu 24.04"></button><figcaption>Selecting Canonical Ubuntu 24.04</figcaption></figure></li>
+<li><p><strong>Shape</strong>: click <strong>Change shape</strong>:</p>
+<ul><li><strong>Option A (recommended)</strong>: <strong>Ampere</strong> → <code>VM.Standard.A1.Flex</code> → <strong>1 OCPU</strong>, <strong>6 GB RAM</strong> (<code>Always Free-eligible</code>).</li>
+<li><strong>Option B (if <em>Out of host capacity</em> on Ampere)</strong>: <strong>Specialty and previous generation</strong> → <strong><code>VM.Standard.E2.1.Micro</code></strong> (AMD x86_64, <code>Always Free-eligible</code>). KORE SFTP uses ~10 MB RAM.</li></ul>
+<figure class="doc-figure"><button type="button" class="doc-figure-btn" data-lightbox aria-label="AMD VM.Standard.E2.1.Micro Always Free shape"><img src="../../assets/images/oracle/oracle-03-shape-micro.png" alt="AMD VM.Standard.E2.1.Micro Always Free shape"></button><figcaption>AMD VM.Standard.E2.1.Micro Always Free shape</figcaption></figure>
+<figure class="doc-figure"><button type="button" class="doc-figure-btn" data-lightbox aria-label="Selecting Ampere VM.Standard.A1.Flex 1 OCPU / 6 GB RAM"><img src="../../assets/images/oracle/oracle-04-shape-ampere.png" alt="Selecting Ampere VM.Standard.A1.Flex 1 OCPU / 6 GB RAM"></button><figcaption>Selecting Ampere VM.Standard.A1.Flex 1 OCPU / 6 GB RAM</figcaption></figure></li>
+<li><p><strong>Security</strong>: keep <strong>Shielded instance</strong> and defaults, then continue.</p>
+<figure class="doc-figure"><button type="button" class="doc-figure-btn" data-lightbox aria-label="Security step kept at defaults"><img src="../../assets/images/oracle/oracle-05-security.png" alt="Security step kept at defaults"></button><figcaption>Security step kept at defaults</figcaption></figure></li>
+<li><p><strong>Networking</strong>: keep <strong>Create new virtual cloud network</strong> and <strong>Create new public subnet</strong>; make sure <strong>Assign a public IPv4 address</strong> is checked.</p>
+<figure class="doc-figure"><button type="button" class="doc-figure-btn" data-lightbox aria-label="Networking step — Primary VNIC and new VCN/Subnet"><img src="../../assets/images/oracle/oracle-06-networking.png" alt="Networking step — Primary VNIC and new VCN/Subnet"></button><figcaption>Networking step — Primary VNIC and new VCN/Subnet</figcaption></figure></li>
+<li><p><strong>Add SSH keys</strong>: keep <strong>Generate a key pair for me</strong> and click <strong>Download private key</strong> (<code>ssh-key-xxxx.key</code>). This is your <strong>VM admin key</strong> (port <code>22</code>). You can optionally download the public key too.</p>
+<figure class="doc-figure"><button type="button" class="doc-figure-btn" data-lightbox aria-label="Generating and downloading SSH keys"><img src="../../assets/images/oracle/oracle-07-ssh-keys.png" alt="Generating and downloading SSH keys"></button><figcaption>Generating and downloading SSH keys</figcaption></figure></li>
+<li><p><strong>Storage — Boot volume</strong>:</p>
+<ul><li>Enable <strong>Specify a custom boot volume size and performance setting</strong> and enter <strong><code>150</code></strong> GB.</li>
+<li>Keep <strong>Boot volume performance (VPU)</strong> at <strong><code>10</code></strong> (<em>Balanced</em>, free).</li>
+<li><strong>💡 About &quot;View estimated cost&quot;</strong>: Oracle often displays a monthly estimate (e.g. €5–€10/month) for the boot volume even at 150 GB. <strong>That is normal</strong> — the estimator ignores the Always Free quota. As long as total storage stays <strong>≤ 200 GB</strong> with VPU = <strong><code>10</code></strong> and <strong><code>Always Free-eligible</code></strong>, the real bill is <strong>€0.00/month</strong>.</li></ul>
+<figure class="doc-figure"><button type="button" class="doc-figure-btn" data-lightbox aria-label="Setting Boot volume size to 150 GB and VPU 10"><img src="../../assets/images/oracle/oracle-08-boot-volume.png" alt="Setting Boot volume size to 150 GB and VPU 10"></button><figcaption>Setting Boot volume size to 150 GB and VPU 10</figcaption></figure></li>
+<li><p><strong>Review → Create</strong>: double-check <strong><code>Always Free-eligible</code></strong> everywhere, then click <strong>Create</strong>.</p>
+<figure class="doc-figure"><button type="button" class="doc-figure-btn" data-lightbox aria-label="Review step and Create button"><img src="../../assets/images/oracle/oracle-09-review-create.png" alt="Review step and Create button"></button><figcaption>Review step and Create button</figcaption></figure></li>
+<li><p>Wait ~1 minute until status turns green (<strong>Running</strong>), then copy the <strong>Public IP</strong> from the instances list (or the <strong>Networking</strong> tab).</p>
+<figure class="doc-figure"><button type="button" class="doc-figure-btn" data-lightbox aria-label="Instances list showing kore-server in Running state"><img src="../../assets/images/oracle/oracle-11-instances-list.png" alt="Instances list showing kore-server in Running state"></button><figcaption>Instances list showing kore-server in Running state</figcaption></figure></li></ol>
+<hr>
+<h2 id="step-3--open-tcp-port-2222-in-the-oracle-console">Step 3 — Open TCP Port <code>2222</code> in the Oracle Console<a class="heading-anchor" href="#step-3--open-tcp-port-2222-in-the-oracle-console" aria-label="Lien direct">#</a></h2>
+<p>The KORE container listens on port <strong><code>2222</code></strong> (separate from VM admin SSH on port <code>22</code>). <strong>Missing this rule causes a <em>Timeout</em> in the launcher.</strong> <em>(With Docker <code>-p 2222:22</code>, no manual <code>iptables</code> rule is needed on the VM: Docker handles <code>PREROUTING</code>/<code>FORWARD</code> routing automatically.)</em></p>
+<ol><li><p>Click <strong><code>kore-server</code></strong>, open the <strong>Networking</strong> tab <em>(where you can also find your <strong>Public IPv4 address</strong>)</em>, then scroll down to <strong>Attached VNICs</strong>.</p>
+<figure class="doc-figure"><button type="button" class="doc-figure-btn" data-lightbox aria-label="Instance Networking tab and public IPv4 address"><img src="../../assets/images/oracle/oracle-12-networking-tab.png" alt="Instance Networking tab and public IPv4 address"></button><figcaption>Instance Networking tab and public IPv4 address</figcaption></figure></li>
+<li><p>In the <strong>Subnet/VLAN link</strong> column, click the <strong>Subnet</strong> name (e.g. <code>subnet-xxxxxxxx</code>).</p>
+<figure class="doc-figure"><button type="button" class="doc-figure-btn" data-lightbox aria-label="Attached VNICs section — link to the Subnet"><img src="../../assets/images/oracle/oracle-13-attached-vnics.png" alt="Attached VNICs section — link to the Subnet"></button><figcaption>Attached VNICs section — link to the Subnet</figcaption></figure></li>
+<li><p>Open the <strong>Security</strong> tab, then click <strong>Default Security List for vcn-xxxxxxxx</strong>.</p>
+<figure class="doc-figure"><button type="button" class="doc-figure-btn" data-lightbox aria-label="Subnet Security tab and Default Security List"><img src="../../assets/images/oracle/oracle-14-security-list.png" alt="Subnet Security tab and Default Security List"></button><figcaption>Subnet Security tab and Default Security List</figcaption></figure></li>
+<li><p>Open the <strong>Security rules</strong> tab, then click <strong>Add Ingress Rules</strong>.</p>
+<figure class="doc-figure"><button type="button" class="doc-figure-btn" data-lightbox aria-label="Security rules tab and Add Ingress Rules button"><img src="../../assets/images/oracle/oracle-15-security-rules.png" alt="Security rules tab and Add Ingress Rules button"></button><figcaption>Security rules tab and Add Ingress Rules button</figcaption></figure></li>
+<li><p>Fill in the form exactly:</p>
+<ul><li><strong>Source Type</strong>: <code>CIDR</code></li>
+<li><strong>Source CIDR</strong>: <code>0.0.0.0/0</code></li>
+<li><strong>IP Protocol</strong>: <code>TCP</code></li>
+<li><strong>Source Port Range</strong>: <em>(leave empty = All)</em></li>
+<li><strong>Destination Port Range</strong>: <strong><code>2222</code></strong></li>
+<li><strong>Description</strong>: <code>KORE-SFTP</code></li></ul>
+<figure class="doc-figure"><button type="button" class="doc-figure-btn" data-lightbox aria-label="TCP 2222 ingress rule form (KORE-SFTP)"><img src="../../assets/images/oracle/oracle-16-ingress-rule-form.png" alt="TCP 2222 ingress rule form (KORE-SFTP)"></button><figcaption>TCP 2222 ingress rule form (KORE-SFTP)</figcaption></figure></li>
+<li>Click <strong>Add Ingress Rules</strong> <em>(or <strong>Save changes</strong> when editing)</em> to confirm.</li></ol>
+<hr>
+<h2 id="step-4--install-docker-and-start-kore-no-github-clone">Step 4 — Install Docker and Start KORE (No GitHub Clone)<a class="heading-anchor" href="#step-4--install-docker-and-start-kore-no-github-clone" aria-label="Lien direct">#</a></h2>
+<h3 id="1-connect-to-the-vm-via-ssh">1. Connect to the VM via SSH<a class="heading-anchor" href="#1-connect-to-the-vm-via-ssh" aria-label="Lien direct">#</a></h3>
+<p>On Windows, downloaded <code>.key</code> files have overly open permissions (<code>UNPROTECTED PRIVATE KEY FILE!</code>). In <strong>PowerShell</strong>, <strong>lock permissions first</strong> before connecting:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">powershell</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-powershell"># 1. Mandatory on Windows: restrict key access to your user only
+icacls &quot;C:\path\to\ssh-key.key&quot; /inheritance:r /grant:r &quot;$($env:USERNAME):(R)&quot;
+
+# 2. Connect via SSH to the Ubuntu VM
+ssh -i &quot;C:\path\to\ssh-key.key&quot; ubuntu@&lt;ORACLE_PUBLIC_IP&gt;</code></pre></div>
+<p><em>(Type <code>yes</code> at the first connection prompt.)</em></p>
+<h3 id="2-install-docker">2. Install Docker<a class="heading-anchor" href="#2-install-docker" aria-label="Lien direct">#</a></h3>
+<div class="code-block"><div class="code-header"><span class="code-lang">bash</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-bash">curl -fsSL https://get.docker.com | sudo sh</code></pre></div>
+<h3 id="3-pull-and-run-the-kore-container">3. Pull and Run the KORE Container<a class="heading-anchor" href="#3-pull-and-run-the-kore-container" aria-label="Lien direct">#</a></h3>
+<p>This command sets two temporary defaults: Admin Panel password <strong><code>admin</code></strong> (<code>KORE_ADMIN_PASSWORD</code>) and initial <code>.kore</code> activation code <strong><code>0000</code></strong> (<code>KORE_ACTIVATION_CODE</code>). <strong>Change both right after setup</strong> (see <a href="#step-6--change-default-credentials-in-the-launcher">Step 6</a> below):</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">bash</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-bash">sudo docker run -d --name kore --restart unless-stopped \
+  -p 2222:22 \
+  -e KORE_ADMIN_PASSWORD=&quot;admin&quot; \
+  -e KORE_ACTIVATION_CODE=&quot;0000&quot; \
+  -e KORE_KEEPALIVE=true \
+  -e KORE_KEEPALIVE_LOAD=30 \
+  -v kore_serveur:/srv/kore/serveur \
+  -v kore_keys:/keys \
+  -v kore_host_keys:/etc/ssh/host_keys \
+  -v ~/kore-output:/output \
+  ghcr.io/kaz-sh/kore-server:latest</code></pre></div>
+<div class="callout"><p><strong>Note on <code>KORE_KEEPALIVE</code></strong> <em>(optional, off by default if you remove these two lines)</em>: keeps ~30% CPU activity while no launcher is connected and automatically pauses to <strong>0%</strong> as soon as any KORE Launcher connects over SFTP.</p></div>
+<p>On first start, the container automatically creates:</p>
+<ul><li>the restricted user <code>kore_sftp</code> (<strong>Chroot <code>/srv/kore</code></strong>, <code>ForceCommand internal-sftp</code>, <strong>SSH key only</strong>, Reverse SSH relay restricted to <code>127.0.0.1:*</code>),</li>
+<li><code>/srv/kore/serveur/{modpacks,launcher_update,mdp.txt}</code> <em>(no empty <code>Default</code> modpack is created)</em>,</li>
+<li>an <strong>Ed25519</strong> keypair, auto-detected public IP, and the sealed <strong><code>~/kore-output/kore-config.kore</code></strong> <em>(the plaintext temporary private key is wiped immediately)</em>.</li></ul>
+<p><strong>If something went wrong: reset the container and start over</strong></p>
+<p>A simple <code>docker restart</code> does not re-read <code>-e</code> flags, and deleting only the container does <strong>not</strong> remove its Docker volumes or cached image. Run one of these on the VM, then <strong>re-run <code>sudo docker run</code> above</strong>:</p>
+<ul><li><p><strong>Regenerate only SSH keys and <code>kore-config.kore</code> <em>(keeps modpacks &amp; saves)</strong></em>:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">bash</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-bash">sudo docker rm -f kore
+sudo docker volume rm kore_keys
+sudo rm -f ~/kore-output/kore-config.kore</code></pre></div></li>
+<li><p><strong>Full clean reset <em>(⚠️ also deletes <code>kore_serveur</code>: all modpacks, saves, and <code>mdp.txt</code>, and refreshes the image)</strong></em>:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">bash</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-bash">sudo docker rm -f kore
+sudo docker volume rm kore_serveur kore_keys kore_host_keys
+sudo rm -f ~/kore-output/kore-config.kore
+sudo docker pull ghcr.io/kaz-sh/kore-server:latest</code></pre></div>
+<p><em>(Optional check: <code>sudo docker ps -a</code> and <code>sudo docker volume ls</code> should both be empty.)</em></p></li></ul>
+<h3 id="4-check-the-logs">4. Check the Logs<a class="heading-anchor" href="#4-check-the-logs" aria-label="Lien direct">#</a></h3>
+<div class="code-block"><div class="code-header"><span class="code-lang">bash</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-bash">sudo docker logs kore</code></pre></div>
+<p>You should see <code>[KORE] Fichier scellé prêt : ./output/kore-config.kore</code> followed by <code>Démarrage du serveur OpenSSH</code>.</p>
+<h3 id="5-download-kore-configkore-and-clean-up-the-vm">5. Download <code>kore-config.kore</code> and Clean Up the VM<a class="heading-anchor" href="#5-download-kore-configkore-and-clean-up-the-vm" aria-label="Lien direct">#</a></h3>
+<p>No need to open a second terminal: <code>kore</code> runs in the background (<code>-d</code>). <strong><code>scp</code> must run on your Windows PC, not inside the VM.</strong></p>
+<p>In the <strong>same PowerShell window</strong>:</p>
+<ol><li><p><strong>Exit the SSH session</strong> with <code>logout</code> (until you see <code>PS C:\...&gt;</code>):</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">bash</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-bash">logout</code></pre></div></li>
+<li><p><strong>Download the sealed file</strong> into <strong>Downloads</strong>:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">powershell</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-powershell">scp -i &quot;C:\path\to\ssh-key.key&quot; ubuntu@&lt;ORACLE_PUBLIC_IP&gt;:~/kore-output/kore-config.kore &quot;$HOME\Downloads\kore-config.kore&quot;</code></pre></div></li>
+<li><p><strong>Delete the leftover copy</strong> on the VM:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">powershell</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-powershell">ssh -i &quot;C:\path\to\ssh-key.key&quot; ubuntu@&lt;ORACLE_PUBLIC_IP&gt; &quot;sudo rm -f ~/kore-output/kore-config.kore&quot;</code></pre></div></li></ol>
+<p>Import <code>kore-config.kore</code> into KORE Launcher (<strong>Réglages → Importer une configuration (.kore / .json)…</strong>) using activation code <strong><code>0000</code></strong>.</p>
+<p><em>(Alternative: <a href="https://github.com/kaz-SH/KORE_launcher/blob/main/docker/docker-compose.yml" target="_blank" rel="noopener noreferrer"> 0 </a> is provided if you prefer <code>docker compose</code>.)</em></p>
+<hr>
+<h2 id="step-5--set-up--forget-3-years-hands-free">Step 5 — Set Up &amp; Forget (3 Years Hands-Free)<a class="heading-anchor" href="#step-5--set-up--forget-3-years-hands-free" aria-label="Lien direct">#</a></h2>
+<ol><li><strong>Auto-restart</strong>: <code>--restart unless-stopped</code> brings the container back after any VM reboot. Data stays in named volumes (<code>kore_serveur</code>, <code>kore_keys</code>, <code>kore_host_keys</code>).</li>
+<li><p><strong>Auto security updates</strong>: on Ubuntu 24.04, verify <code>unattended-upgrades</code>:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">bash</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-bash">sudo systemctl enable --now unattended-upgrades</code></pre></div></li>
+<li><p><strong>⚠️ Avoid Oracle Idle Instance Reclamation</strong>: on non-PAYG Always Free accounts, Oracle may stop idle VMs (CPU/network/RAM &lt; 20% for 7 days).</p>
+<ul><li><strong>Option 1 (recommended)</strong>: upgrade to <strong>Pay-As-You-Go (PAYG)</strong>. Staying inside Always Free quotas keeps the bill at <strong>€0.00/month</strong> while preventing reclamation. Add a <strong>€1 budget alert</strong> in <em>Billing &amp; Cost Management → Budgets</em>.</li>
+<li><strong>Option 2 (stay non-PAYG)</strong>: use <strong><code>VM.Standard.E2.1.Micro</code></strong> (if paused, restart it in one click with zero data loss).</li>
+<li><strong>Built-in option (<code>KORE_KEEPALIVE=true</code>)</strong>: included in the Step 4.3 <code>docker run</code> command, it keeps ~<code>KORE_KEEPALIVE_LOAD</code>% (default 30%) CPU usage while idle to avoid CPU inactivity reclamation on non-PAYG accounts <em>(and immediately pauses to 0% whenever a launcher connects)</em>. Upgrading to <strong>PAYG</strong> (€0/month inside Always Free quotas) remains Oracle's official recommended method.</li></ul></li>
+<li><p><strong>Optional maintenance</strong>: check disk with <code>df -h /</code>, or update the image without losing data:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">bash</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-bash">sudo docker pull ghcr.io/kaz-sh/kore-server:latest
+sudo docker rm -f kore
+# Then re-run the exact &quot;sudo docker run ...&quot; command from Step 4.3</code></pre></div></li></ol>
+<hr>
+<h2 id="step-6--change-default-credentials-in-the-launcher">Step 6 — Change Default Credentials in the Launcher<a class="heading-anchor" href="#step-6--change-default-credentials-in-the-launcher" aria-label="Lien direct">#</a></h2>
+<div class="callout callout-warn"><p><strong>⚠️ Mandatory before sharing with friends</strong>: <code>admin</code> (Admin Panel password) and <code>0000</code> (initial <code>.kore</code> activation code) are temporary defaults only.</p></div>
+<ol><li><strong>Change the Admin Panel password (<code>admin</code>)</strong>: open <strong>Administration</strong> (password <code>admin</code>) → <strong>Sécurité</strong> → <strong>Mot de passe admin</strong>, set a strong password and click <strong>Enregistrer</strong> <em>(synced to <code>mdp.txt</code> on the server)</em>.</li>
+<li><strong>Change (or remove) the <code>.kore</code> activation code (<code>0000</code>)</strong>: still in <strong>Sécurité</strong> → <strong>Partager l'accès (.kore)</strong> → enter a new <strong>Code (optionnel)</strong> (or leave blank) → click <strong>Exporter</strong>. Share only this new file <em>(and new code)</em> with your group.</li></ol>
+<hr>
+<h2 id="migrating-data-from-an-old-vps-winscp">Migrating Data from an Old VPS (WinSCP)<a class="heading-anchor" href="#migrating-data-from-an-old-vps-winscp" aria-label="Lien direct">#</a></h2>
+<p>Because <code>kore_serveur</code> is owned by <code>root</code> / <code>kore_sftp</code> inside the container, use a temporary <code>~/transfert</code> folder on the Oracle VM:</p>
+<ol><li><strong>From the old server</strong>: download <code>modpacks/</code> <em>(delete any <code>start.txt</code>, <code>p2p.txt</code>, <code>ssh_tunnel.txt</code>, <code>live_console.log</code>)</em>, <code>launcher_update/</code>, and optionally <code>mdp.txt</code> with WinSCP.</li>
+<li><strong>To the Oracle VM (WinSCP)</strong>: SFTP, host <code>&lt;ORACLE_PUBLIC_IP&gt;</code>, port <code>22</code>, user <code>ubuntu</code>. Under <strong>Advanced → SSH → Authentication → Private key file</strong>, switch the filter to <strong><code>All files (*.*)</code></strong>, pick <code>ssh-key.key</code>, and accept conversion to <code>.ppk</code>. Upload into <code>/home/ubuntu/transfert</code>.</li>
+<li><p><strong>Import into Docker</strong> (via SSH on the Oracle VM):</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">bash</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-bash">sudo docker cp ~/transfert/. kore:/srv/kore/serveur/
+sudo docker exec kore chown -R kore_sftp:kore_sftp /srv/kore/serveur
+sudo docker exec kore chmod -R u+rwX,go-rwx /srv/kore/serveur
+rm -rf ~/transfert</code></pre></div></li>
+<li><p><strong>Verify</strong>:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">bash</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-bash">sudo docker exec kore ls -la /srv/kore/serveur /srv/kore/serveur/modpacks</code></pre></div></li></ol>
+<hr>
+<h2 id="alternative-without-docker-linux-nas--existing-server">Alternative Without Docker (Linux NAS / Existing Server)<a class="heading-anchor" href="#alternative-without-docker-linux-nas--existing-server" aria-label="Lien direct">#</a></h2>
+<p>Create a dedicated <code>kore_sftp</code> user (<code>--disabled-password --shell /usr/sbin/nologin</code>), install your Ed25519 public key in <code>/home/kore_sftp/.ssh/authorized_keys</code> (<code>700</code>/<code>600</code>), keep <code>/srv/kore</code> as <code>root:root 755</code> with <code>/srv/kore/serveur</code> owned by <code>kore_sftp:kore_sftp</code>, and add to <code>/etc/ssh/sshd_config</code>:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">sshdconfig</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-sshdconfig">Match User kore_sftp
+    PubkeyAuthentication yes
+    PasswordAuthentication no
+    KbdInteractiveAuthentication no
+    ChrootDirectory /srv/kore
+    ForceCommand internal-sftp
+    PermitTTY no
+    X11Forwarding no
+    AllowAgentForwarding no
+    AllowTcpForwarding yes
+    PermitListen 127.0.0.1:*
+    PermitOpen 127.0.0.1:*</code></pre></div>
+<hr>
+<h2 id="next-steps">Next Steps<a class="heading-anchor" href="#next-steps" aria-label="Lien direct">#</a></h2>
+<ol><li><strong><a href="admin-panel.html">Admin Panel</a></strong> — create your first modpack, set versions, upload mods, and manage the server.</li>
+<li><strong><a href="storage-structure.html">Storage Structure</a></strong> — see how <code>/serveur</code> and the Docker volumes are laid out.</li>
+<li><strong><a href="troubleshooting.html">Troubleshooting</a></strong> — quick fixes for common issues.</li></ol>
+        </div>
+        <nav class="doc-pager" aria-label="Pagination"><a class="pager-link prev" href="user-installation.html"><span class="pager-dir">← Previous</span><span class="pager-title">Player Guide</span></a><a class="pager-link next" href="admin-panel.html"><span class="pager-dir">Next →</span><span class="pager-title">Admin Panel</span></a></nav>
+      </article>
+    </main>
+    <aside class="toc" aria-label="On this page">
+      <h2 class="toc-title">On this page</h2><ul class="toc-list"><li><a href="#always-free-quotas-to-respect-0month" class="toc-h2">Always Free Quotas to Respect (€0/month)</a></li><li><a href="#step-1--create-a-free-oracle-cloud-account" class="toc-h2">Step 1 — Create a Free Oracle Cloud Account</a></li><li><a href="#step-2--create-the-vm-click-by-click" class="toc-h2">Step 2 — Create the VM (Click by Click)</a></li><li><a href="#step-3--open-tcp-port-2222-in-the-oracle-console" class="toc-h2">Step 3 — Open TCP Port 2222 in the Oracle Console</a></li><li><a href="#step-4--install-docker-and-start-kore-no-github-clone" class="toc-h2">Step 4 — Install Docker and Start KORE (No GitHub Clone)</a></li><li><a href="#1-connect-to-the-vm-via-ssh" class="toc-h3">1. Connect to the VM via SSH</a></li><li><a href="#2-install-docker" class="toc-h3">2. Install Docker</a></li><li><a href="#3-pull-and-run-the-kore-container" class="toc-h3">3. Pull and Run the KORE Container</a></li><li><a href="#4-check-the-logs" class="toc-h3">4. Check the Logs</a></li><li><a href="#5-download-kore-configkore-and-clean-up-the-vm" class="toc-h3">5. Download kore-config.kore and Clean Up the VM</a></li><li><a href="#step-5--set-up--forget-3-years-hands-free" class="toc-h2">Step 5 — Set Up &amp; Forget (3 Years Hands-Free)</a></li><li><a href="#step-6--change-default-credentials-in-the-launcher" class="toc-h2">Step 6 — Change Default Credentials in the Launcher</a></li><li><a href="#migrating-data-from-an-old-vps-winscp" class="toc-h2">Migrating Data from an Old VPS (WinSCP)</a></li><li><a href="#alternative-without-docker-linux-nas--existing-server" class="toc-h2">Alternative Without Docker (Linux NAS / Existing Server)</a></li><li><a href="#next-steps" class="toc-h2">Next Steps</a></li></ul>
+    </aside>
+  </div>
+
+  <div class="modal-backdrop" id="search-modal" hidden>
+    <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search">
+      <div class="search-input-row">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="search-input" type="search" placeholder="Search documentation…" autocomplete="off">
+      </div>
+      <div class="search-results" id="search-results"></div>
+      <div class="search-hint">
+        <span>Enter to open · Esc to close</span>
+        <span>KORE Wiki</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true">
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+    <img id="lightbox-img" src="" alt="">
+    <div class="lightbox-caption" id="lightbox-caption"></div>
+  </div>
+
+  <script src="../../assets/search-index.js"></script>
+  <script src="../../assets/app.js"></script>
+</body>
+</html>

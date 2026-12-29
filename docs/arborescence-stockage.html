@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Architecture &amp; Arborescence — KORE Launcher</title>
+  <meta name="description" content="Organisation exacte du stockage distant /serveur, rôle de chaque fichier et volumes Docker.">
+  <link rel="icon" href="../favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body data-base="../">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-label="Ouvrir la navigation" aria-expanded="false" aria-controls="docs-sidebar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg></button>
+        <a class="brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true"><span class="brand-k">K</span></span>
+          <span class="brand-label">KORE<span class="brand-suffix"> Launcher</span></span>
+        </a>
+        <nav class="top-nav" aria-label="Navigation principale">
+          <a href="../index.html">Accueil</a>
+          <a href="../docs/index.html" aria-current="page">Documentation</a>
+          <a href="../docs/installation-utilisateur.html">Guide joueur</a>
+          <a href="../docs/installation-administrateur.html">Installation admin</a>
+          <a href="../docs/troubleshooting.html">Dépannage</a>
+        </nav>
+      </div>
+      <div class="topbar-right">
+        <button type="button" class="search-trigger" data-search-open aria-label="Rechercher">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="search-label">Rechercher</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <a href="#" class="active" hreflang="fr">FR</a>
+          <a href="../en/docs/storage-structure.html" class="" hreflang="en">EN</a>
+        </div>
+        <a class="icon-btn" href="https://github.com/kaz-SH/KORE_launcher" target="_blank" rel="noopener noreferrer" title="Dépôt GitHub KORE Launcher" aria-label="Dépôt GitHub KORE Launcher">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.36.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.79-.01 3.17 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  
+  <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+  <div class="docs-shell">
+    <aside class="sidebar" id="docs-sidebar" aria-label="Documentation">
+      <div class="sidebar-group"><h2 class="sidebar-group-title">Démarrer</h2><ul class="sidebar-nav"><li><a href="index.html">Sommaire du wiki</a></li><li><a href="installation-utilisateur.html">Guide joueur</a></li></ul></div><div class="sidebar-group"><h2 class="sidebar-group-title">Administration</h2><ul class="sidebar-nav"><li><a href="installation-administrateur.html">Oracle Cloud + Docker</a></li><li><a href="panel-administrateur.html">Panel Administrateur</a></li><li><a href="arborescence-stockage.html" aria-current="page">Arborescence /serveur</a></li></ul></div><div class="sidebar-group"><h2 class="sidebar-group-title">Aide</h2><ul class="sidebar-nav"><li><a href="troubleshooting.html">Dépannage</a></li></ul></div>
+    </aside>
+    <main class="docs-main">
+      <article class="docs-article">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Accueil</a><span class="sep">/</span><a href="index.html">Documentation</a><span class="sep">/</span><span class="current">Arborescence /serveur</span></nav>
+        <div class="prose">
+          <h1 id="architecture--arborescence-du-stockage-serveur">Architecture &amp; Arborescence du stockage (<code>/serveur</code>)</h1>
+<p>Cette page décrit l'organisation exacte des fichiers stockés sur le serveur SFTP distant (conteneur Docker ou NAS Linux) ainsi que les volumes Docker associés.</p>
+<hr>
+<h2 id="1-arborescence-complète">1. Arborescence complète<a class="heading-anchor" href="#1-arborescence-complète" aria-label="Lien direct">#</a></h2>
+<div class="code-block"><div class="code-header"><span class="code-lang">text</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span class="copy-label">Copier</span></button></div><pre><code class="language-text">/serveur/
+├── modpacks/
+│   └── &lt;NomDuModpack&gt;/
+│       ├── mods/                  # Fichiers .jar téléchargés par les clients
+│       ├── saves/
+│       │   ├── sauvegarde1/       # Sauvegarde serveur n°1 (+ checksums.json)
+│       │   └── sauvegarde2/       # Sauvegarde serveur n°2 (+ checksums.json)
+│       ├── version.txt            # Version Minecraft (ex: 1.20.1)
+│       ├── f_ver.txt              # Version Forge / NeoForge (ex: 47.2.0)
+│       ├── m_ver.txt              # Version du modpack (ex: 1.0)
+│       ├── type.txt               # Modloader : &quot;forge&quot; ou &quot;neoforge&quot;
+│       ├── start.txt              # Verrou de session active (créé par l'hôte)
+│       ├── p2p.txt                # Topic P2P Hyperswarm de la session active
+│       ├── ssh_tunnel.txt         # Port loopback du relais Reverse SSH actif
+│       ├── live_console.log       # Flux temporaire des 300 dernières lignes console (session active)
+│       ├── cmd_remote.txt         # File de commandes console distantes
+│       └── version_manifest.json  # Numéro de la dernière sauvegarde active
+├── launcher_update/               # Installateurs KORE-Setup-X.X.X.exe
+├── mdp.txt                        # Mot de passe global du Panel Admin
+├── maintenance.txt                # (Optionnel) Active le mode maintenance global
+└── force_ssh_relay.txt            # (Optionnel) Force le relais Reverse SSH</code></pre></div>
+<hr>
+<h2 id="2-rôle-de-chaque-fichier">2. Rôle de chaque fichier<a class="heading-anchor" href="#2-rôle-de-chaque-fichier" aria-label="Lien direct">#</a></h2>
+<h3 id="à-la-racine-serveur">À la racine <code>/serveur/</code><a class="heading-anchor" href="#à-la-racine-serveur" aria-label="Lien direct">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>Fichier / Dossier</th><th>Rôle</th></tr></thead><tbody><tr><td><code>modpacks/</code></td><td>Contient un sous-dossier isolé par modpack. Vide sur une installation fraîche (aucun <code>Default</code> automatique).</td></tr><tr><td><code>launcher_update/</code></td><td>Contient les installateurs <code>KORE-Setup-X.Y.Z.exe</code> utilisés par l'auto-updater.</td></tr><tr><td><code>mdp.txt</code></td><td>Mot de passe en texte lu par le Panel Admin pour authentifier les administrateurs.</td></tr><tr><td><code>maintenance.txt</code></td><td>S'il existe, active l'écran de maintenance global chez tous les joueurs <em>(son contenu optionnel affiche la durée estimée)</em>.</td></tr><tr><td><code>force_ssh_relay.txt</code></td><td>S'il existe, force tous les joueurs à utiliser le relais Reverse SSH au lieu du P2P direct.</td></tr></tbody></table></div>
+<h3 id="dans-chaque-modpack-serveurmodpacksnom">Dans chaque modpack <code>/serveur/modpacks/&lt;Nom&gt;/</code><a class="heading-anchor" href="#dans-chaque-modpack-serveurmodpacksnom" aria-label="Lien direct">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>Fichier / Dossier</th><th>Rôle</th></tr></thead><tbody><tr><td><code>mods/</code></td><td>Mods <code>.jar</code> synchronisés côté <strong>Client</strong> avant chaque lancement.</td></tr><tr><td><code>saves/sauvegardeN/</code></td><td>Sauvegardes versionnées du serveur Minecraft (monde, config, mods serveur, <code>checksums.json</code>). Les fichiers inchangés sont liés via <strong>hardlinks SFTP (<code>hardlink@openssh.com</code>)</strong> : zéro espace disque dupliqué.</td></tr><tr><td><code>version_manifest.json</code></td><td>Contient <code>{&quot;version&quot;: N}</code> indiquant quelle <code>sauvegardeN</code> est la dernière active.</td></tr><tr><td><code>version.txt</code></td><td>Version de Minecraft cible (ex. <code>1.20.1</code>).</td></tr><tr><td><code>f_ver.txt</code></td><td>Version exacte de Forge ou NeoForge.</td></tr><tr><td><code>m_ver.txt</code></td><td>Version du modpack (ex. <code>1.0</code>).</td></tr><tr><td><code>type.txt</code></td><td>Type de modloader : <code>forge</code> ou <code>neoforge</code> <em>(absence = <code>forge</code> par défaut)</em>.</td></tr><tr><td><code>start.txt</code></td><td><strong>Verrou anti-conflit</strong> : présent uniquement tant qu'un hôte fait tourner la session.</td></tr><tr><td><code>p2p.txt</code></td><td>Topic Hyperswarm publié par l'hôte pendant la session.</td></tr><tr><td><code>ssh_tunnel.txt</code></td><td>Port local loopback ouvert sur le VPS pour le relais Reverse SSH de secours.</td></tr><tr><td><code>live_console.log</code></td><td>Flux des dernières lignes console publié par l'hôte actif (32 Ko max) et lu par l'onglet <strong>Console</strong> du Panel Admin ; supprimé automatiquement à l'arrêt.</td></tr><tr><td><code>cmd_remote.txt</code></td><td>Commande console écrite par l'admin et consommée par l'hôte toutes les 5 s.</td></tr></tbody></table></div>
+<hr>
+<h2 id="3-isolation--volumes-docker">3. Isolation &amp; volumes Docker<a class="heading-anchor" href="#3-isolation--volumes-docker" aria-label="Lien direct">#</a></h2>
+<p>Dans le conteneur officiel (<code>ghcr.io/kaz-sh/kore-server:latest</code>) :</p>
+<ul><li>L'utilisateur <code>kore_sftp</code> est enfermé dans un <strong>Chroot <code>/srv/kore</code></strong> (<code>root:root</code>, <code>755</code>) : côté SFTP/launcher, sa racine apparaît donc comme <code>/serveur</code> (qui correspond physiquement à <code>/srv/kore/serveur</code> dans le conteneur).</li>
+<li><p>Les données sont stockées dans <strong>3 volumes Docker nommés</strong>, totalement indépendants du conteneur (supprimer le conteneur ne les efface pas) :</p>
+<ul><li><strong><code>kore_serveur</code></strong> → <code>/srv/kore/serveur</code> (modpacks, sauvegardes, <code>mdp.txt</code>, <code>launcher_update</code>).</li>
+<li><strong><code>kore_keys</code></strong> → <code>/keys</code> (clé publique SSH autorisée pour <code>kore_sftp</code>).</li>
+<li><strong><code>kore_host_keys</code></strong> → <code>/etc/ssh/host_keys</code> (empreintes SSH du serveur, pour éviter les alertes de changement d'hôte).</li></ul></li></ul>
+        </div>
+        <nav class="doc-pager" aria-label="Pagination"><a class="pager-link prev" href="panel-administrateur.html"><span class="pager-dir">← Précédent</span><span class="pager-title">Panel Administrateur</span></a><a class="pager-link next" href="troubleshooting.html"><span class="pager-dir">Suivant →</span><span class="pager-title">Dépannage</span></a></nav>
+      </article>
+    </main>
+    <aside class="toc" aria-label="Sur cette page">
+      <h2 class="toc-title">Sur cette page</h2><ul class="toc-list"><li><a href="#1-arborescence-complète" class="toc-h2">1. Arborescence complète</a></li><li><a href="#2-rôle-de-chaque-fichier" class="toc-h2">2. Rôle de chaque fichier</a></li><li><a href="#à-la-racine-serveur" class="toc-h3">À la racine /serveur/</a></li><li><a href="#dans-chaque-modpack-serveurmodpacksnom" class="toc-h3">Dans chaque modpack /serveur/modpacks/&lt;Nom&gt;/</a></li><li><a href="#3-isolation--volumes-docker" class="toc-h2">3. Isolation &amp; volumes Docker</a></li></ul>
+    </aside>
+  </div>
+
+  <div class="modal-backdrop" id="search-modal" hidden>
+    <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Rechercher">
+      <div class="search-input-row">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="search-input" type="search" placeholder="Rechercher dans la documentation…" autocomplete="off">
+      </div>
+      <div class="search-results" id="search-results"></div>
+      <div class="search-hint">
+        <span>Entrée pour ouvrir · Échap pour fermer</span>
+        <span>KORE Wiki</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true">
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Fermer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+    <img id="lightbox-img" src="" alt="">
+    <div class="lightbox-caption" id="lightbox-caption"></div>
+  </div>
+
+  <script src="../assets/search-index.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>
