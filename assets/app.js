@@ -14,10 +14,6 @@
       searchEmpty: 'Aucun résultat pour cette recherche.',
       searchAll: 'Essayez : Oracle, Java, start.txt, NeoForge, .kore, télécharger.',
       otherLang: 'EN',
-      directReady: (v, name, mb) => `Version ${v ? v + ' · ' : ''}${name} (${mb} Mo) — prêt en téléchargement direct`,
-      dlLoading: 'Récupération du dernier fichier .exe…',
-      dlStarted: (name) => `Téléchargement lancé : ${name}`,
-      dlUnavailable: 'Aucun installateur .exe public n’est encore publié. Dès qu’une release publique sera disponible, ce bouton téléchargera directement le fichier .exe ici (sans passer par GitHub).',
       fwBtnOff: 'Simuler un blocage pare-feu',
       fwBtnOn: 'Blocage pare-feu actif — désactiver',
       fwPillPlay: 'Données détournées via le relais SSH',
@@ -69,10 +65,6 @@
       searchEmpty: 'No results found.',
       searchAll: 'Try: Oracle, Java, start.txt, NeoForge, .kore, download.',
       otherLang: 'FR',
-      directReady: (v, name, mb) => `Version ${v ? v + ' · ' : ''}${name} (${mb} MB) — ready for direct download`,
-      dlLoading: 'Looking up the latest .exe installer…',
-      dlStarted: (name) => `Download started: ${name}`,
-      dlUnavailable: 'No public .exe installer is published yet. As soon as a public release is available, this button will download the .exe directly right here (without redirecting to GitHub).',
       fwBtnOff: 'Simulate firewall block',
       fwBtnOn: 'Firewall blocked — disable',
       fwPillPlay: 'Traffic routed via SSH relay',
@@ -232,7 +224,6 @@
     if (fwBtn) {
       fwBtn.addEventListener('click', () => {
         fwOn = !fwOn;
-        // Jump straight to a live play phase if clicked during auto-save so the relay detour is immediately visible
         if (fwOn && curIdx === 1) curIdx = 0;
         applyPhase(curIdx);
       });
@@ -254,99 +245,6 @@
           // Cross-origin fallback ignored safely
         }
       });
-    });
-  }
-
-  /* ---------- Direct latest .exe downloader (never redirects to GitHub page) ---------- */
-  const dlBtn = document.querySelector('[data-latest-release-dl]');
-  const dlMeta = document.getElementById('latest-dl-meta');
-  if (dlBtn) {
-    let resolvedExe = null;
-    let resolveDone = false;
-
-    const showMeta = (text, state) => {
-      if (!dlMeta) return;
-      dlMeta.className = 'dl-meta' + (state ? ' ' + state : '');
-      dlMeta.textContent = text;
-      dlMeta.hidden = false;
-    };
-
-    const formatMb = (bytes) => (bytes ? (bytes / (1024 * 1024)).toFixed(1) : '?');
-
-    const triggerDownload = (exe) => {
-      const a = document.createElement('a');
-      a.href = exe.url;
-      a.setAttribute('download', exe.name || 'KORE-Setup.exe');
-      a.rel = 'noopener noreferrer';
-      a.style.display = 'none';
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      showMeta(i18n.dlStarted(exe.name || 'KORE-Setup.exe'), '');
-    };
-
-    const resolveFromManifest = () =>
-      fetch(`${basePath}assets/latest-release.json`, { cache: 'no-store' })
-        .then((res) => (res.ok ? res.json() : null))
-        .then((m) => {
-          if (!m || typeof m.downloadUrl !== 'string' || !m.downloadUrl.trim()) return null;
-          const url = m.downloadUrl.trim();
-          const name = (typeof m.fileName === 'string' && m.fileName.trim()) || url.split('/').pop() || 'KORE-Setup.exe';
-          return { version: m.version || '', name, url, sizeBytes: Number(m.sizeBytes) || 0 };
-        })
-        .catch(() => null);
-
-    const resolveFromGitHubApi = () =>
-      fetch('https://api.github.com/repos/kaz-SH/KORE_launcher/releases/latest', {
-        headers: { Accept: 'application/vnd.github+json' }
-      })
-        .then((res) => (res.ok ? res.json() : null))
-        .then((data) => {
-          if (!data || !Array.isArray(data.assets)) return null;
-          const exe = data.assets.find((a) => typeof a.name === 'string' && a.name.toLowerCase().endsWith('.exe'));
-          if (!exe || !exe.browser_download_url) return null;
-          return {
-            version: data.tag_name || '',
-            name: exe.name,
-            url: exe.browser_download_url,
-            sizeBytes: Number(exe.size) || 0
-          };
-        })
-        .catch(() => null);
-
-    const resolvePromise = window.fetch
-      ? resolveFromManifest()
-          .then((found) => found || resolveFromGitHubApi())
-          .then((found) => {
-            resolvedExe = found;
-            resolveDone = true;
-            if (found) {
-              dlBtn.setAttribute('href', found.url);
-              dlBtn.setAttribute('download', found.name);
-              showMeta(i18n.directReady(found.version, found.name, formatMb(found.sizeBytes)), '');
-            }
-            return found;
-          })
-      : Promise.resolve(null).then(() => {
-          resolveDone = true;
-          return null;
-        });
-
-    dlBtn.addEventListener('click', (e) => {
-      e.preventDefault();
-      if (resolvedExe) {
-        triggerDownload(resolvedExe);
-        return;
-      }
-      if (!resolveDone) {
-        showMeta(i18n.dlLoading, 'is-loading');
-        resolvePromise.then((found) => {
-          if (found) triggerDownload(found);
-          else showMeta(i18n.dlUnavailable, 'is-warn');
-        });
-        return;
-      }
-      showMeta(i18n.dlUnavailable, 'is-warn');
     });
   }
 
