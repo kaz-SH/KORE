@@ -12,14 +12,16 @@
       copied: 'Copié',
       searchEmpty: 'Aucun résultat pour cette recherche.',
       searchAll: 'Essayez : Oracle, Java, start.txt, NeoForge, .kore, télécharger.',
-      otherLang: 'EN'
+      otherLang: 'EN',
+      directReady: (v, name, mb) => `Version ${v} · ${name} (${mb} Mo) — téléchargement direct`
     },
     en: {
       copy: 'Copy',
       copied: 'Copied',
       searchEmpty: 'No results found.',
       searchAll: 'Try: Oracle, Java, start.txt, NeoForge, .kore, download.',
-      otherLang: 'FR'
+      otherLang: 'FR',
+      directReady: (v, name, mb) => `Version ${v} · ${name} (${mb} MB) — direct download`
     }
   }[lang];
 
@@ -51,36 +53,46 @@
     }
   }
 
-  /* ---------- Interactive 7-tab App Showcase ---------- */
-  const showcaseTabs = Array.from(document.querySelectorAll('[data-showcase-tab]'));
-  const showcaseImg = document.getElementById('showcase-img');
-  const showcaseCaption = document.getElementById('showcase-caption');
-  const showcaseTrigger = document.getElementById('showcase-trigger');
-
-  if (showcaseTabs.length > 0 && showcaseImg) {
-    let switchTimer = null;
-    showcaseTabs.forEach((tab) => {
-      tab.addEventListener('click', () => {
-        if (tab.getAttribute('aria-selected') === 'true') return;
-        showcaseTabs.forEach((t) => t.setAttribute('aria-selected', 'false'));
-        tab.setAttribute('aria-selected', 'true');
-
-        const nextSrc = tab.dataset.imgSrc || '';
-        const nextAlt = tab.dataset.imgAlt || '';
-
-        window.clearTimeout(switchTimer);
-        showcaseImg.classList.add('is-switching');
-        switchTimer = window.setTimeout(() => {
-          showcaseImg.src = nextSrc;
-          showcaseImg.alt = nextAlt;
-          if (showcaseCaption) showcaseCaption.textContent = nextAlt;
-          if (showcaseTrigger) showcaseTrigger.setAttribute('aria-label', nextAlt);
-          const show = () => showcaseImg.classList.remove('is-switching');
-          if (showcaseImg.complete) show();
-          else showcaseImg.onload = show;
-        }, 160);
+  /* ---------- Live Embedded Launcher Demo quick-jump pills ---------- */
+  const demoFrame = document.getElementById('kore-demo-iframe');
+  const demoPills = Array.from(document.querySelectorAll('[data-demo-jump]'));
+  if (demoFrame && demoPills.length > 0) {
+    demoPills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        demoPills.forEach((p) => p.classList.remove('active'));
+        pill.classList.add('active');
+        try {
+          demoFrame.contentWindow.postMessage({ type: 'kore-demo-view', view: pill.dataset.demoJump }, '*');
+        } catch (_) {
+          // Cross-origin fallback ignored safely
+        }
       });
     });
+  }
+
+  /* ---------- Auto-resolve latest .exe binary from GitHub Releases ---------- */
+  const dlBtn = document.querySelector('[data-latest-release-dl]');
+  const dlMeta = document.getElementById('latest-dl-meta');
+  if (dlBtn && window.fetch) {
+    fetch('https://api.github.com/repos/kaz-SH/KORE_launcher/releases/latest', {
+      headers: { Accept: 'application/vnd.github+json' }
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!data || !Array.isArray(data.assets)) return;
+        const exe = data.assets.find((a) => typeof a.name === 'string' && a.name.toLowerCase().endsWith('.exe'));
+        if (!exe || !exe.browser_download_url) return;
+        dlBtn.setAttribute('href', exe.browser_download_url);
+        dlBtn.setAttribute('download', exe.name);
+        if (dlMeta) {
+          const mb = exe.size ? (exe.size / (1024 * 1024)).toFixed(1) : '?';
+          dlMeta.textContent = i18n.directReady(data.tag_name || '', exe.name, mb);
+          dlMeta.hidden = false;
+        }
+      })
+      .catch(() => {
+        // Fallback href already points to GitHub releases/latest
+      });
   }
 
   /* ---------- Copy buttons on code blocks ---------- */
@@ -174,9 +186,7 @@
       if (e.target === lightbox) closeLightbox();
     });
   }
-  if (lightboxClose) {
-    lightboxClose.addEventListener('click', closeLightbox);
-  }
+  if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
 
   /* ---------- Right TOC scroll spy ---------- */
   const tocLinks = Array.from(document.querySelectorAll('.toc-list a'));
@@ -198,7 +208,6 @@
       const active = byId.get(id);
       if (active) active.classList.add('active');
     };
-
     if (targets[0]) setActive(targets[0].id);
 
     const observer = new IntersectionObserver(
@@ -222,18 +231,10 @@
   let selectedIdx = 0;
 
   function normalize(str) {
-    return (str || '')
-      .toLowerCase()
-      .normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '');
+    return (str || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   }
-
   function escapeHtml(str) {
-    return String(str)
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
+    return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
 
   function renderResults(query) {
@@ -275,16 +276,8 @@
       return score;
     }
 
-    let matches = index
-      .map((item) => ({ item, score: scoreItem(item) }))
-      .filter((x) => x.score > 0 && x.item.lang === lang);
-
-    if (matches.length === 0) {
-      matches = index
-        .map((item) => ({ item, score: scoreItem(item) }))
-        .filter((x) => x.score > 0);
-    }
-
+    let matches = index.map((item) => ({ item, score: scoreItem(item) })).filter((x) => x.score > 0 && x.item.lang === lang);
+    if (matches.length === 0) matches = index.map((item) => ({ item, score: scoreItem(item) })).filter((x) => x.score > 0);
     matches.sort((a, b) => b.score - a.score);
     const top = matches.slice(0, 12);
 
@@ -317,7 +310,6 @@
     renderResults('');
     window.setTimeout(() => searchInput.focus(), 10);
   }
-
   function closeSearch() {
     if (!searchModal || searchModal.hidden) return;
     searchModal.hidden = true;
@@ -325,12 +317,7 @@
   }
 
   searchTriggers.forEach((btn) => btn.addEventListener('click', openSearch));
-
-  if (searchModal) {
-    searchModal.addEventListener('click', (e) => {
-      if (e.target === searchModal) closeSearch();
-    });
-  }
+  if (searchModal) searchModal.addEventListener('click', (e) => { if (e.target === searchModal) closeSearch(); });
 
   if (searchInput) {
     searchInput.addEventListener('input', () => renderResults(searchInput.value));
@@ -358,20 +345,17 @@
   document.addEventListener('keydown', (e) => {
     const tag = (e.target && e.target.tagName) || '';
     const typing = tag === 'INPUT' || tag === 'TEXTAREA' || (e.target && e.target.isContentEditable);
-
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
       e.preventDefault();
       if (searchModal && !searchModal.hidden) closeSearch();
       else openSearch();
       return;
     }
-
     if (e.key === '/' && !typing && (!searchModal || searchModal.hidden) && (!lightbox || lightbox.hidden)) {
       e.preventDefault();
       openSearch();
       return;
     }
-
     if (e.key === 'Escape') {
       if (lightbox && !lightbox.hidden) closeLightbox();
       else if (searchModal && !searchModal.hidden) closeSearch();
