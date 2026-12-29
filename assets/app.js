@@ -5,6 +5,7 @@
 
   const lang = (document.documentElement.lang || 'fr').startsWith('en') ? 'en' : 'fr';
   const basePath = document.body.dataset.base || '';
+  const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const i18n = {
     fr: {
@@ -13,7 +14,10 @@
       searchEmpty: 'Aucun résultat pour cette recherche.',
       searchAll: 'Essayez : Oracle, Java, start.txt, NeoForge, .kore, télécharger.',
       otherLang: 'EN',
-      directReady: (v, name, mb) => `Version ${v} · ${name} (${mb} Mo) — téléchargement direct`
+      directReady: (v, name, mb) => `Version ${v ? v + ' · ' : ''}${name} (${mb} Mo) — prêt en téléchargement direct`,
+      dlLoading: 'Récupération du dernier fichier .exe…',
+      dlStarted: (name) => `Téléchargement lancé : ${name}`,
+      dlUnavailable: 'Aucun installateur .exe public n’est encore publié. Dès qu’une release publique sera disponible, ce bouton téléchargera directement le fichier .exe ici (sans passer par GitHub).'
     },
     en: {
       copy: 'Copy',
@@ -21,21 +25,49 @@
       searchEmpty: 'No results found.',
       searchAll: 'Try: Oracle, Java, start.txt, NeoForge, .kore, download.',
       otherLang: 'FR',
-      directReady: (v, name, mb) => `Version ${v} · ${name} (${mb} MB) — direct download`
+      directReady: (v, name, mb) => `Version ${v ? v + ' · ' : ''}${name} (${mb} MB) — ready for direct download`,
+      dlLoading: 'Looking up the latest .exe installer…',
+      dlStarted: (name) => `Download started: ${name}`,
+      dlUnavailable: 'No public .exe installer is published yet. As soon as a public release is available, this button will download the .exe directly right here (without redirecting to GitHub).'
     }
   }[lang];
 
-  /* ---------- Sticky topbar frosted state ---------- */
+  /* ---------- Scroll progress bar & sticky topbar ---------- */
+  let progressBar = null;
+  if (!reducedMotion) {
+    progressBar = document.createElement('div');
+    progressBar.id = 'scroll-progress';
+    progressBar.setAttribute('aria-hidden', 'true');
+    document.body.prepend(progressBar);
+  }
+
   const syncScrollState = () => {
-    document.body.classList.toggle('scrolled', window.scrollY > 12);
+    const y = window.scrollY || 0;
+    document.body.classList.toggle('scrolled', y > 12);
+    if (progressBar) {
+      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      progressBar.style.transform = `scaleX(${Math.min(1, Math.max(0, y / max))})`;
+    }
   };
   syncScrollState();
   window.addEventListener('scroll', syncScrollState, { passive: true });
+  window.addEventListener('resize', syncScrollState, { passive: true });
+
+  /* ---------- Pointer-tracking spotlight on cards ---------- */
+  if (!reducedMotion && window.matchMedia && window.matchMedia('(hover: hover)').matches) {
+    document.querySelectorAll('.mini-card, .spec-item, .role-panel, .download-card, .step-mini').forEach((card) => {
+      card.addEventListener('pointermove', (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+      }, { passive: true });
+    });
+  }
 
   /* ---------- One-shot section reveal ---------- */
   const revealEls = Array.from(document.querySelectorAll('.reveal'));
   if (revealEls.length > 0) {
-    if ('IntersectionObserver' in window) {
+    if ('IntersectionObserver' in window && !reducedMotion) {
       const revObs = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
@@ -70,29 +102,97 @@
     });
   }
 
-  /* ---------- Auto-resolve latest .exe binary from GitHub Releases ---------- */
+  /* ---------- Direct latest .exe downloader (never redirects to GitHub page) ---------- */
   const dlBtn = document.querySelector('[data-latest-release-dl]');
   const dlMeta = document.getElementById('latest-dl-meta');
-  if (dlBtn && window.fetch) {
-    fetch('https://api.github.com/repos/kaz-SH/KORE_launcher/releases/latest', {
-      headers: { Accept: 'application/vnd.github+json' }
-    })
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
-        if (!data || !Array.isArray(data.assets)) return;
-        const exe = data.assets.find((a) => typeof a.name === 'string' && a.name.toLowerCase().endsWith('.exe'));
-        if (!exe || !exe.browser_download_url) return;
-        dlBtn.setAttribute('href', exe.browser_download_url);
-        dlBtn.setAttribute('download', exe.name);
-        if (dlMeta) {
-          const mb = exe.size ? (exe.size / (1024 * 1024)).toFixed(1) : '?';
-          dlMeta.textContent = i18n.directReady(data.tag_name || '', exe.name, mb);
-          dlMeta.hidden = false;
-        }
+  if (dlBtn) {
+    let resolvedExe = null;
+    let resolveDone = false;
+
+    const showMeta = (text, state) => {
+      if (!dlMeta) return;
+      dlMeta.className = 'dl-meta' + (state ? ' ' + state : '');
+      dlMeta.textContent = text;
+      dlMeta.hidden = false;
+    };
+
+    const formatMb = (bytes) => (bytes ? (bytes / (1024 * 1024)).toFixed(1) : '?');
+
+    const triggerDownload = (exe) => {
+      const a = document.createElement('a');
+      a.href = exe.url;
+      a.setAttribute('download', exe.name || 'KORE-Setup.exe');
+      a.rel = 'noopener noreferrer';
+      a.style.display = 'none';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      showMeta(i18n.dlStarted(exe.name || 'KORE-Setup.exe'), '');
+    };
+
+    const resolveFromManifest = () =>
+      fetch(`${basePath}assets/latest-release.json`, { cache: 'no-store' })
+        .then((res) => (res.ok ? res.json() : null))
+        .then((m) => {
+          if (!m || typeof m.downloadUrl !== 'string' || !m.downloadUrl.trim()) return null;
+          const url = m.downloadUrl.trim();
+          const name = (typeof m.fileName === 'string' && m.fileName.trim()) || url.split('/').pop() || 'KORE-Setup.exe';
+          return { version: m.version || '', name, url, sizeBytes: Number(m.sizeBytes) || 0 };
+        })
+        .catch(() => null);
+
+    const resolveFromGitHubApi = () =>
+      fetch('https://api.github.com/repos/kaz-SH/KORE_launcher/releases/latest', {
+        headers: { Accept: 'application/vnd.github+json' }
       })
-      .catch(() => {
-        // Fallback href already points to GitHub releases/latest
-      });
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => {
+          if (!data || !Array.isArray(data.assets)) return null;
+          const exe = data.assets.find((a) => typeof a.name === 'string' && a.name.toLowerCase().endsWith('.exe'));
+          if (!exe || !exe.browser_download_url) return null;
+          return {
+            version: data.tag_name || '',
+            name: exe.name,
+            url: exe.browser_download_url,
+            sizeBytes: Number(exe.size) || 0
+          };
+        })
+        .catch(() => null);
+
+    const resolvePromise = window.fetch
+      ? resolveFromManifest()
+          .then((found) => found || resolveFromGitHubApi())
+          .then((found) => {
+            resolvedExe = found;
+            resolveDone = true;
+            if (found) {
+              dlBtn.setAttribute('href', found.url);
+              dlBtn.setAttribute('download', found.name);
+              showMeta(i18n.directReady(found.version, found.name, formatMb(found.sizeBytes)), '');
+            }
+            return found;
+          })
+      : Promise.resolve(null).then(() => {
+          resolveDone = true;
+          return null;
+        });
+
+    dlBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      if (resolvedExe) {
+        triggerDownload(resolvedExe);
+        return;
+      }
+      if (!resolveDone) {
+        showMeta(i18n.dlLoading, 'is-loading');
+        resolvePromise.then((found) => {
+          if (found) triggerDownload(found);
+          else showMeta(i18n.dlUnavailable, 'is-warn');
+        });
+        return;
+      }
+      showMeta(i18n.dlUnavailable, 'is-warn');
+    });
   }
 
   /* ---------- Copy buttons on code blocks ---------- */
