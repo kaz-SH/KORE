@@ -46,12 +46,22 @@
   </header>
 
   <main>
-    <!-- CENTERED MINIMALIST HERO -->
+    <!-- CENTERED MINIMALIST HERO WITH AMBIENT ANIMATIONS -->
     <section class="hero-x">
+      <div class="hero-fx" aria-hidden="true">
+        <div class="hero-grid-bg"></div>
+        <div class="hero-orb hero-orb-1"></div>
+        <div class="hero-orb hero-orb-2"></div>
+        <div class="hero-orbit"></div>
+        <span class="hero-spark s1"></span>
+        <span class="hero-spark s2"></span>
+        <span class="hero-spark s3"></span>
+        <span class="hero-spark s4"></span>
+      </div>
       <div class="wrap">
         <div class="hero-x-center">
           <div class="pill-row">
-            <span class="mono-pill accent">0 €/mois · Gratuit</span>
+            <span class="mono-pill accent"><span class="pill-live-dot" aria-hidden="true"></span>0 €/mois · Gratuit</span>
             <span class="mono-pill indigo">Sans hôte fixe</span>
             <span class="mono-pill">Open source</span>
           </div>
@@ -78,13 +88,13 @@
 
     <hr class="x-divider">
 
-    <!-- INTERACTIVE GRAPH WITH 3-STEP SLIDER + FIREWALL RELAY SIMULATION -->
+    <!-- AUTO-LOOPING GRAPH + FIREWALL RELAY SIMULATION -->
     <section class="x-section reveal" id="architecture">
       <div class="wrap">
         <div class="x-head">
           <span class="x-eyebrow">Comment ça marche</span>
           <h2 class="x-title">Tout le groupe joue, <span class="grad">zéro abonnement.</span></h2>
-          <p class="x-sub">Déplacez le curseur ci-dessous pour voir comment la partie passe d’un ami à l’autre — et testez le bouton pare-feu pour voir le relais SSH prendre automatiquement le relais.</p>
+          <p class="x-sub">Regardez comment la partie passe automatiquement d’un ami à l’autre — et testez le bouton pare-feu pour voir le relais SSH prendre la relève.</p>
         </div>
 
         <div class="arch-graph-panel" id="arch-graph-panel" data-phase="0" data-firewall="off">
@@ -98,7 +108,7 @@
             </div>
           </div>
 
-          <svg class="arch-graph-svg" viewBox="0 0 960 310" fill="none" role="img" aria-label="Graphe interactif montrant le passage de relais entre Alex et Léa et le basculement automatique sur le relais SSH en cas de blocage pare-feu">
+          <svg class="arch-graph-svg" viewBox="0 0 960 310" fill="none" role="img" aria-label="Graphe animé en boucle montrant le passage de relais entre Alex et Léa et le basculement automatique sur le relais SSH en cas de blocage pare-feu">
             <defs>
               <filter id="ag-glow" x="-40%" y="-40%" width="180%" height="180%">
                 <feGaussianBlur stdDeviation="3" result="b"/>
@@ -235,10 +245,9 @@
             </g>
           </svg>
 
-          <!-- Interactive 3-Step Timeline Slider + Firewall Block Toggle -->
+          <!-- Auto-looping 3-Step Indicator + Firewall Block Toggle -->
           <div class="arch-slider-box">
-            <input type="range" id="arch-phase-slider" class="arch-slider" min="0" max="2" step="1" value="0" aria-label="Étapes d’une session KORE">
-            <div class="arch-slider-steps" role="group" aria-label="Choisir une étape">
+            <div class="arch-slider-steps" role="group" aria-label="Étapes d’une session KORE">
               <button type="button" class="arch-step-btn active" data-arch-step="0" aria-pressed="true">1. Alex héberge ce soir</button>
               <button type="button" class="arch-step-btn" data-arch-step="1" aria-pressed="false">2. Sauvegarde auto</button>
               <button type="button" class="arch-step-btn" data-arch-step="2" aria-pressed="false">3. Léa reprend demain</button>
