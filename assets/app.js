@@ -17,7 +17,36 @@
       directReady: (v, name, mb) => `Version ${v ? v + ' · ' : ''}${name} (${mb} Mo) — prêt en téléchargement direct`,
       dlLoading: 'Récupération du dernier fichier .exe…',
       dlStarted: (name) => `Téléchargement lancé : ${name}`,
-      dlUnavailable: 'Aucun installateur .exe public n’est encore publié. Dès qu’une release publique sera disponible, ce bouton téléchargera directement le fichier .exe ici (sans passer par GitHub).'
+      dlUnavailable: 'Aucun installateur .exe public n’est encore publié. Dès qu’une release publique sera disponible, ce bouton téléchargera directement le fichier .exe ici (sans passer par GitHub).',
+      phases: [
+        {
+          alexSub: 'Hôte ce soir',
+          alexDesc: 'Fait tourner la partie',
+          friendsSub: 'Rejoignent Alex',
+          leaSub: 'En attente',
+          leaDesc: 'Pas besoin d’elle ce soir',
+          storageSub: 'En veille · Prêt',
+          desc: '<strong>Ce soir :</strong> Alex clique sur « Héberger ». Son PC fait tourner Minecraft et les autres amis rejoignent en un clic — zéro port à ouvrir sur la box.'
+        },
+        {
+          alexSub: 'Arrêt de la partie',
+          alexDesc: 'Envoie les changements',
+          friendsSub: 'Hors ligne',
+          leaSub: 'En attente',
+          leaDesc: 'Monde bientôt à jour',
+          storageSub: 'Sauvegarde en cours…',
+          desc: '<strong>Fin de partie :</strong> Alex ferme le serveur. Seuls les fichiers qui ont vraiment changé partent vers le stockage partagé — <strong>seul le tout premier envoi est long.</strong>'
+        },
+        {
+          alexSub: 'PC éteint',
+          alexDesc: 'Alex n’a pas à être là !',
+          friendsSub: 'Rejoignent Léa',
+          leaSub: 'Hôte aujourd’hui',
+          leaDesc: 'Reprend le même monde',
+          storageSub: 'Monde à jour · 0 €',
+          desc: '<strong>Le lendemain :</strong> Alex dort ou travaille ? Pas grave. Léa récupère le monde à jour et lance la partie à sa place — contrairement à Essential.'
+        }
+      ]
     },
     en: {
       copy: 'Copy',
@@ -28,7 +57,36 @@
       directReady: (v, name, mb) => `Version ${v ? v + ' · ' : ''}${name} (${mb} MB) — ready for direct download`,
       dlLoading: 'Looking up the latest .exe installer…',
       dlStarted: (name) => `Download started: ${name}`,
-      dlUnavailable: 'No public .exe installer is published yet. As soon as a public release is available, this button will download the .exe directly right here (without redirecting to GitHub).'
+      dlUnavailable: 'No public .exe installer is published yet. As soon as a public release is available, this button will download the .exe directly right here (without redirecting to GitHub).',
+      phases: [
+        {
+          alexSub: 'Hosts tonight',
+          alexDesc: 'Runs the game session',
+          friendsSub: 'Join Alex',
+          leaSub: 'Standby',
+          leaDesc: 'Not needed tonight',
+          storageSub: 'Idle · Ready',
+          desc: '<strong>Tonight:</strong> Alex clicks “Host session”. Their PC runs Minecraft and friends join in one click — zero router ports to open.'
+        },
+        {
+          alexSub: 'Stopping session',
+          alexDesc: 'Uploads changed files',
+          friendsSub: 'Offline',
+          leaSub: 'Standby',
+          leaDesc: 'World updating soon',
+          storageSub: 'Saving changes…',
+          desc: '<strong>End of session:</strong> Alex closes the server. Only files that actually changed upload to shared storage — <strong>only the very first transfer is slow.</strong>'
+        },
+        {
+          alexSub: 'PC turned off',
+          alexDesc: 'No problem!',
+          friendsSub: 'Join Lea',
+          leaSub: 'Hosts today',
+          leaDesc: 'Loads the same world',
+          storageSub: 'Up to date · €0',
+          desc: '<strong>Tomorrow:</strong> Alex away or offline? No problem. Lea grabs the latest world and hosts instead — unlike Essential.'
+        }
+      ]
     }
   }[lang];
 
@@ -83,6 +141,40 @@
     } else {
       revealEls.forEach((el) => el.classList.add('is-visible'));
     }
+  }
+
+  /* ---------- Interactive 3-step Architecture Graph Slider ---------- */
+  const archPanel = document.getElementById('arch-graph-panel');
+  const archSlider = document.getElementById('arch-phase-slider');
+  const archSteps = Array.from(document.querySelectorAll('[data-arch-step]'));
+  const archDesc = document.getElementById('arch-phase-desc');
+  if (archPanel && archSlider) {
+    const setText = (id, val) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = val;
+    };
+    const applyPhase = (rawIdx) => {
+      const idx = Math.max(0, Math.min(2, Number(rawIdx) || 0));
+      const p = i18n.phases[idx];
+      archPanel.dataset.phase = String(idx);
+      archSlider.value = String(idx);
+      archSlider.style.setProperty('--slider-pct', `${idx * 50}%`);
+      archSteps.forEach((btn) => {
+        const active = Number(btn.dataset.archStep) === idx;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-pressed', String(active));
+      });
+      setText('ag-alex-sub', p.alexSub);
+      setText('ag-alex-desc', p.alexDesc);
+      setText('ag-friends-sub', p.friendsSub);
+      setText('ag-lea-sub', p.leaSub);
+      setText('ag-lea-desc', p.leaDesc);
+      setText('ag-storage-sub', p.storageSub);
+      if (archDesc) archDesc.innerHTML = p.desc;
+    };
+    archSlider.addEventListener('input', () => applyPhase(archSlider.value));
+    archSteps.forEach((btn) => btn.addEventListener('click', () => applyPhase(btn.dataset.archStep)));
+    applyPhase(archSlider.value);
   }
 
   /* ---------- Live Embedded Launcher Demo quick-jump pills ---------- */
