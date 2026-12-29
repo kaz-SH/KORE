@@ -4,1050 +4,1474 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>KORE Launcher — Interactive Demo</title>
-  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Geist:wght@400;500;600;700&family=Poppins:wght@900&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@900&display=swap" rel="stylesheet">
   <style>
     :root {
       color-scheme: dark;
       --bg: #07090e;
-      --surface: #0d111a;
-      --card: #121724;
-      --card-2: #161c2c;
-      --line: rgba(255, 255, 255, 0.08);
-      --line-2: rgba(255, 255, 255, 0.14);
-      --text: #f4f6f8;
-      --muted: #94a3b8;
-      --faint: #64748b;
+      --surface-base: #07090e;
+      --surface-elevated: #0d111a;
+      --surface-card: #121724;
+      --border-subtle: rgba(255, 255, 255, 0.07);
+      --border-highlight: rgba(255, 255, 255, 0.14);
+      --line-strong: rgba(129, 140, 248, 0.45);
+      --corner-size: 5px;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
       --accent: #6366f1;
-      --accent-2: #818cf8;
-      --cyan: #38bdf8;
-      --emerald: #34d399;
-      --amber: #fbbf24;
-      --rose: #f87171;
-      --font-sans: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      --font-mono: 'Geist Mono', ui-monospace, Menlo, Consolas, monospace;
     }
-    * { box-sizing: border-box; }
+
     html, body {
+      height: 100%;
+      width: 100%;
       margin: 0;
-      height: 100%;
+      padding: 0;
+      overflow: hidden;
       background: var(--bg);
-      color: var(--text);
-      font-family: var(--font-sans);
-      font-size: 13.5px;
-      overflow: hidden;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-primary);
       -webkit-font-smoothing: antialiased;
+      user-select: none;
     }
-    button, input, select, textarea { font-family: inherit; }
-    .app {
-      display: grid;
-      grid-template-columns: 212px 1fr;
-      height: 100%;
+
+    input, textarea, select {
+      -webkit-user-select: text !important;
+      user-select: text !important;
+    }
+
+    select { color-scheme: dark; }
+    select option { background-color: #0d111a !important; color: #f8fafc !important; padding: 8px 12px; }
+
+    /* Deep Gaming Hub Shell */
+    .hub-shell {
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 65% 45% at 55% 0%, rgba(99, 102, 241, 0.14) 0%, transparent 70%);
+    }
+
+    /* Floating Translucent Glass */
+    .glass {
+      background: rgba(13, 17, 26, 0.78);
+      backdrop-filter: blur(24px) saturate(1.4);
+      -webkit-backdrop-filter: blur(24px) saturate(1.4);
+    }
+
+    /* Content Card */
+    .glass-card {
+      background: var(--surface-card);
+      transition: background-color 0.15s ease-out;
+    }
+    .glass-card-interactive:hover { background: #171e2f; }
+
+    /* Hero Banner Art */
+    .hero-stage {
+      background-color: #0d121f;
+      background-image: radial-gradient(circle at 82% 35%, rgba(99, 102, 241, 0.24) 0%, transparent 52%);
       position: relative;
-    }
-    /* Sidebar */
-    .side {
-      background: var(--surface);
-      border-right: 1px solid var(--line);
-      display: flex;
-      flex-direction: column;
-      padding: 14px 12px;
-      gap: 10px;
-      min-height: 0;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      padding: 4px 6px 10px;
-    }
-    .k-box {
-      position: relative;
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
-      background: #13192a;
-      border: 1px solid rgba(129, 140, 248, 0.35);
-      display: flex;
-      align-items: center;
-      justify-content: center;
       overflow: hidden;
-      flex-shrink: 0;
     }
-    .k-char {
-      font-family: 'Poppins', sans-serif;
-      font-weight: 900;
-      font-size: 16px;
-      line-height: 1;
-      color: #fff;
-      clip-path: polygon(0% 0%, 100% 0%, 100% 44%, 0% 44%, 0% 56%, 100% 56%, 100% 100%, 0% 100%);
+    .hero-grid {
+      background-size: 28px 28px;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      mask-image: radial-gradient(ellipse 80% 80% at 75% 40%, black 20%, transparent 80%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 80% at 75% 40%, black 20%, transparent 80%);
     }
-    .k-box::after {
-      content: '';
+
+    /* Beautiful Shadows */
+    .shadow-beautiful-sm {
+      box-shadow:
+        0px 2px 3px -1px rgba(0, 0, 0, 0.35),
+        0px 1px 0px 0px rgba(255, 255, 255, 0.05) inset,
+        0px 0px 0px 1px rgba(255, 255, 255, 0.07);
+    }
+    .shadow-beautiful-md {
+      box-shadow:
+        0px 0px 0px 1px rgba(255, 255, 255, 0.07),
+        0px 1px 0px 0px rgba(255, 255, 255, 0.06) inset,
+        0px 1px 1px -0.5px rgba(0, 0, 0, 0.3),
+        0px 3px 3px -1.5px rgba(0, 0, 0, 0.3),
+        0px 6px 6px -3px rgba(0, 0, 0, 0.3),
+        0px 12px 12px -6px rgba(0, 0, 0, 0.3),
+        0px 24px 24px -12px rgba(0, 0, 0, 0.35);
+    }
+    .shadow-beautiful-lg {
+      box-shadow:
+        0px 0px 0px 1px rgba(255, 255, 255, 0.08),
+        0px 1px 0px 0px rgba(255, 255, 255, 0.08) inset,
+        0 2.8px 2.2px rgba(0, 0, 0, 0.14),
+        0 6.7px 5.3px rgba(0, 0, 0, 0.18),
+        0 12.5px 10px rgba(0, 0, 0, 0.22),
+        0 22.3px 17.9px rgba(0, 0, 0, 0.28),
+        0 41.8px 33.4px rgba(0, 0, 0, 0.34);
+    }
+
+    /* Container Lines & Corner Squares */
+    .corner-squares { position: relative; }
+    .corner-squares > .corner {
       position: absolute;
-      left: 3px;
-      right: 3px;
-      top: 50%;
-      height: 1.5px;
-      margin-top: -0.75px;
-      background: linear-gradient(90deg, transparent, var(--accent-2), #fff, var(--cyan), transparent);
-    }
-    .brand-title { font-weight: 700; font-size: 13.5px; letter-spacing: 0.04em; display: flex; align-items: center; gap: 6px; }
-    .ver {
-      font-family: var(--font-mono);
-      font-size: 9.5px;
-      padding: 1px 5px;
-      border-radius: 4px;
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--muted);
-      font-weight: 500;
-    }
-    .brand-sub { font-size: 10.5px; color: var(--faint); margin-top: 1px; }
-    .nav { display: flex; flex-direction: column; gap: 3px; }
-    .nav button {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      padding: 9px 10px;
-      border-radius: 9px;
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--muted);
-      font-size: 13px;
-      font-weight: 500;
-      cursor: pointer;
-      text-align: left;
-      transition: background 120ms, color 120ms, border-color 120ms;
-    }
-    .nav button:hover { background: rgba(255,255,255,0.04); color: var(--text); }
-    .nav button.active {
-      background: rgba(99, 102, 241, 0.14);
-      border-color: rgba(129, 140, 248, 0.3);
-      color: #fff;
-    }
-    .nav button.active svg { color: var(--accent-2); }
-    .side-spacer { flex: 1; }
-    .demo-tag {
-      padding: 7px 9px;
-      border-radius: 8px;
-      border: 1px dashed rgba(251, 191, 36, 0.35);
-      background: rgba(251, 191, 36, 0.07);
-      font-family: var(--font-mono);
-      font-size: 10px;
-      color: #fde68a;
-      line-height: 1.45;
-    }
-    .profile-wrap { position: relative; }
-    .profile-btn {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      padding: 8px 9px;
-      border-radius: 10px;
-      border: 1px solid var(--line);
-      background: rgba(255,255,255,0.025);
-      color: var(--text);
-      cursor: pointer;
-      text-align: left;
-    }
-    .profile-btn:hover { border-color: var(--line-2); }
-    .avatar {
-      width: 28px;
-      height: 28px;
-      border-radius: 7px;
-      background: linear-gradient(135deg, #6366f1, #38bdf8);
-      color: #fff;
-      font-weight: 700;
-      font-size: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      flex-shrink: 0;
-    }
-    .avatar::after {
-      content: '';
-      position: absolute;
-      right: -2px;
-      bottom: -2px;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--emerald);
-      border: 2px solid var(--surface);
-    }
-    .profile-meta { flex: 1; min-width: 0; }
-    .profile-name { font-size: 12.5px; font-weight: 600; line-height: 1.2; }
-    .profile-status { font-size: 10.5px; color: var(--emerald); }
-    .profile-menu {
-      position: absolute;
-      bottom: calc(100% + 6px);
-      left: 0;
-      right: 0;
-      background: #141926;
-      border: 1px solid var(--line-2);
-      border-radius: 10px;
-      padding: 4px;
-      box-shadow: 0 12px 32px rgba(0,0,0,0.6);
+      width: var(--corner-size);
+      height: var(--corner-size);
+      background: var(--line-strong);
+      pointer-events: none;
       z-index: 20;
     }
-    .profile-menu[hidden] { display: none; }
-    .profile-menu button {
-      width: 100%;
-      padding: 8px 10px;
-      border-radius: 7px;
-      border: 0;
-      background: transparent;
-      color: var(--text);
-      font-size: 12.5px;
-      text-align: left;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .profile-menu button:hover { background: rgba(99,102,241,0.16); }
+    .corner.top-left { top: 0; left: 0; transform: translate(-50%, -50%); }
+    .corner.top-right { top: 0; right: 0; transform: translate(50%, -50%); }
+    .corner.bottom-left { bottom: 0; left: 0; transform: translate(-50%, 50%); }
+    .corner.bottom-right { right: 0; bottom: 0; transform: translate(50%, 50%); }
 
-    /* Main content area */
-    .main {
-      display: flex;
-      flex-direction: column;
-      padding: 18px 20px;
-      gap: 14px;
-      overflow-y: auto;
-      min-height: 0;
-      background:
-        radial-gradient(600px 260px at 80% 0%, rgba(99,102,241,0.09), transparent 70%),
-        var(--bg);
-    }
-    .view { display: none; flex-direction: column; gap: 14px; flex: 1; min-height: 0; }
-    .view.active { display: flex; }
-
-    /* Play View */
-    .hero-card {
-      position: relative;
-      padding: 24px 26px;
-      border-radius: 16px;
-      border: 1px solid rgba(129, 140, 248, 0.2);
-      background:
-        radial-gradient(420px 220px at 90% 30%, rgba(99, 102, 241, 0.22), transparent 70%),
-        linear-gradient(135deg, #101627 0%, #0b0f19 100%);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-    }
-    .chips { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
-    .chip {
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      padding: 3px 8px;
-      border-radius: 999px;
-      border: 1px solid var(--line-2);
-      background: rgba(255,255,255,0.04);
-      color: var(--muted);
-    }
-    .chip.ok { color: var(--emerald); border-color: rgba(52,211,153,0.3); background: rgba(52,211,153,0.08); }
-    .chip.warn { color: var(--amber); border-color: rgba(251,191,36,0.3); background: rgba(251,191,36,0.08); }
-    .hero-card h1 { margin: 0 0 6px; font-size: 23px; font-weight: 700; letter-spacing: -0.02em; }
-    .hero-card p { margin: 0; color: var(--muted); font-size: 12.5px; max-width: 44ch; line-height: 1.5; }
-    .hero-logo-box {
-      width: 78px;
-      height: 78px;
-      border-radius: 18px;
-      background: #0d1220;
-      border: 1px solid rgba(129,140,248,0.28);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      box-shadow: 0 12px 30px rgba(0,0,0,0.45);
-    }
-    .hero-logo-box .k-char { font-size: 44px; }
-
-    .card {
-      padding: 14px 16px;
-      border-radius: 13px;
-      border: 1px solid var(--line);
-      background: var(--card);
-    }
-    .row-between { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-    .card-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
-      background: rgba(99,102,241,0.14);
-      color: var(--accent-2);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-    .launch-bar {
-      margin-top: auto;
-      padding: 13px 16px;
-      border-radius: 13px;
-      border: 1px solid var(--line);
-      background: var(--card);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .select-dark {
-      background: #0b0f18;
-      border: 1px solid var(--line-2);
-      color: var(--text);
-      border-radius: 8px;
-      padding: 6px 10px;
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      padding: 8px 14px;
-      border-radius: 9px;
-      border: 1px solid transparent;
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 120ms, border-color 120ms, opacity 120ms;
-      white-space: nowrap;
-    }
-    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
-    .btn-primary { background: var(--accent); color: #fff; }
-    .btn-primary:hover:not(:disabled) { background: var(--accent-2); }
-    .btn-ghost { background: rgba(255,255,255,0.04); border-color: var(--line-2); color: var(--text); }
-    .btn-ghost:hover:not(:disabled) { background: rgba(255,255,255,0.08); }
-    .btn-danger { background: rgba(248,113,113,0.14); border-color: rgba(248,113,113,0.35); color: #fca5a5; }
-    .btn-danger:hover:not(:disabled) { background: rgba(248,113,113,0.22); }
-    .btn-sm { padding: 5px 10px; font-size: 11.5px; border-radius: 7px; }
-
-    .progress-wrap {
-      margin-top: 8px;
-      height: 5px;
-      border-radius: 999px;
-      background: rgba(255,255,255,0.08);
-      overflow: hidden;
-    }
-    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--cyan)); width: 0%; transition: width 220ms ease; }
-    .term {
-      flex: 1;
-      min-height: 180px;
-      background: #06080c;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      line-height: 1.55;
-      color: #cbd5e1;
-      overflow-y: auto;
-      white-space: pre-wrap;
-    }
-    .term .ok { color: var(--emerald); }
-    .term .warn { color: var(--amber); }
-    .term .err { color: var(--rose); }
-    .term .cmd { color: var(--cyan); }
-    .input-dark {
-      background: #090d16;
-      border: 1px solid var(--line-2);
-      border-radius: 8px;
-      padding: 7px 10px;
-      color: var(--text);
-      font-size: 12.5px;
-      outline: none;
-    }
-    .input-dark:focus { border-color: var(--accent-2); }
-    .field-row { display: flex; flex-direction: column; gap: 5px; }
-    .field-row label { font-size: 11px; color: var(--muted); font-weight: 500; }
-
-    /* Admin Modal Overlay inside demo */
-    .overlay {
+    /* Progressive Blur */
+    .gradient-blur-bottom {
       position: absolute;
-      inset: 0;
-      z-index: 40;
-      background: rgba(4, 6, 10, 0.82);
+      z-index: 10;
+      inset: auto 0 0 0;
+      height: 88px;
+      pointer-events: none;
+    }
+    .gradient-blur-bottom > div { position: absolute; inset: 0; }
+    .gradient-blur-bottom > div:nth-of-type(1) {
+      backdrop-filter: blur(2px);
+      -webkit-backdrop-filter: blur(2px);
+      mask: linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 40%, rgba(0,0,0,0) 80%);
+      -webkit-mask: linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 40%, rgba(0,0,0,0) 80%);
+    }
+    .gradient-blur-bottom > div:nth-of-type(2) {
       backdrop-filter: blur(8px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 14px;
+      -webkit-backdrop-filter: blur(8px);
+      mask: linear-gradient(to bottom, rgba(0,0,0,0) 35%, rgba(0,0,0,1) 75%, rgba(0,0,0,1) 100%);
+      -webkit-mask: linear-gradient(to bottom, rgba(0,0,0,0) 35%, rgba(0,0,0,1) 75%, rgba(0,0,0,1) 100%);
     }
-    .overlay[hidden] { display: none; }
-    .admin-shell {
-      width: 100%;
-      height: 100%;
-      max-width: 960px;
-      max-height: 540px;
-      background: var(--surface);
-      border: 1px solid var(--line-2);
-      border-radius: 14px;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      box-shadow: 0 24px 64px rgba(0,0,0,0.8);
+    .gradient-blur-bottom > div:nth-of-type(3) {
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      mask: linear-gradient(to bottom, rgba(0,0,0,0) 65%, rgba(0,0,0,1) 100%);
+      -webkit-mask: linear-gradient(to bottom, rgba(0,0,0,0) 65%, rgba(0,0,0,1) 100%);
     }
-    .admin-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 10px 14px;
-      border-bottom: 1px solid var(--line);
-      background: #0b0f18;
+
+    /* Active Nav Pill */
+    .nav-active {
+      background-color: rgba(99, 102, 241, 0.16) !important;
+      color: #ffffff !important;
+      box-shadow:
+        0px 2px 3px -1px rgba(0, 0, 0, 0.35),
+        0px 1px 0px 0px rgba(255, 255, 255, 0.08) inset,
+        0px 0px 0px 1px rgba(129, 140, 248, 0.32);
     }
-    .admin-body {
-      flex: 1;
-      display: grid;
-      grid-template-columns: 162px 1fr;
-      min-height: 0;
+    .nav-active svg { color: #818cf8 !important; }
+
+    /* Primary CTA Button */
+    .btn-primary-action {
+      background-color: #6366f1;
+      box-shadow:
+        0px 2px 5px rgba(0, 0, 0, 0.4),
+        0px 1px 0px 0px rgba(255, 255, 255, 0.28) inset,
+        0px 0px 0px 1px rgba(99, 102, 241, 0.5);
+      transition: transform 0.15s ease-out, background-color 0.15s ease-out;
     }
-    .admin-side {
-      border-right: 1px solid var(--line);
-      padding: 10px 8px;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      background: rgba(0,0,0,0.18);
+    .btn-primary-action:hover:not(:disabled) { background-color: #5558e6; }
+    .btn-primary-action:active:not(:disabled) { transform: scale(0.98); }
+
+    /* Custom Range Input */
+    input[type=range] { -webkit-appearance: none; appearance: none; background: transparent; }
+    input[type=range]::-webkit-slider-runnable-track {
+      width: 100%; height: 6px; cursor: pointer;
+      background: rgba(255, 255, 255, 0.1); border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
     }
-    .admin-side button {
-      padding: 7px 10px;
-      border-radius: 7px;
-      border: 0;
-      background: transparent;
-      color: var(--muted);
-      font-size: 12px;
-      font-weight: 500;
-      text-align: left;
-      cursor: pointer;
+    input[type=range]::-webkit-slider-thumb {
+      -webkit-appearance: none; height: 16px; width: 16px; border-radius: 50%;
+      background: #ffffff; border: 3px solid var(--accent); cursor: pointer;
+      margin-top: -6px; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
+      transition: transform 0.15s ease-out;
     }
-    .admin-side button:hover { background: rgba(255,255,255,0.04); color: var(--text); }
-    .admin-side button.active { background: rgba(99,102,241,0.18); color: #fff; }
-    .disk-card {
-      margin-top: auto;
-      padding: 9px;
-      border-radius: 9px;
-      border: 1px solid var(--line);
-      background: rgba(255,255,255,0.025);
-    }
-    .admin-pane {
-      padding: 14px 16px;
-      overflow-y: auto;
-      display: none;
-      flex-direction: column;
-      gap: 10px;
-      min-height: 0;
-    }
-    .admin-pane.active { display: flex; }
-    .list-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 8px 11px;
-      border-radius: 8px;
-      border: 1px solid var(--line);
-      background: rgba(255,255,255,0.02);
-      font-size: 12px;
-    }
-    .list-item code { font-family: var(--font-mono); font-size: 11.5px; color: var(--text); }
-    .toast {
-      position: fixed;
-      bottom: 14px;
-      right: 14px;
-      z-index: 90;
-      padding: 9px 14px;
-      border-radius: 9px;
-      background: #142220;
-      border: 1px solid rgba(52,211,153,0.4);
-      color: #a7f3d0;
-      font-size: 12px;
-      box-shadow: 0 12px 30px rgba(0,0,0,0.6);
-    }
-    .toast[hidden] { display: none; }
-    .login-box {
-      width: 100%;
-      max-width: 340px;
-      padding: 22px;
-      border-radius: 14px;
-      border: 1px solid var(--line-2);
-      background: var(--surface);
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
+    input[type=range]::-webkit-slider-thumb:hover { transform: scale(1.12); }
+
+    /* Scrollbar & Terminal */
+    .custom-scroll::-webkit-scrollbar { width: 5px; }
+    .custom-scroll::-webkit-scrollbar-track { background: transparent; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.16); border-radius: 999px; }
+    .custom-scroll::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.28); }
+    .terminal-output { font-family: 'JetBrains Mono', Consolas, monospace; font-size: 0.75rem; line-height: 1.55; color: #cbd5e1; }
+    .hidden { display: none !important; }
+
+    /* Animations */
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes slideUpFade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .animate-fade-in { animation: fadeIn 0.18s ease-out forwards; }
+    .animate-slide-up { animation: slideUpFade 0.2s ease-out forwards; }
+
+    /* Responsive fallback inside narrow mobile viewports */
     @media (max-width: 680px) {
-      .app { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
-      .side { flex-direction: row; flex-wrap: wrap; align-items: center; padding: 8px 10px; border-right: 0; border-bottom: 1px solid var(--line); }
-      .side-spacer, .demo-tag, .brand-sub { display: none; }
-      .nav { flex-direction: row; }
-      .nav button { padding: 6px 8px; font-size: 12px; }
-      .admin-body { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
-      .admin-side { flex-direction: row; overflow-x: auto; border-right: 0; border-bottom: 1px solid var(--line); }
-      .disk-card { display: none; }
-      .hero-logo-box { display: none; }
+      #dashboard-view { flex-direction: column; }
+      #dashboard-view > aside {
+        width: 100% !important;
+        border-right: 0 !important;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+        padding: 10px 12px !important;
+        flex-direction: row !important;
+        align-items: center;
+        gap: 8px;
+      }
+      #dashboard-view > aside > .win-dots-row,
+      #dashboard-view > aside > .brand-wrap p,
+      #dashboard-view > aside > .profile-footer-wrap { display: none !important; }
+      #dashboard-view > aside > nav { display: flex; gap: 4px; margin: 0 !important; }
+      #dashboard-view > aside > nav button { padding: 8px 10px !important; width: auto !important; }
+      #admin-view .admin-sidebar { width: 118px !important; }
     }
   </style>
 </head>
-<body>
-  <div class="app">
-    <aside class="side">
-      <div class="brand">
-        <div class="k-box"><span class="k-char">K</span></div>
-        <div>
-          <div class="brand-title">KORE <span class="ver">v10.6.5</span></div>
-          <div class="brand-sub" id="t-subtitle">Démo interactive</div>
-        </div>
+<body class="bg-[#07090e] overflow-hidden select-none">
+
+  <!-- TOAST -->
+  <div id="demo-toast" class="fixed bottom-4 right-4 z-[80] hidden glass shadow-beautiful-lg border border-emerald-500/30 text-emerald-200 text-xs font-semibold px-4 py-2.5 rounded-xl animate-slide-up"></div>
+
+  <!-- MAINTENANCE OVERLAY -->
+  <div id="maintenance-view" class="fixed inset-0 z-50 glass hidden flex flex-col items-center justify-center bg-[#07090e]/95 animate-fade-in">
+    <div class="glass-card shadow-beautiful-lg p-8 rounded-2xl text-center max-w-sm w-full mx-4">
+      <div class="size-12 mx-auto bg-red-500/15 border border-red-500/30 rounded-xl flex items-center justify-center mb-4">
+        <svg class="size-6 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
       </div>
-
-      <nav class="nav">
-        <button type="button" class="active" data-view="play">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-          <span id="t-nav-play">Jouer</span>
+      <h2 class="text-xl font-bold text-white mb-2">Maintenance en cours</h2>
+      <p class="text-slate-400 text-xs leading-relaxed mb-4">Le serveur est temporairement indisponible. L'accès sera rétabli d'ici quelques instants.</p>
+      <p id="maintenance-time-display" class="text-red-300 text-xs font-semibold mb-5 hidden bg-red-500/10 py-2 px-3 rounded-xl border border-red-500/20 tabular-nums">Durée estimée : <span></span></p>
+      <div class="space-y-3 pt-4 border-t border-white/[0.07] text-left">
+        <label for="maintenance-password-input" class="block text-xs text-slate-400 font-medium text-center">Accès administrateur (démo : <code class="text-indigo-300">admin</code>)</label>
+        <input type="password" id="maintenance-password-input" value="admin" class="w-full bg-[#07090e] shadow-beautiful-sm rounded-xl px-3.5 py-2.5 text-sm text-white text-center focus:outline-none" placeholder="Mot de passe">
+        <button id="btn-maintenance-bypass" type="button" class="w-full bg-red-600 hover:bg-red-500 text-white text-xs font-semibold py-2.5 rounded-xl transition-colors">
+          Déverrouiller l'accès
         </button>
-        <button type="button" data-view="host">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
-          <span id="t-nav-host">Serveur hôte</span>
-        </button>
-        <button type="button" id="btn-open-settings">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
-          <span id="t-nav-settings">Réglages…</span>
-        </button>
-      </nav>
-
-      <div class="side-spacer"></div>
-      <div class="demo-tag" id="t-demo-note">
-        MODE DÉMO FICTIF<br>Compte : Alex · MDP Admin : <b>admin</b>
-      </div>
-
-      <div class="profile-wrap">
-        <div class="profile-menu" id="profile-menu" hidden>
-          <button type="button" id="btn-open-admin">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-            <span id="t-menu-admin">Administration…</span>
-          </button>
-          <button type="button" id="btn-mock-logout">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
-            <span id="t-menu-logout">Changer de compte (fictif)</span>
-          </button>
-        </div>
-        <button type="button" class="profile-btn" id="profile-btn">
-          <div class="avatar">A</div>
-          <div class="profile-meta">
-            <div class="profile-name">Alex</div>
-            <div class="profile-status" id="t-connected">Connecté (fictif)</div>
-          </div>
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m18 15-6-6-6 6"/></svg>
-        </button>
-      </div>
-    </aside>
-
-    <main class="main">
-      <!-- PLAY VIEW -->
-      <section class="view active" id="view-play">
-        <div class="hero-card">
-          <div>
-            <div class="chips">
-              <span class="chip" id="pack-ver-chip">MC 1.21.1 · NeoForge</span>
-              <span class="chip ok" id="session-chip">Serveur : Libre</span>
-            </div>
-            <h1 id="t-hero-h1">Prêt pour l'aventure ?</h1>
-            <p id="t-hero-p">Vos mods, configurations et mondes sont vérifiés automatiquement en différentiel avant chaque lancement.</p>
-          </div>
-          <div class="hero-logo-box"><div class="k-char">K</div></div>
-        </div>
-
-        <div class="card">
-          <div class="row-between">
-            <div style="display:flex;align-items:center;gap:12px;">
-              <div class="card-icon">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-              </div>
-              <div>
-                <div style="font-weight:600;font-size:13px;" id="t-p2p-title">Session multijoueur P2P</div>
-                <div style="font-size:11.5px;color:var(--muted);" id="t-p2p-desc">Rejoignez l’hôte en un clic via Hyperswarm P2P ou relais Reverse SSH.</div>
-              </div>
-            </div>
-            <button type="button" class="btn btn-ghost btn-sm" id="btn-join-session">Rejoindre la Session</button>
-          </div>
-        </div>
-
-        <div class="card" id="play-progress-card" hidden>
-          <div class="row-between" style="font-size:12px;">
-            <span id="play-progress-label">Préparation…</span>
-            <span id="play-progress-pct" style="font-family:var(--font-mono);color:var(--accent-2);">0%</span>
-          </div>
-          <div class="progress-wrap"><div class="progress-fill" id="play-progress-fill"></div></div>
-        </div>
-
-        <div class="launch-bar">
-          <div style="display:flex;align-items:center;gap:10px;">
-            <div>
-              <div style="font-size:10.5px;color:var(--faint);" id="t-active-pack">Modpack actif</div>
-              <select class="select-dark" id="pack-select"></select>
-            </div>
-            <button type="button" class="btn btn-ghost btn-sm" id="btn-open-admin-shortcut" title="Administration">Admin</button>
-          </div>
-          <button type="button" class="btn btn-primary" id="btn-launch-game">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-            <span id="t-launch-btn">Lancer le jeu</span>
-          </button>
-        </div>
-      </section>
-
-      <!-- HOST VIEW -->
-      <section class="view" id="view-host">
-        <div class="card">
-          <div class="row-between">
-            <div>
-              <div style="font-weight:700;font-size:15px;" id="host-title">Serveur local prêt</div>
-              <div style="font-size:12px;color:var(--muted);" id="host-sub">Verrouille start.txt, récupère la sauvegarde et ouvre le tunnel réseau.</div>
-            </div>
-            <div style="display:flex;gap:8px;">
-              <button type="button" class="btn btn-primary" id="btn-host-toggle">Héberger la session</button>
-            </div>
-          </div>
-        </div>
-        <div class="term" id="host-term">[KORE] Prêt. Cliquez sur « Héberger la session » pour simuler un démarrage serveur complet.</div>
-        <div style="display:flex;gap:8px;">
-          <input class="input-dark" id="host-cmd" placeholder="Commande serveur (ex: list, time set day, say Salut)…" style="flex:1;">
-          <button type="button" class="btn btn-ghost" id="btn-host-send">Envoyer</button>
-        </div>
-      </section>
-    </main>
-
-    <!-- SETTINGS MODAL -->
-    <div class="overlay" id="modal-settings" hidden>
-      <div class="login-box" style="max-width:440px;">
-        <div class="row-between">
-          <strong style="font-size:15px;" id="t-set-title">Réglages</strong>
-          <button type="button" class="btn btn-ghost btn-sm" data-close="modal-settings">Fermer</button>
-        </div>
-        <div class="list-item">
-          <span id="t-set-sec">Sécurité SSH</span>
-          <span class="chip ok">Clé SSH • Coffre DPAPI</span>
-        </div>
-        <div class="list-item">
-          <span>Java détecté</span>
-          <code>JDK 21 LTS</code>
-        </div>
-        <div class="field-row">
-          <label for="ram-slider">Mémoire allouée : <b id="ram-val">6 Go</b></label>
-          <input type="range" id="ram-slider" min="2" max="16" value="6" style="accent-color:#6366f1;">
-        </div>
-        <button type="button" class="btn btn-ghost" id="btn-mock-import">Importer un fichier .kore (fictif)</button>
       </div>
     </div>
+  </div>
 
-    <!-- ADMIN LOGIN MODAL -->
-    <div class="overlay" id="modal-admin-login" hidden>
-      <div class="login-box">
-        <div class="row-between">
-          <strong style="font-size:15px;" id="t-login-title">Accès Administration</strong>
-          <button type="button" class="btn btn-ghost btn-sm" data-close="modal-admin-login">Fermer</button>
+  <!-- LOGIN MODAL -->
+  <div id="login-view" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-md hidden flex items-center justify-center">
+    <div class="glass shadow-beautiful-lg p-7 rounded-2xl w-full max-w-sm mx-4 animate-slide-up">
+      <div class="flex items-center justify-between mb-5">
+        <div class="flex items-center gap-2.5">
+          <div class="size-8 rounded-xl bg-indigo-500/15 shadow-beautiful-sm p-1.5 flex items-center justify-center shrink-0">
+            <img src="../favicon.ico" alt="KORE" class="size-full object-contain">
+          </div>
+          <h3 class="text-lg font-bold text-white">Connexion</h3>
         </div>
-        <p style="margin:0;font-size:12px;color:var(--muted);" id="t-login-desc">Mot de passe fictif de la démo : <code style="color:#a5b4fc;">admin</code></p>
-        <input class="input-dark" id="admin-pwd-input" type="password" value="admin" placeholder="Mot de passe">
-        <div id="admin-login-err" style="font-size:11.5px;color:var(--rose);" hidden>Mot de passe incorrect (essayez « admin »).</div>
-        <button type="button" class="btn btn-primary" id="btn-admin-login-submit">Déverrouiller le panel</button>
+        <button id="btn-login-close" type="button" class="bg-white/10 hover:bg-white/20 text-white text-xs font-semibold py-1.5 px-4 rounded-xl transition-colors">
+          Fermer
+        </button>
       </div>
-    </div>
-
-    <!-- ADMIN PANEL OVERLAY (7 TABS) -->
-    <div class="overlay" id="modal-admin" hidden>
-      <div class="admin-shell">
-        <div class="admin-top">
-          <div style="display:flex;align-items:center;gap:10px;">
-            <strong style="font-size:13.5px;">Administration</strong>
-            <select class="select-dark" id="admin-pack-select" style="padding:4px 8px;font-size:12px;"></select>
-            <span class="chip ok" id="admin-lock-chip">Libre</span>
+      <p class="text-slate-400 text-xs leading-relaxed mb-4">Connectez votre compte Minecraft (simulation fictive) pour synchroniser vos modpacks, jouer et héberger une session.</p>
+      <div class="glass-card shadow-beautiful-md p-4 rounded-2xl">
+        <div id="login-options" class="w-full space-y-3.5">
+          <button id="btn-login" type="button" class="btn-primary-action w-full text-white text-sm font-semibold py-3 px-5 rounded-xl flex items-center justify-center gap-2.5">
+            <svg class="size-4" viewBox="0 0 21 21" fill="currentColor"><path d="M1 1h9v9H1V1zm10 0h9v9h-9V1zM1 11h9v9H1v-9zm10 0h9v9h-9v-9z"/></svg>
+            <span>Continuer avec Microsoft</span>
+          </button>
+          <div id="offline-form" class="hidden space-y-2.5">
+            <input type="text" id="offline-pseudo" value="Alex" class="w-full bg-[#07090e] shadow-beautiful-sm rounded-xl px-4 py-2.5 text-sm text-white text-center font-semibold outline-none" placeholder="Votre pseudo hors-ligne">
+            <button id="btn-login-offline" type="button" class="w-full bg-white/10 hover:bg-white/15 shadow-beautiful-sm text-white text-sm font-semibold py-2.5 px-4 rounded-xl transition-colors">
+              Entrer en jeu (Hors-ligne)
+            </button>
           </div>
-          <button type="button" class="btn btn-ghost btn-sm" data-close="modal-admin">Fermer</button>
+          <div class="flex items-center justify-between pt-3.5 border-t border-white/[0.07] px-1">
+            <span class="text-slate-400 text-xs font-medium">Mode hors-ligne (Crack)</span>
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input type="checkbox" id="toggle-offline" class="sr-only peer" aria-label="Activer le mode hors-ligne">
+              <div class="w-10 h-5 bg-white/10 rounded-full peer peer-checked:after:translate-x-5 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:size-4 after:transition-transform peer-checked:bg-indigo-600"></div>
+            </label>
+          </div>
         </div>
-        <div class="admin-body">
-          <div class="admin-side">
-            <button type="button" class="active" data-atab="mods">Mods</button>
-            <button type="button" data-atab="saves">Sauvegardes</button>
-            <button type="button" data-atab="config">Config serveur</button>
-            <button type="button" data-atab="modpack">Modpack</button>
-            <button type="button" data-atab="security">Sécurité</button>
-            <button type="button" data-atab="updates">Mises à jour</button>
-            <button type="button" data-atab="console">Console</button>
-            <div class="disk-card">
-              <div class="row-between" style="font-size:10.5px;margin-bottom:5px;">
-                <span style="color:var(--muted);">Stockage VM</span>
-                <span style="color:var(--accent-2);font-family:var(--font-mono);">11%</span>
-              </div>
-              <div class="progress-wrap" style="margin:0 0 5px;"><div class="progress-fill" style="width:11%;"></div></div>
-              <div style="font-family:var(--font-mono);font-size:10px;color:var(--faint);">15.8 Go / 150.0 Go</div>
-            </div>
-          </div>
-
-          <!-- Mods -->
-          <div class="admin-pane active" id="atab-mods">
-            <div class="row-between">
-              <input class="input-dark" id="mod-filter" placeholder="Filtrer un mod…" style="flex:1;">
-              <button type="button" class="btn btn-primary btn-sm" id="btn-add-mod">+ Ajouter (fictif)</button>
-            </div>
-            <div id="mods-list" style="display:flex;flex-direction:column;gap:6px;"></div>
-          </div>
-
-          <!-- Saves -->
-          <div class="admin-pane" id="atab-saves">
-            <div style="font-size:12px;color:var(--muted);">Sauvegardes versionnées (liens physiques SFTP — zéro espace dupliqué).</div>
-            <div id="saves-list" style="display:flex;flex-direction:column;gap:6px;"></div>
-          </div>
-
-          <!-- Config -->
-          <div class="admin-pane" id="atab-config">
-            <div class="row-between">
-              <span style="font-weight:600;font-size:12.5px;">server.properties</span>
-              <button type="button" class="btn btn-primary btn-sm" id="btn-save-props">Enregistrer</button>
-            </div>
-            <textarea class="input-dark" id="props-editor" style="flex:1;min-height:240px;font-family:var(--font-mono);font-size:11.5px;line-height:1.6;">motd=Serveur Create-SMP (KORE Demo)
-difficulty=normal
-gamemode=survival
-max-players=10
-view-distance=10
-pvp=true
-allow-flight=true
-online-mode=true</textarea>
-          </div>
-
-          <!-- Modpack -->
-          <div class="admin-pane" id="atab-modpack">
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-              <div class="field-row"><label>Minecraft</label><input class="input-dark" id="mp-mc" value="1.21.1"></div>
-              <div class="field-row"><label>Loader</label><select class="select-dark" id="mp-loader"><option>NeoForge</option><option>Forge</option></select></div>
-              <div class="field-row"><label>Version Loader</label><input class="input-dark" id="mp-lver" value="21.1.72"></div>
-              <div class="field-row"><label>Version pack</label><input class="input-dark" id="mp-pver" value="2.4"></div>
-            </div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;">
-              <button type="button" class="btn btn-primary btn-sm" id="btn-save-mp">Enregistrer les versions</button>
-              <button type="button" class="btn btn-danger btn-sm" id="btn-unlock-start">Supprimer start.txt</button>
-            </div>
-          </div>
-
-          <!-- Security -->
-          <div class="admin-pane" id="atab-security">
-            <div class="list-item">
-              <span>Exporter un fichier <code>.kore</code> (AES-256-GCM)</span>
-              <button type="button" class="btn btn-primary btn-sm" id="btn-export-kore">Exporter .kore</button>
-            </div>
-            <div class="list-item">
-              <span>Mode maintenance global</span>
-              <button type="button" class="btn btn-ghost btn-sm" id="btn-toggle-maint">Désactivé</button>
-            </div>
-            <div class="list-item">
-              <span>Forcer le relais Reverse SSH (box/NAT stricts)</span>
-              <button type="button" class="btn btn-ghost btn-sm" id="btn-toggle-relay">Auto (P2P d'abord)</button>
-            </div>
-          </div>
-
-          <!-- Updates -->
-          <div class="admin-pane" id="atab-updates">
-            <div class="list-item"><code>KORE-Setup-10.6.5.exe (48.2 Mo)</code><span class="chip ok">Active</span></div>
-            <div class="list-item"><code>KORE-Setup-10.6.4.exe (47.9 Mo)</code><span class="chip">Ancienne</span></div>
-          </div>
-
-          <!-- Console -->
-          <div class="admin-pane" id="atab-console">
-            <div class="term" id="admin-term">[19:42:01] [Server thread/INFO]: Starting minecraft server version 1.21.1
-[19:42:04] [Server thread/INFO]: Done (3.412s)! For help, type "help"
-[19:42:18] [Server thread/INFO]: Alex joined the game</div>
-            <div style="display:flex;gap:8px;">
-              <input class="input-dark" id="admin-cmd" placeholder="Ex: list, help, time set day, say Bonsoir…" style="flex:1;">
-              <button type="button" class="btn btn-primary btn-sm" id="btn-admin-send">Envoyer</button>
-            </div>
-          </div>
+        <div id="login-loader" class="hidden flex flex-col items-center py-4">
+          <div class="size-6 border-2 border-indigo-500/20 border-t-indigo-400 rounded-full animate-spin mb-3"></div>
+          <p class="text-indigo-300 text-xs font-medium animate-pulse">Connexion à Microsoft...</p>
         </div>
       </div>
     </div>
   </div>
 
-  <div class="toast" id="toast" hidden></div>
+  <!-- ADMIN AUTH OVERLAY -->
+  <div id="admin-auth-view" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-md hidden flex items-center justify-center">
+    <div class="glass shadow-beautiful-lg p-6 rounded-2xl w-full max-w-xs mx-4 text-center animate-slide-up">
+      <div class="size-10 mx-auto mb-3 rounded-xl bg-indigo-500/15 shadow-beautiful-sm flex items-center justify-center text-indigo-400">
+        <svg class="size-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+      </div>
+      <h3 class="text-base font-bold text-white mb-1">Accès administrateur</h3>
+      <p class="text-xs text-slate-400 mb-4">Mot de passe fictif de la démo : <code class="text-indigo-300 font-mono">admin</code></p>
+      <input type="password" id="admin-password-input" value="admin" class="w-full bg-[#07090e] shadow-beautiful-sm rounded-xl p-2.5 text-sm text-white text-center mb-2 focus:outline-none" placeholder="Mot de passe">
+      <p id="admin-auth-err" class="hidden text-[11px] text-red-400 mb-3">Mot de passe incorrect (essayez « admin »).</p>
+      <div class="flex gap-2 mt-2">
+        <button id="btn-admin-auth-cancel" type="button" class="flex-1 bg-white/10 hover:bg-white/15 text-slate-200 text-xs font-semibold py-2.5 rounded-xl transition-colors">Annuler</button>
+        <button id="btn-admin-auth-confirm" type="button" class="flex-1 btn-primary-action text-white text-xs font-semibold py-2.5 rounded-xl">Déverrouiller</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN PANEL OVERLAY (EXACT 7-TAB REAL UI) -->
+  <div id="admin-view" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-lg hidden flex items-center justify-center p-2 sm:p-3">
+    <div class="glass shadow-beautiful-lg w-full h-full rounded-2xl flex flex-col overflow-hidden relative animate-slide-up">
+
+      <!-- HEADER GLOBAL -->
+      <div class="px-5 py-3 border-b border-white/[0.07] flex items-center justify-between gap-3 bg-[#07090e]/60 shrink-0">
+        <h2 class="text-sm font-bold text-white flex items-center gap-2 shrink-0">
+          <span class="p-1.5 bg-indigo-500/15 shadow-beautiful-sm text-indigo-400 rounded-lg">
+            <svg class="size-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          </span>
+          <span id="t-adm-title">Administration</span>
+        </h2>
+        <div class="flex items-center gap-1.5 min-w-0">
+          <span class="text-[11px] text-slate-400 font-medium hidden sm:inline">Modpack</span>
+          <select id="admin-modpack-select" aria-label="Sélectionner le modpack à administrer" class="bg-[#07090e] text-white shadow-beautiful-sm rounded-xl px-3 py-1.5 text-xs font-semibold outline-none max-w-[180px]"></select>
+          <button id="btn-open-new-modpack" type="button" title="Créer un nouveau modpack" class="size-8 flex items-center justify-center rounded-xl bg-indigo-500/20 hover:bg-indigo-600 text-indigo-300 hover:text-white transition-colors shrink-0">
+            <svg class="size-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+          </button>
+        </div>
+        <button id="btn-admin-close" type="button" class="px-3.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-slate-200 hover:text-white text-xs font-semibold transition-colors shrink-0">
+          Fermer
+        </button>
+      </div>
+
+      <!-- POP-IN NOUVEAU MODPACK -->
+      <div id="admin-new-modpack-modal" class="hidden absolute inset-0 z-30 bg-black/70 backdrop-blur-sm flex items-center justify-center p-6">
+        <div class="glass-card shadow-beautiful-lg w-full max-w-sm rounded-2xl p-5 space-y-4">
+          <div class="space-y-1">
+            <h3 class="text-sm font-bold text-white">Nouveau modpack</h3>
+            <p class="text-xs text-slate-400">Lettres, chiffres, tirets et underscores uniquement.</p>
+          </div>
+          <div class="space-y-3">
+            <div class="space-y-1">
+              <label for="new-modpack-input" class="text-xs font-medium text-slate-300">Nom</label>
+              <input type="text" id="new-modpack-input" class="w-full bg-[#07090e] shadow-beautiful-sm rounded-xl px-3.5 py-2 text-xs text-white outline-none" placeholder="Ex : BetterMC">
+            </div>
+            <div class="space-y-1">
+              <label for="new-modpack-loader" class="text-xs font-medium text-slate-300">Loader</label>
+              <select id="new-modpack-loader" class="w-full bg-[#07090e] text-white shadow-beautiful-sm rounded-xl px-3.5 py-2 text-xs outline-none">
+                <option value="neoforge">NeoForge</option>
+                <option value="forge">Forge</option>
+              </select>
+            </div>
+          </div>
+          <div class="flex justify-end gap-2 pt-1">
+            <button id="btn-cancel-new-modpack" type="button" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-slate-200 text-xs font-semibold transition-colors">Annuler</button>
+            <button id="btn-create-modpack" type="button" class="btn-primary-action text-white text-xs px-4 py-2 rounded-xl font-semibold">Créer</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-grow overflow-hidden min-h-0">
+        <!-- SIDEBAR ADMIN -->
+        <aside class="admin-sidebar w-44 shrink-0 bg-[#07090e]/50 border-r border-white/[0.07] p-3 flex flex-col gap-0.5">
+          <button type="button" class="admin-tab-btn active text-left px-3 py-2 rounded-xl text-xs text-white font-semibold bg-white/10 transition-colors" data-tab="admin-mods">Mods</button>
+          <button type="button" class="admin-tab-btn text-left px-3 py-2 rounded-xl text-xs text-white/50 hover:text-white hover:bg-white/5 transition-colors" data-tab="admin-maint">Sauvegardes</button>
+          <button type="button" class="admin-tab-btn text-left px-3 py-2 rounded-xl text-xs text-white/50 hover:text-white hover:bg-white/5 transition-colors" data-tab="admin-config">Config serveur</button>
+          <button type="button" class="admin-tab-btn text-left px-3 py-2 rounded-xl text-xs text-white/50 hover:text-white hover:bg-white/5 transition-colors" data-tab="admin-modpack">Modpack</button>
+          <div class="my-1.5 border-t border-white/[0.06]"></div>
+          <button type="button" class="admin-tab-btn text-left px-3 py-2 rounded-xl text-xs text-white/50 hover:text-white hover:bg-white/5 transition-colors" data-tab="admin-ssh">Sécurité</button>
+          <button type="button" class="admin-tab-btn text-left px-3 py-2 rounded-xl text-xs text-white/50 hover:text-white hover:bg-white/5 transition-colors" data-tab="admin-updates">Mises à jour</button>
+          <button type="button" class="admin-tab-btn text-left px-3 py-2 rounded-xl text-xs text-white/50 hover:text-white hover:bg-white/5 transition-colors" data-tab="admin-console">Console</button>
+
+          <div id="admin-vm-disk-card" class="mt-auto pt-2.5 border-t border-white/[0.07]">
+            <div class="glass-card rounded-xl p-2.5 space-y-1.5">
+              <div class="flex items-center justify-between gap-1">
+                <span class="text-[11px] font-semibold text-slate-300 flex items-center gap-1.5">
+                  <svg class="size-3.5 text-indigo-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"/></svg>
+                  Stockage
+                </span>
+                <button id="btn-refresh-vm-disk" type="button" title="Actualiser l'espace disque" class="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-colors">
+                  <svg class="size-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                </button>
+              </div>
+              <div class="flex items-baseline justify-between gap-1">
+                <div id="admin-vm-disk-free" class="text-xs font-bold text-white tabular-nums">134.2 Go</div>
+                <span id="admin-vm-disk-pct" class="text-[10px] font-mono text-slate-400 tabular-nums shrink-0">11%</span>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">
+                <div id="admin-vm-disk-bar" class="h-full rounded-full bg-indigo-500 transition-all duration-300" style="width: 11%"></div>
+              </div>
+              <div id="admin-vm-disk-detail" class="text-[10px] text-slate-400 font-mono tabular-nums whitespace-nowrap">15.8 / 150.0 Go</div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- CONTENT ADMIN -->
+        <main class="flex-grow p-5 overflow-hidden relative flex flex-col min-w-0 min-h-0">
+
+          <!-- TAB MODS -->
+          <div id="admin-mods" class="admin-section h-full flex flex-col gap-3 animate-fade-in">
+            <div class="flex items-center justify-between gap-2 shrink-0 flex-wrap">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <h3 class="text-sm font-bold text-white">Mods</h3>
+                <div class="inline-flex bg-[#07090e] p-0.5 rounded-lg shadow-beautiful-sm shrink-0">
+                  <button id="tab-mods-client" type="button" class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-indigo-600 text-white transition-colors">Client</button>
+                  <button id="tab-mods-server" type="button" class="px-2.5 py-1 rounded-md text-[11px] font-semibold text-slate-400 hover:text-white transition-colors">Serveur</button>
+                </div>
+                <span id="mp-mods-context" class="text-[11px] font-mono text-slate-400 truncate"></span>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <input id="mp-mods-search" type="search" placeholder="Filtrer un mod…" class="w-40 bg-[#07090e] text-white placeholder-slate-500 rounded-lg px-2.5 py-1.5 text-xs outline-none shadow-beautiful-sm">
+                <button id="btn-refresh-mods" type="button" class="text-xs bg-white/10 hover:bg-white/15 text-white px-3 py-1.5 rounded-lg font-medium transition-colors">Actualiser</button>
+              </div>
+            </div>
+            <div id="mp-mods-list" class="flex-grow min-h-0 overflow-y-auto custom-scroll bg-[#07090e] rounded-xl p-2.5 space-y-1 shadow-beautiful-sm"></div>
+            <div class="glass-card rounded-xl p-3 flex items-center gap-3 shrink-0 justify-between">
+              <span class="text-xs text-slate-400 truncate">Ajoutez un fichier <code class="font-mono text-indigo-300">.jar</code> directement sans outil externe (simulé ici).</span>
+              <button id="btn-upload-mods" type="button" class="btn-primary-action text-white text-xs px-4 py-2 rounded-xl font-semibold whitespace-nowrap">+ Ajouter (Client)</button>
+            </div>
+          </div>
+
+          <!-- TAB SAUVEGARDES -->
+          <div id="admin-maint" class="admin-section hidden h-full flex flex-col gap-3 animate-fade-in">
+            <div class="flex items-center justify-between gap-3 shrink-0">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <h3 class="text-sm font-bold text-white truncate">Sauvegardes</h3>
+                <span id="adm-saves-badge" class="shrink-0 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300">3 versions</span>
+              </div>
+              <button id="btn-refresh-saves" type="button" class="shrink-0 text-xs bg-white/10 hover:bg-white/15 text-white px-3 py-1.5 rounded-lg font-medium transition-colors">Actualiser</button>
+            </div>
+            <div id="adm-saves-list" class="flex-grow min-h-0 overflow-y-auto custom-scroll bg-[#07090e] rounded-xl p-2.5 space-y-1.5 shadow-beautiful-sm"></div>
+            <div class="glass-card rounded-xl p-3.5 flex items-center gap-3 shrink-0 justify-between">
+              <div class="text-xs text-slate-300 font-semibold">Importer un dossier de monde existant</div>
+              <button id="btn-upload-custom-save" type="button" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs px-4 py-2 rounded-xl font-semibold transition-colors flex items-center gap-2 whitespace-nowrap shrink-0 shadow-beautiful-sm">
+                <svg class="size-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+                Importer (démo)
+              </button>
+            </div>
+          </div>
+
+          <!-- TAB CONFIG SERVEUR -->
+          <div id="admin-config" class="admin-section hidden h-full flex flex-col gap-3 animate-fade-in">
+            <div class="flex items-center justify-between gap-2 shrink-0 flex-wrap">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <h3 class="text-sm font-bold text-white truncate">Config serveur</h3>
+                <div class="inline-flex bg-[#07090e] p-0.5 rounded-lg shadow-beautiful-sm shrink-0">
+                  <button id="tab-props-quick" type="button" class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-indigo-600 text-white transition-colors">Réglages rapides</button>
+                  <button id="tab-props-raw" type="button" class="px-2.5 py-1 rounded-md text-[11px] font-semibold text-slate-400 hover:text-white transition-colors">Fichier brut</button>
+                </div>
+              </div>
+              <button id="btn-refresh-server-props" type="button" class="shrink-0 text-xs bg-white/10 hover:bg-white/15 text-white px-3 py-1.5 rounded-lg font-medium transition-colors">Recharger</button>
+            </div>
+            <div id="panel-props-quick" class="flex-grow min-h-0 overflow-y-auto custom-scroll">
+              <div class="glass-card rounded-2xl p-5 space-y-5">
+                <div class="grid grid-cols-2 gap-4 text-xs">
+                  <div class="space-y-1.5">
+                    <label for="sp-difficulty" class="text-xs font-medium text-slate-300">Difficulté</label>
+                    <select id="sp-difficulty" class="w-full bg-[#07090e] text-white rounded-xl px-3 py-2 text-xs outline-none shadow-beautiful-sm">
+                      <option value="peaceful">peaceful</option>
+                      <option value="easy">easy</option>
+                      <option value="normal" selected>normal</option>
+                      <option value="hard">hard</option>
+                    </select>
+                  </div>
+                  <div class="space-y-1.5">
+                    <label for="sp-gamemode" class="text-xs font-medium text-slate-300">Mode de jeu</label>
+                    <select id="sp-gamemode" class="w-full bg-[#07090e] text-white rounded-xl px-3 py-2 text-xs outline-none shadow-beautiful-sm">
+                      <option value="survival" selected>survival</option>
+                      <option value="creative">creative</option>
+                      <option value="adventure">adventure</option>
+                      <option value="spectator">spectator</option>
+                    </select>
+                  </div>
+                  <div class="space-y-1.5">
+                    <label for="sp-max-players" class="text-xs font-medium text-slate-300">Joueurs max</label>
+                    <input type="number" id="sp-max-players" value="10" min="1" max="100" class="w-full bg-[#07090e] text-white rounded-xl px-3 py-2 text-xs outline-none tabular-nums shadow-beautiful-sm">
+                  </div>
+                  <div class="space-y-1.5">
+                    <label for="sp-view-distance" class="text-xs font-medium text-slate-300">Distance d'affichage</label>
+                    <input type="number" id="sp-view-distance" value="10" min="3" max="32" class="w-full bg-[#07090e] text-white rounded-xl px-3 py-2 text-xs outline-none tabular-nums shadow-beautiful-sm">
+                  </div>
+                </div>
+                <div class="space-y-1.5">
+                  <label for="sp-motd" class="text-xs font-medium text-slate-300">Message du serveur (MOTD)</label>
+                  <input type="text" id="sp-motd" value="Serveur Create-SMP (KORE Demo)" class="w-full bg-[#07090e] text-white rounded-xl px-3.5 py-2 text-xs outline-none shadow-beautiful-sm">
+                </div>
+                <div class="pt-3 border-t border-white/[0.06] flex flex-wrap items-center gap-6 text-xs text-slate-200">
+                  <label class="inline-flex items-center gap-2 cursor-pointer"><input type="checkbox" id="sp-pvp" checked class="accent-indigo-500"><span>PvP activé</span></label>
+                  <label class="inline-flex items-center gap-2 cursor-pointer"><input type="checkbox" id="sp-allow-flight" checked class="accent-indigo-500"><span>Vol autorisé</span></label>
+                  <label class="inline-flex items-center gap-2 cursor-pointer"><input type="checkbox" id="sp-online-mode" checked class="accent-indigo-500"><span>Vérification comptes officiels</span></label>
+                </div>
+              </div>
+            </div>
+            <div id="panel-props-raw" class="hidden flex-grow min-h-0 flex flex-col">
+              <textarea id="srv-props-editor" spellcheck="false" class="flex-grow min-h-0 w-full bg-[#07090e] text-slate-200 font-mono text-xs p-3.5 rounded-xl shadow-beautiful-sm outline-none resize-none custom-scroll leading-relaxed"></textarea>
+            </div>
+            <div class="flex items-center justify-between gap-3 shrink-0">
+              <p class="text-[11px] text-slate-400">Synchronisation automatique au prochain démarrage serveur.</p>
+              <button id="btn-save-server-props" type="button" class="shrink-0 btn-primary-action text-white text-xs px-5 py-2 rounded-xl font-semibold">Enregistrer</button>
+            </div>
+          </div>
+
+          <!-- TAB MODPACK -->
+          <div id="admin-modpack" class="admin-section hidden h-full overflow-y-auto custom-scroll space-y-4 animate-fade-in">
+            <h3 class="text-sm font-bold text-white">Paramètres du modpack</h3>
+            <div class="glass-card rounded-2xl p-5 space-y-4">
+              <div class="grid grid-cols-2 gap-4">
+                <div class="space-y-1.5">
+                  <label for="mp-mc-ver" class="text-xs font-medium text-slate-300">Minecraft</label>
+                  <input type="text" id="mp-mc-ver" class="w-full bg-[#07090e] shadow-beautiful-sm rounded-xl px-3 py-2 text-xs text-white outline-none tabular-nums">
+                </div>
+                <div class="space-y-1.5">
+                  <label for="mp-loader-select" class="text-xs font-medium text-slate-300">Loader</label>
+                  <select id="mp-loader-select" class="w-full bg-[#07090e] text-white shadow-beautiful-sm rounded-xl px-3 py-2 text-xs outline-none">
+                    <option value="neoforge">NeoForge</option>
+                    <option value="forge">Forge</option>
+                  </select>
+                </div>
+                <div class="space-y-1.5">
+                  <label id="lbl-forge-ver" for="mp-forge-ver" class="text-xs font-medium text-slate-300">Version NeoForge</label>
+                  <input type="text" id="mp-forge-ver" class="w-full bg-[#07090e] shadow-beautiful-sm rounded-xl px-3 py-2 text-xs text-white outline-none tabular-nums">
+                </div>
+                <div class="space-y-1.5">
+                  <label for="mp-modpack-ver" class="text-xs font-medium text-slate-300">Version pack</label>
+                  <input type="text" id="mp-modpack-ver" class="w-full bg-[#07090e] shadow-beautiful-sm rounded-xl px-3 py-2 text-xs text-white outline-none tabular-nums">
+                </div>
+              </div>
+              <div class="flex justify-end">
+                <button id="btn-update-versions" type="button" class="btn-primary-action text-white text-xs px-5 py-2 rounded-xl font-semibold">Enregistrer les versions</button>
+              </div>
+            </div>
+            <div class="glass-card rounded-2xl divide-y divide-white/[0.06]">
+              <div class="p-4 flex items-center justify-between gap-4">
+                <div class="space-y-0.5 min-w-0">
+                  <h4 class="text-xs font-semibold text-white">Débloquer la session</h4>
+                  <p class="text-xs text-slate-400">Supprime le verrou si le serveur reste figé sur « Session en cours » après un crash.</p>
+                </div>
+                <button id="btn-force-unlock-modpack" type="button" class="shrink-0 bg-amber-500/20 hover:bg-amber-500 text-amber-300 hover:text-slate-950 text-xs px-4 py-2 rounded-xl font-semibold transition-colors whitespace-nowrap">Débloquer</button>
+              </div>
+              <div class="p-4 flex items-center justify-between gap-4">
+                <div class="space-y-0.5 min-w-0">
+                  <h4 class="text-xs font-semibold text-red-300">Supprimer ce modpack</h4>
+                  <p class="text-xs text-slate-400">Action désactivée en mode démo pour garder les exemples intacts.</p>
+                </div>
+                <button id="btn-delete-remote-modpack" type="button" class="shrink-0 bg-red-500/20 hover:bg-red-600 text-red-300 hover:text-white text-xs px-4 py-2 rounded-xl font-semibold transition-colors whitespace-nowrap">Supprimer</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB SÉCURITÉ -->
+          <div id="admin-ssh" class="admin-section hidden h-full overflow-y-auto custom-scroll space-y-4 animate-fade-in">
+            <h3 class="text-sm font-bold text-white">Sécurité &amp; accès</h3>
+            <div class="glass-card rounded-2xl divide-y divide-white/[0.06]">
+              <div class="p-4 flex items-center justify-between gap-4 flex-wrap">
+                <div class="space-y-0.5">
+                  <h4 class="text-xs font-semibold text-white">Mot de passe admin</h4>
+                  <p class="text-[11px] text-slate-400">Synchronisé pour tous les admins.</p>
+                </div>
+                <div class="flex items-center gap-2">
+                  <input type="text" id="adm-admin-pass" value="admin" class="w-36 bg-[#07090e] shadow-beautiful-sm rounded-xl px-3 py-2 text-xs text-white outline-none">
+                  <button id="btn-adm-save" type="button" class="btn-primary-action text-white text-xs px-3.5 py-2 rounded-xl font-semibold">Enregistrer</button>
+                </div>
+              </div>
+              <div class="p-4 flex items-center justify-between gap-4 flex-wrap">
+                <div class="space-y-1">
+                  <div class="flex items-center gap-2">
+                    <h4 class="text-xs font-semibold text-white">Partager l'accès (.kore)</h4>
+                    <span id="adm-ssh-auth-badge" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300">Config active</span>
+                  </div>
+                  <p class="text-[11px] text-slate-400">Exporte le fichier d'invitation chiffré à envoyer à vos amis.</p>
+                </div>
+                <button id="btn-export-sealed-config" type="button" class="bg-indigo-500/20 hover:bg-indigo-600 text-indigo-200 hover:text-white text-xs px-3.5 py-2 rounded-xl font-semibold transition-colors">Exporter</button>
+              </div>
+              <div class="p-4 flex items-center justify-between gap-4 flex-wrap">
+                <div class="space-y-0.5">
+                  <h4 class="text-xs font-semibold text-white">Mode maintenance</h4>
+                  <p class="text-[11px] text-slate-400">Verrouille le launcher pour les joueurs non-admins.</p>
+                </div>
+                <div class="flex items-center gap-2">
+                  <input type="text" id="maintenance-time-input" class="w-32 bg-[#07090e] shadow-beautiful-sm rounded-xl px-3 py-2 text-xs text-white outline-none" placeholder="Ex : 30 min">
+                  <button id="btn-toggle-maintenance" type="button" class="bg-red-600 hover:bg-red-700 text-white text-xs px-3.5 py-2 rounded-xl font-semibold transition-colors">Activer</button>
+                </div>
+              </div>
+              <div class="p-4 flex items-center justify-between gap-4 flex-wrap">
+                <div class="space-y-1">
+                  <div class="flex items-center gap-2">
+                    <h4 class="text-xs font-semibold text-white">Relais de secours</h4>
+                    <span id="force-ssh-badge" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white/10 text-slate-300">Auto (direct d'abord)</span>
+                  </div>
+                  <p class="text-[11px] text-slate-400">Pratique si la box d'un ami bloque les connexions directes.</p>
+                </div>
+                <button id="btn-toggle-force-ssh" type="button" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs px-4 py-2 rounded-xl font-semibold transition-colors">Forcer le relais</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB MISES À JOUR -->
+          <div id="admin-updates" class="admin-section hidden h-full flex flex-col gap-3 animate-fade-in">
+            <div class="flex items-center justify-between gap-3 shrink-0">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <h3 class="text-sm font-bold text-white truncate">Mises à jour du launcher</h3>
+                <span class="shrink-0 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300">v10.6.5</span>
+              </div>
+            </div>
+            <div id="lu-files-list" class="flex-grow min-h-0 overflow-y-auto custom-scroll bg-[#07090e] rounded-xl p-2.5 space-y-1.5 shadow-beautiful-sm"></div>
+            <div class="glass-card rounded-xl p-3.5 space-y-2.5 shrink-0">
+              <div class="flex items-center justify-between gap-3">
+                <div class="text-xs font-semibold text-slate-200">Publier une nouvelle version (<code class="font-mono text-indigo-300 font-normal">KORE-Setup-X.Y.Z.exe</code>)</div>
+                <button id="btn-upload-launcher-update" type="button" class="btn-primary-action text-white text-xs px-4 py-2 rounded-xl font-semibold whitespace-nowrap">Simuler l'envoi</button>
+              </div>
+              <div id="lu-upload-progress" class="hidden space-y-1.5 pt-0.5">
+                <div class="flex items-center justify-between gap-3 text-[11px] font-mono tabular-nums">
+                  <span id="lu-upload-label" class="text-slate-300 truncate">Envoi en cours…</span>
+                  <span id="lu-upload-percent" class="text-indigo-300 font-bold">0%</span>
+                </div>
+                <div class="w-full h-1.5 bg-[#07090e] rounded-full overflow-hidden">
+                  <div id="lu-upload-bar" class="h-full bg-indigo-500 rounded-full transition-all duration-150" style="width: 0%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB CONSOLE TEMPS RÉEL -->
+          <div id="admin-console" class="admin-section hidden h-full flex flex-col gap-3 animate-fade-in">
+            <div class="flex items-center justify-between gap-2 shrink-0">
+              <div class="flex items-center gap-2 min-w-0">
+                <h3 class="text-sm font-bold text-white shrink-0">Console serveur</h3>
+                <span id="admin-console-status-badge" class="shrink-0 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300">En direct (démo)</span>
+              </div>
+              <button id="btn-clear-admin-console" type="button" class="text-xs bg-white/10 hover:bg-white/15 text-slate-300 hover:text-white px-3 py-1.5 rounded-lg font-medium transition-colors">Vider</button>
+            </div>
+            <div class="glass-card flex-grow min-h-0 flex flex-col rounded-2xl overflow-hidden bg-[#07090e]">
+              <div id="admin-console-output" class="flex-grow min-h-0 overflow-y-auto custom-scroll p-3.5 font-mono text-[11px] leading-relaxed space-y-0.5 select-text text-slate-300"></div>
+              <form id="remote-console-form" class="flex items-center gap-2 border-t border-white/[0.08] px-3.5 py-2.5 bg-[#07090e]/80 shrink-0">
+                <span class="text-indigo-400 font-mono text-xs shrink-0">&gt;</span>
+                <input type="text" id="remote-cmd-input" class="bg-transparent w-full text-white text-xs outline-none font-mono placeholder-slate-500" placeholder="list, help, time set day, say Bonjour" autocomplete="off">
+                <button type="submit" class="btn-primary-action text-white text-xs px-4 py-1.5 rounded-xl font-semibold shrink-0">Envoyer</button>
+              </form>
+            </div>
+          </div>
+
+        </main>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTAINER (EXACT REAL 900x600 GAMING HUB LAYOUT) -->
+  <div id="dashboard-view" class="hub-shell w-full h-screen flex flex-row overflow-hidden relative animate-fade-in">
+
+    <!-- FLOATING GLASS SIDEBAR -->
+    <aside class="w-60 p-5 flex flex-col border-r border-white/[0.07] relative bg-[#0a0d15]/80 backdrop-blur-2xl shrink-0">
+      <!-- Window Controls -->
+      <div class="win-dots-row flex items-center space-x-1.5 mb-6">
+        <span class="size-3 rounded-full bg-[#ff5f57]"></span>
+        <span class="size-3 rounded-full bg-[#febc2e]"></span>
+        <span class="size-3 rounded-full bg-[#28c840]"></span>
+      </div>
+
+      <!-- Brand Identity -->
+      <div class="brand-wrap flex items-center space-x-3 mb-7 px-1">
+        <div class="size-10 bg-indigo-500/15 shadow-beautiful-sm rounded-xl flex items-center justify-center p-1.5 shrink-0">
+          <img src="../favicon.ico" alt="KORE" class="size-full object-contain rounded-lg">
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h2 class="text-base font-extrabold text-white">KORE</h2>
+            <span id="app-version-display" class="text-[11px] bg-white/[0.07] text-indigo-300 px-1.5 py-0.5 rounded-md font-mono font-semibold tabular-nums">v10.6.5</span>
+          </div>
+          <p class="text-xs text-slate-400 font-medium truncate">Runtime Engine</p>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="flex-grow space-y-1.5" aria-label="Navigation principale">
+        <button id="nav-play" type="button" class="w-full flex items-center space-x-3.5 px-4 py-3 rounded-xl text-slate-400 hover:text-white hover:bg-white/[0.05] transition-colors text-xs font-semibold nav-active">
+          <svg class="size-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <span id="t-nav-play">Jouer</span>
+        </button>
+
+        <button id="nav-server" type="button" class="w-full flex items-center space-x-3.5 px-4 py-3 rounded-xl text-slate-400 hover:text-white hover:bg-white/[0.05] transition-colors text-xs font-semibold">
+          <svg class="size-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01"/></svg>
+          <span id="t-nav-host">Serveur hôte</span>
+        </button>
+
+        <button id="nav-settings" type="button" class="w-full flex items-center space-x-3.5 px-4 py-3 rounded-xl text-slate-400 hover:text-white hover:bg-white/[0.05] transition-colors text-xs font-semibold">
+          <svg class="size-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
+          <span id="t-nav-settings">Réglages…</span>
+        </button>
+      </nav>
+
+      <!-- Profile Card -->
+      <div class="profile-footer-wrap mt-auto pt-3 border-t border-white/[0.07] relative">
+        <button id="btn-sidebar-login" type="button" class="hidden btn-primary-action w-full text-white text-xs font-semibold py-2.5 px-3.5 rounded-xl mb-2.5 flex items-center justify-center gap-2">
+          <svg class="size-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"/></svg>
+          <span>Se connecter</span>
+        </button>
+
+        <div id="btn-profile" role="button" tabindex="0" aria-label="Ouvrir le menu profil" class="flex items-center space-x-3 cursor-pointer bg-[#121724] hover:bg-[#171e2f] shadow-beautiful-sm p-2.5 rounded-xl transition-colors">
+          <div class="size-9 rounded-lg border border-indigo-400/50 p-0.5 relative shrink-0">
+            <img id="user-avatar" src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%236366f1'/%3E%3Cstop offset='100%25' stop-color='%2338bdf8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='12' fill='url(%23g)'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='800' font-size='30'%3EA%3C/text%3E%3C/svg%3E" alt="Alex" class="size-full rounded-[6px] object-cover">
+            <div id="profile-status-dot" class="absolute -bottom-0.5 -right-0.5 size-2.5 bg-emerald-400 rounded-full border-2 border-[#07090e]"></div>
+          </div>
+          <div class="overflow-hidden flex-grow">
+            <p id="profile-name" class="text-white font-semibold text-xs truncate">Alex</p>
+            <p id="profile-status-text" class="text-emerald-400 text-[11px] font-medium">Connecté (fictif)</p>
+          </div>
+          <svg class="size-4 text-white/40 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </div>
+
+        <div id="profile-dropdown" class="absolute bottom-full left-0 w-full mb-2 hidden glass shadow-beautiful-lg rounded-xl overflow-hidden z-50">
+          <button id="btn-open-admin" type="button" class="w-full text-left px-4 py-3 text-white/80 hover:text-white hover:bg-white/10 transition-colors flex items-center gap-3 text-xs font-semibold border-b border-white/[0.07]">
+            <svg class="size-4 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            <span id="t-menu-admin">Administration…</span>
+          </button>
+          <button id="btn-logout" type="button" class="w-full text-left px-4 py-3 text-red-400 hover:text-white hover:bg-red-500/20 transition-colors flex items-center gap-3 text-xs font-semibold">
+            <svg class="size-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+            <span>Se déconnecter</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN STAGE -->
+    <main class="flex-grow flex flex-col min-w-0 relative">
+
+      <!-- DEBUG OVERLAY -->
+      <div id="debug-overlay" class="absolute inset-0 bg-[#07090e]/95 backdrop-blur-xl z-40 hidden flex flex-col p-6 font-mono text-xs text-emerald-400 overflow-auto">
+        <div class="flex justify-between items-center border-b border-white/10 pb-3 mb-3">
+          <span class="font-bold text-white">Journal système</span>
+          <button id="btn-debug-close" type="button" class="px-3 py-1 rounded-lg bg-white/10 text-white hover:bg-red-500/20 hover:text-red-300">Fermer</button>
+        </div>
+        <div id="global-log-output" class="flex-grow overflow-auto custom-scroll space-y-1">
+          <div>[INFO] Démo interactive initialisée (aucune donnée réelle envoyée).</div>
+          <div>[INFO] Compte fictif connecté : Alex</div>
+          <div>[INFO] Serveur de stockage simulé : Disponible (Libre)</div>
+        </div>
+      </div>
+
+      <div class="h-5 w-full shrink-0"></div>
+
+      <!-- SECTION PLAY -->
+      <div id="section-play" class="flex-grow flex flex-col px-6 pb-5 pt-1 justify-between overflow-y-auto custom-scroll animate-slide-up relative">
+
+        <!-- 1. HERO STAGE BANNER -->
+        <div class="hero-stage shadow-beautiful-lg rounded-2xl p-6 flex flex-col justify-between min-h-[255px] corner-squares">
+          <span class="corner top-left"></span>
+          <span class="corner top-right"></span>
+          <span class="corner bottom-left"></span>
+          <span class="corner bottom-right"></span>
+
+          <div class="absolute inset-0 hero-grid pointer-events-none"></div>
+          <div class="hidden sm:flex absolute right-8 top-1/2 -translate-y-1/2 size-28 rounded-2xl bg-white/[0.03] shadow-beautiful-md backdrop-blur-md items-center justify-center p-5 pointer-events-none">
+            <img src="../favicon.ico" alt="" class="size-full object-contain">
+          </div>
+
+          <div class="relative z-10 flex items-center gap-2 flex-wrap">
+            <p class="text-white/50 text-xs font-medium bg-white/[0.06] shadow-beautiful-sm px-3 py-1 rounded-full tabular-nums">
+              Version <span id="pack-ver-text" class="text-indigo-300 font-mono font-semibold">1.21.1 · NeoForge</span>
+            </p>
+            <div class="bg-white/[0.06] shadow-beautiful-sm px-3 py-1 rounded-full flex items-center gap-1.5">
+              <span class="text-xs text-slate-400">Serveur :</span>
+              <span id="status-lock-text" class="text-xs text-emerald-300 font-semibold">Libre</span>
+            </div>
+          </div>
+
+          <div class="relative z-10 my-auto py-3 max-w-[400px]">
+            <h1 id="t-hero-h1" class="text-3xl font-extrabold text-white leading-tight">Prêt pour l'aventure ?</h1>
+            <p id="t-hero-p" class="text-slate-300/80 text-xs mt-1.5 leading-relaxed">
+              Vos mods, réglages et mondes sont vérifiés automatiquement avant chaque lancement.
+            </p>
+          </div>
+
+          <div id="recreation-container" class="relative z-10 w-full hidden pt-2">
+            <div class="px-3.5 py-2 rounded-xl bg-[#07090e]/85 shadow-beautiful-sm backdrop-blur-md flex items-center gap-2.5">
+              <div id="play-spinner" class="size-3.5 border-2 border-indigo-400/30 border-t-indigo-400 rounded-full animate-spin shrink-0"></div>
+              <p id="progress-text" class="text-indigo-200 text-xs font-mono font-medium truncate tabular-nums">Initialisation...</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. MULTIPLAYER P2P BAR -->
+        <div class="glass-card glass-card-interactive shadow-beautiful-md rounded-2xl p-4 my-3.5 relative z-20 flex flex-col gap-2">
+          <div class="flex items-center justify-between gap-4 flex-wrap">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="size-10 rounded-xl bg-indigo-500/15 shadow-beautiful-sm flex items-center justify-center text-indigo-400 shrink-0">
+                <svg class="size-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
+              </div>
+              <div class="min-w-0">
+                <h3 id="t-p2p-title" class="text-white text-xs font-bold">Rejoindre une partie</h3>
+                <p id="t-p2p-desc" class="text-slate-400 text-xs truncate">Ajoute automatiquement l'adresse de l'ami qui héberge dans votre menu Multijoueur</p>
+              </div>
+            </div>
+            <button id="btn-p2p-join" type="button" class="shrink-0 bg-white/[0.08] hover:bg-white/[0.14] text-white shadow-beautiful-sm px-4 py-2.5 rounded-xl text-xs font-semibold transition-colors flex items-center justify-center gap-2">
+              <span id="p2p-join-btn-text">Rejoindre la session</span>
+            </button>
+          </div>
+          <div id="p2p-join-status" class="hidden flex flex-col items-center gap-1 p-2 bg-[#07090e] rounded-xl shadow-beautiful-sm">
+            <p id="p2p-join-msg" class="text-indigo-300 text-xs font-medium text-center">Connexion à l'hôte en cours…</p>
+            <p id="p2p-success-msg" class="text-emerald-400 text-xs font-semibold text-center hidden">Serveur ajouté au menu Multijoueur !</p>
+          </div>
+        </div>
+
+        <!-- Progressive Blur Layer -->
+        <div class="gradient-blur-bottom"><div></div><div></div><div></div></div>
+
+        <!-- 3. FLOATING BOTTOM LAUNCH DOCK -->
+        <div class="glass shadow-beautiful-lg rounded-2xl p-3.5 px-4 flex items-center justify-between gap-4 relative z-20 flex-wrap">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="size-10 rounded-xl bg-indigo-500/15 shadow-beautiful-sm flex items-center justify-center text-indigo-300 shrink-0">
+              <svg class="size-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+            </div>
+            <div class="min-w-0 pr-1">
+              <span id="t-active-pack" class="text-xs font-medium text-slate-400 block">Modpack actif</span>
+              <select id="main-modpack-select" aria-label="Sélectionner le modpack actif" class="bg-[#0d111a] text-white text-sm font-bold rounded-lg px-2 py-0.5 -ml-2 outline-none cursor-pointer max-w-[180px] truncate"></select>
+            </div>
+            <div class="flex items-center gap-1 pl-2 border-l border-white/[0.08]">
+              <button id="btn-open-folder" type="button" aria-label="Ouvrir le dossier du jeu" class="size-8 rounded-xl bg-white/[0.05] hover:bg-white/[0.12] shadow-beautiful-sm text-slate-300 hover:text-white transition-colors flex items-center justify-center" title="Ouvrir le dossier du modpack">
+                <svg class="size-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg>
+              </button>
+              <button id="btn-uninstall-pack" type="button" aria-label="Désinstaller ce modpack localement" class="size-8 rounded-xl bg-white/[0.05] hover:bg-red-500/20 shadow-beautiful-sm text-slate-300 hover:text-red-400 transition-colors flex items-center justify-center" title="Désinstaller ce modpack">
+                <svg class="size-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <button id="btn-play-client" type="button" class="shrink-0 min-w-[200px]">
+            <div class="btn-primary-action text-white font-bold py-3.5 px-7 rounded-xl text-sm flex items-center justify-center gap-2.5">
+              <span id="t-launch-btn">Lancer le jeu</span>
+              <svg class="size-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- SECTION SERVER -->
+      <div id="section-server" class="flex-grow flex flex-col px-6 pb-5 pt-1 overflow-hidden hidden animate-slide-up">
+        <div class="glass-card shadow-beautiful-md p-4 rounded-2xl flex items-center justify-between gap-4 mb-4 flex-wrap">
+          <div class="flex items-center gap-3">
+            <button id="btn-start-server" type="button" class="btn-primary-action px-5 py-3 rounded-xl flex items-center space-x-2.5 text-white text-xs font-bold">
+              <span id="t-start-srv-btn">Héberger la session (Host)</span>
+            </button>
+            <div>
+              <h3 class="text-xs font-bold text-white">Serveur local synchronisé</h3>
+              <p class="text-xs text-slate-400">Récupère la dernière sauvegarde et ouvre l'accès à vos amis automatiquement.</p>
+            </div>
+          </div>
+          <button id="btn-debug-toggle" type="button" class="px-3 py-1.5 rounded-xl bg-white/[0.06] hover:bg-white/10 shadow-beautiful-sm text-xs font-mono font-semibold text-slate-300 hover:text-white transition-colors">
+            Journal
+          </button>
+        </div>
+
+        <div id="server-transfer-progress" class="hidden glass-card shadow-beautiful-md px-4 py-3 rounded-2xl mb-3 space-y-2 animate-fade-in">
+          <div class="flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="size-3.5 border-2 border-indigo-400/30 border-t-indigo-400 rounded-full animate-spin shrink-0"></span>
+              <span id="server-transfer-label" class="text-xs font-semibold text-white truncate">Synchronisation en cours…</span>
+            </div>
+            <span id="server-transfer-percent" class="text-xs font-mono font-bold text-indigo-300 tabular-nums">0%</span>
+          </div>
+          <div class="w-full h-2 bg-[#07090e] rounded-full overflow-hidden shadow-beautiful-sm">
+            <div id="server-transfer-bar" class="h-full bg-gradient-to-r from-indigo-500 to-violet-400 rounded-full transition-all duration-200" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="glass-card shadow-beautiful-lg flex-grow rounded-2xl flex flex-col overflow-hidden relative bg-[#07090e]">
+          <div class="px-5 py-3 flex justify-between items-center border-b border-white/[0.07] bg-white/[0.02]">
+            <span class="text-xs font-semibold text-slate-300">Terminal serveur local</span>
+            <div id="stop-overlay" class="hidden">
+              <button id="btn-stop-sync" type="button" class="bg-red-500/20 hover:bg-red-500 text-red-300 hover:text-white px-3.5 py-1 rounded-xl text-xs font-semibold shadow-beautiful-sm transition-colors flex items-center gap-1.5">
+                <svg class="size-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 10a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1v-4z"/></svg>
+                Arrêter &amp; sauvegarder
+              </button>
+            </div>
+          </div>
+          <div id="console-output" class="flex-grow p-4 overflow-y-auto custom-scroll terminal-output space-y-0.5">
+            <div class="text-slate-500 italic">Cliquez sur « Héberger la session » pour simuler le démarrage du serveur.</div>
+          </div>
+          <form id="console-input-form" class="hidden border-t border-white/10 p-2.5 flex items-center bg-[#0a0d15]">
+            <span class="text-indigo-400 px-2 font-mono text-xs">&gt;</span>
+            <input type="text" id="console-input" class="bg-transparent w-full text-white outline-none font-mono text-xs" placeholder="Entrez une commande serveur (list, time set day, say Salut)…" autocomplete="off">
+            <button type="submit" aria-label="Envoyer la commande" class="px-3 text-white/40 hover:text-white transition-colors">
+              <svg class="size-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+            </button>
+          </form>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- SETTINGS MODAL -->
+  <div id="settings-modal" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-md hidden flex items-center justify-center">
+    <div class="glass shadow-beautiful-lg p-7 rounded-2xl w-full max-w-md mx-4 animate-slide-up">
+      <div class="flex items-center justify-between mb-6">
+        <h3 class="text-lg font-bold text-white">Réglages</h3>
+        <button id="btn-close-settings" type="button" class="bg-white/10 hover:bg-white/20 text-white text-xs font-semibold py-1.5 px-4 rounded-xl transition-colors">Fermer</button>
+      </div>
+      <div class="space-y-4">
+        <div class="glass-card shadow-beautiful-md p-4 rounded-2xl">
+          <div class="flex justify-between items-center text-white mb-2.5">
+            <label for="slider-ram-client" class="text-xs font-semibold">RAM Client (Jeu)</label>
+            <span id="val-ram-client" class="text-indigo-300 text-xs font-mono font-bold bg-indigo-500/15 shadow-beautiful-sm px-2.5 py-0.5 rounded-lg tabular-nums">6G</span>
+          </div>
+          <input type="range" id="slider-ram-client" min="2" max="16" step="1" value="6" class="w-full cursor-pointer">
+        </div>
+        <div class="glass-card shadow-beautiful-md p-4 rounded-2xl">
+          <div class="flex justify-between items-center text-white mb-2.5">
+            <label for="slider-ram-server" class="text-xs font-semibold">RAM Serveur (Host)</label>
+            <span id="val-ram-server" class="text-indigo-300 text-xs font-mono font-bold bg-indigo-500/15 shadow-beautiful-sm px-2.5 py-0.5 rounded-lg tabular-nums">4G</span>
+          </div>
+          <input type="range" id="slider-ram-server" min="2" max="16" step="1" value="4" class="w-full cursor-pointer">
+          <p class="text-xs text-slate-400 mt-2">Modifie automatiquement <code class="font-mono text-indigo-300">user_jvm_args.txt</code>.</p>
+        </div>
+        <div class="glass-card shadow-beautiful-md p-4 rounded-2xl">
+          <div class="flex justify-between items-center text-white mb-1">
+            <label class="text-xs font-semibold">Accès au stockage partagé</label>
+            <span id="settings-ssh-badge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300">Clé protégée • OK</span>
+          </div>
+          <p class="text-xs text-slate-400 mb-3">Importer le fichier <code class="font-mono text-indigo-300">.kore</code> reçu de votre administrateur.</p>
+          <button id="btn-load-config" type="button" class="btn-primary-action w-full text-white text-xs font-semibold py-3 rounded-xl flex items-center justify-center gap-2">
+            <svg class="size-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+            <span>Importer un fichier .kore (fictif)</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <script>
     (function () {
+      'use strict';
+
       const params = new URLSearchParams(window.location.search);
       const isEn = params.get('lang') === 'en';
+      if (isEn) document.documentElement.lang = 'en';
+
       const packs = [
-        { name: 'Create-SMP', mc: '1.21.1', loader: 'NeoForge', lver: '21.1.72', pver: '2.4' },
-        { name: 'ATM9-Lite', mc: '1.20.1', loader: 'Forge', lver: '47.3.0', pver: '1.8' }
+        { name: 'Create-SMP', mc: '1.21.1', loader: 'neoforge', lver: '21.1.72', pver: '2.4' },
+        { name: 'ATM9-Lite', mc: '1.20.1', loader: 'forge', lver: '47.3.0', pver: '1.8' }
       ];
-      const mods = [
-        'create-1.21.1-6.0.4.jar',
-        'jei-1.21.1-neoforge-19.21.0.jar',
-        'sodium-neoforge-0.6.5.jar',
-        'iris-neoforge-1.8.1.jar',
-        'journeymap-neoforge-1.21.1.jar',
-        'appleskin-neoforge-3.0.6.jar'
-      ];
+      let curPack = 0;
+      let modsScope = 'client';
+      const modsData = {
+        client: [
+          'create-1.21.1-6.0.4.jar',
+          'jei-1.21.1-neoforge-19.21.0.jar',
+          'sodium-neoforge-0.6.5.jar',
+          'iris-neoforge-1.8.1.jar',
+          'journeymap-neoforge-1.21.1.jar',
+          'appleskin-neoforge-3.0.6.jar'
+        ],
+        server: [
+          'create-1.21.1-6.0.4.jar',
+          'jei-1.21.1-neoforge-19.21.0.jar',
+          'ferritecore-7.0.2-neoforge.jar',
+          'spark-1.10.109-neoforge.jar'
+        ]
+      };
       let activeSave = 3;
       const saves = [
         { id: 3, size: '6.4 Go', files: 412, date: isEn ? 'Today, 19:30' : "Aujourd'hui, 19:30" },
         { id: 2, size: '6.1 Go', files: 409, date: isEn ? 'Yesterday, 22:15' : 'Hier, 22:15' },
         { id: 1, size: '5.8 Go', files: 398, date: '26/12/2026' }
       ];
+      const updates = [
+        { name: 'KORE-Setup-10.6.5.exe', size: '48.2 Mo', active: true },
+        { name: 'KORE-Setup-10.6.4.exe', size: '47.9 Mo', active: false }
+      ];
+      let adminPass = 'admin';
       let hosting = false;
       let maintOn = false;
       let relayForced = false;
+      let signedIn = true;
       let toastTimer = null;
 
       if (isEn) {
-        document.documentElement.lang = 'en';
-        const setTxt = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
-        setTxt('t-subtitle', 'Interactive demo');
-        setTxt('t-nav-play', 'Play');
-        setTxt('t-nav-host', 'Host server');
-        setTxt('t-nav-settings', 'Settings…');
-        setTxt('t-menu-admin', 'Admin Panel…');
-        setTxt('t-menu-logout', 'Switch account (mock)');
-        setTxt('t-connected', 'Signed in (mock)');
-        setTxt('t-hero-h1', 'Ready to play?');
-        setTxt('t-hero-p', 'Mods, configs, and worlds are verified differentially before every launch.');
-        setTxt('t-p2p-title', 'P2P Multiplayer Session');
-        setTxt('t-p2p-desc', 'Join the current host in one click via Hyperswarm P2P or Reverse SSH relay.');
-        setTxt('btn-join-session', 'Join Session');
-        setTxt('t-active-pack', 'Active modpack');
-        setTxt('t-launch-btn', 'Launch game');
-        setTxt('host-title', 'Local server ready');
-        setTxt('host-sub', 'Locks start.txt, downloads the latest save, and opens the network tunnel.');
-        setTxt('btn-host-toggle', 'Host session');
-        setTxt('btn-host-send', 'Send');
-        setTxt('t-set-title', 'Settings');
-        setTxt('t-login-title', 'Admin Panel Access');
-        setTxt('t-demo-note', 'MOCK DEMO MODE — Account: Alex · Admin pwd: admin');
+        const set = (id, t) => { const el = document.getElementById(id); if (el) el.textContent = t; };
+        set('t-nav-play', 'Play');
+        set('t-nav-host', 'Host server');
+        set('t-nav-settings', 'Settings…');
+        set('t-menu-admin', 'Admin Panel…');
+        set('t-hero-h1', 'Ready for adventure?');
+        set('t-hero-p', 'Mods, settings, and worlds are checked automatically before every launch.');
+        set('t-p2p-title', 'Join a game');
+        set('t-p2p-desc', "Automatically adds your host friend's address to your Multiplayer menu");
+        set('p2p-join-btn-text', 'Join session');
+        set('t-active-pack', 'Active modpack');
+        set('t-launch-btn', 'Launch game');
+        set('t-start-srv-btn', 'Host session');
+        set('t-adm-title', 'Administration');
+        set('profile-status-text', 'Signed in (mock)');
+        set('status-lock-text', 'Free');
       }
 
-      const toastEl = document.getElementById('toast');
+      const toastEl = document.getElementById('demo-toast');
       function toast(msg) {
         toastEl.textContent = msg;
-        toastEl.hidden = false;
-        window.clearTimeout(toastTimer);
-        toastTimer = window.setTimeout(() => { toastEl.hidden = true; }, 2600);
+        toastEl.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.add('hidden'), 2600);
       }
 
-      // Populate modpacks
-      const packSel = document.getElementById('pack-select');
-      const adminSel = document.getElementById('admin-pack-select');
-      packs.forEach((p, i) => {
-        packSel.add(new Option(p.name, i));
-        adminSel.add(new Option(p.name, i));
-      });
-      function syncPackUI(idx) {
+      // Populate modpack selectors
+      const mainSel = document.getElementById('main-modpack-select');
+      const admSel = document.getElementById('admin-modpack-select');
+      function fillPacks() {
+        mainSel.innerHTML = '';
+        admSel.innerHTML = '';
+        packs.forEach((p, i) => {
+          mainSel.add(new Option(p.name, i));
+          admSel.add(new Option(p.name, i));
+        });
+        syncPack(curPack);
+      }
+      function syncPack(idx) {
+        curPack = idx;
         const p = packs[idx];
-        packSel.value = idx;
-        adminSel.value = idx;
-        document.getElementById('pack-ver-chip').textContent = `MC ${p.mc} · ${p.loader}`;
-        document.getElementById('mp-mc').value = p.mc;
-        document.getElementById('mp-loader').value = p.loader;
-        document.getElementById('mp-lver').value = p.lver;
-        document.getElementById('mp-pver').value = p.pver;
+        mainSel.value = idx;
+        admSel.value = idx;
+        const loaderLabel = p.loader === 'neoforge' ? 'NeoForge' : 'Forge';
+        document.getElementById('pack-ver-text').textContent = `${p.mc} · ${loaderLabel}`;
+        document.getElementById('mp-mc-ver').value = p.mc;
+        document.getElementById('mp-loader-select').value = p.loader;
+        document.getElementById('lbl-forge-ver').textContent = `Version ${loaderLabel}`;
+        document.getElementById('mp-forge-ver').value = p.lver;
+        document.getElementById('mp-modpack-ver').value = p.pver;
+        document.getElementById('mp-mods-context').textContent = `${p.name}/mods/${modsScope}`;
       }
-      packSel.addEventListener('change', () => syncPackUI(Number(packSel.value)));
-      adminSel.addEventListener('change', () => syncPackUI(Number(adminSel.value)));
+      mainSel.addEventListener('change', () => syncPack(Number(mainSel.value)));
+      admSel.addEventListener('change', () => syncPack(Number(admSel.value)));
+      fillPacks();
 
-      // View switching
-      function showView(name) {
-        document.querySelectorAll('.nav button[data-view]').forEach((b) => b.classList.toggle('active', b.dataset.view === name));
-        document.querySelectorAll('.view').forEach((v) => v.classList.toggle('active', v.id === 'view-' + name));
+      // Main navigation
+      const navPlay = document.getElementById('nav-play');
+      const navServer = document.getElementById('nav-server');
+      const secPlay = document.getElementById('section-play');
+      const secServer = document.getElementById('section-server');
+      function showMain(view) {
+        navPlay.classList.toggle('nav-active', view === 'play');
+        navServer.classList.toggle('nav-active', view === 'server');
+        secPlay.classList.toggle('hidden', view !== 'play');
+        secServer.classList.toggle('hidden', view !== 'server');
       }
-      document.querySelectorAll('.nav button[data-view]').forEach((b) => b.addEventListener('click', () => showView(b.dataset.view)));
+      navPlay.addEventListener('click', () => showMain('play'));
+      navServer.addEventListener('click', () => showMain('server'));
 
-      // Profile dropdown & modals
-      const profileMenu = document.getElementById('profile-menu');
-      document.getElementById('profile-btn').addEventListener('click', () => { profileMenu.hidden = !profileMenu.hidden; });
-      document.getElementById('btn-open-settings').addEventListener('click', () => { document.getElementById('modal-settings').hidden = false; });
-      document.getElementById('btn-open-admin').addEventListener('click', () => { profileMenu.hidden = true; document.getElementById('modal-admin-login').hidden = false; });
-      document.getElementById('btn-open-admin-shortcut').addEventListener('click', () => { document.getElementById('modal-admin-login').hidden = false; });
-      document.getElementById('btn-mock-logout').addEventListener('click', () => { profileMenu.hidden = true; toast(isEn ? 'Demo account Alex stays active.' : 'Le compte fictif Alex reste actif en démo.'); });
-      document.getElementById('btn-mock-import').addEventListener('click', () => toast(isEn ? 'Simulated .kore config verified (DPAPI vault).' : 'Fichier .kore fictif vérifié (coffre DPAPI).'));
-      document.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => { document.getElementById(b.dataset.close).hidden = true; }));
+      // Modals
+      const settingsModal = document.getElementById('settings-modal');
+      const loginModal = document.getElementById('login-view');
+      const adminAuth = document.getElementById('admin-auth-view');
+      const adminView = document.getElementById('admin-view');
+      const maintView = document.getElementById('maintenance-view');
+      const profileDrop = document.getElementById('profile-dropdown');
 
-      document.getElementById('ram-slider').addEventListener('input', (e) => {
-        document.getElementById('ram-val').textContent = `${e.target.value} Go`;
+      document.getElementById('nav-settings').addEventListener('click', () => settingsModal.classList.remove('hidden'));
+      document.getElementById('btn-close-settings').addEventListener('click', () => settingsModal.classList.add('hidden'));
+      document.getElementById('btn-profile').addEventListener('click', () => profileDrop.classList.toggle('hidden'));
+      document.getElementById('btn-open-admin').addEventListener('click', () => {
+        profileDrop.classList.add('hidden');
+        document.getElementById('admin-auth-err').classList.add('hidden');
+        adminAuth.classList.remove('hidden');
+      });
+      document.getElementById('btn-admin-auth-cancel').addEventListener('click', () => adminAuth.classList.add('hidden'));
+      document.getElementById('btn-admin-auth-confirm').addEventListener('click', () => {
+        if (document.getElementById('admin-password-input').value === adminPass) {
+          adminAuth.classList.add('hidden');
+          adminView.classList.remove('hidden');
+        } else {
+          document.getElementById('admin-auth-err').classList.remove('hidden');
+        }
+      });
+      document.getElementById('btn-admin-close').addEventListener('click', () => adminView.classList.add('hidden'));
+
+      // Login / Logout mock
+      function applyAuthUI(name) {
+        signedIn = !!name;
+        document.getElementById('profile-name').textContent = name || 'Non connecté';
+        document.getElementById('profile-status-text').textContent = name ? (isEn ? 'Signed in (mock)' : 'Connecté (fictif)') : 'Connexion requise';
+        document.getElementById('profile-status-text').className = name ? 'text-emerald-400 text-[11px] font-medium' : 'text-slate-400 text-[11px] font-medium';
+        document.getElementById('profile-status-dot').className = `absolute -bottom-0.5 -right-0.5 size-2.5 rounded-full border-2 border-[#07090e] ${name ? 'bg-emerald-400' : 'bg-slate-500'}`;
+        document.getElementById('btn-sidebar-login').classList.toggle('hidden', !!name);
+        document.getElementById('btn-logout').classList.toggle('hidden', !name);
+      }
+      document.getElementById('btn-logout').addEventListener('click', () => {
+        profileDrop.classList.add('hidden');
+        applyAuthUI(null);
+        toast(isEn ? 'Signed out (demo).' : 'Déconnecté (simulation démo).');
+      });
+      document.getElementById('btn-sidebar-login').addEventListener('click', () => loginModal.classList.remove('hidden'));
+      document.getElementById('btn-login-close').addEventListener('click', () => loginModal.classList.add('hidden'));
+      document.getElementById('toggle-offline').addEventListener('change', (e) => {
+        document.getElementById('offline-form').classList.toggle('hidden', !e.target.checked);
+        document.getElementById('btn-login').classList.toggle('hidden', e.target.checked);
+      });
+      document.getElementById('btn-login').addEventListener('click', () => {
+        document.getElementById('login-options').classList.add('hidden');
+        document.getElementById('login-loader').classList.remove('hidden');
+        setTimeout(() => {
+          document.getElementById('login-loader').classList.add('hidden');
+          document.getElementById('login-options').classList.remove('hidden');
+          loginModal.classList.add('hidden');
+          applyAuthUI('Alex');
+          toast(isEn ? 'Signed in as Alex (mock).' : 'Connecté en tant que Alex (fictif).');
+        }, 700);
+      });
+      document.getElementById('btn-login-offline').addEventListener('click', () => {
+        const pseudo = (document.getElementById('offline-pseudo').value || 'Alex').trim();
+        loginModal.classList.add('hidden');
+        applyAuthUI(pseudo);
+        toast(isEn ? `Signed in offline as ${pseudo}.` : `Connecté hors-ligne : ${pseudo}.`);
       });
 
-      // Play launch simulation
-      document.getElementById('btn-launch-game').addEventListener('click', () => {
-        const card = document.getElementById('play-progress-card');
-        const fill = document.getElementById('play-progress-fill');
-        const pct = document.getElementById('play-progress-pct');
-        const lbl = document.getElementById('play-progress-label');
-        card.hidden = false;
+      // Play actions
+      document.getElementById('btn-open-folder').addEventListener('click', () => toast(isEn ? 'Demo: opens the local modpack folder.' : 'Démo : ouvre le dossier local du modpack.'));
+      document.getElementById('btn-uninstall-pack').addEventListener('click', () => toast(isEn ? 'Demo: uninstalls local files only.' : 'Démo : supprime uniquement les fichiers locaux.'));
+      document.getElementById('btn-p2p-join').addEventListener('click', () => {
+        const box = document.getElementById('p2p-join-status');
+        const msg = document.getElementById('p2p-join-msg');
+        const ok = document.getElementById('p2p-success-msg');
+        box.classList.remove('hidden');
+        ok.classList.add('hidden');
+        msg.textContent = isEn ? 'Connecting to host…' : "Connexion à l'hôte en cours…";
+        setTimeout(() => {
+          msg.classList.add('hidden');
+          ok.classList.remove('hidden');
+          toast(isEn ? 'Added to Minecraft Multiplayer menu!' : 'Serveur ajouté au menu Multijoueur !');
+        }, 650);
+      });
+      document.getElementById('btn-play-client').addEventListener('click', () => {
+        const box = document.getElementById('recreation-container');
+        const txt = document.getElementById('progress-text');
+        const spin = document.getElementById('play-spinner');
+        box.classList.remove('hidden');
+        spin.classList.remove('hidden');
         const steps = isEn
-          ? [[20, 'Checking Java 21…'], [55, 'Differential mod sync (MD5 cache)…'], [88, 'Starting Minecraft client…'], [100, 'Launched! (Demo simulation)']]
-          : [[20, 'Vérification de Java 21…'], [55, 'Synchro différentielle des mods (cache MD5)…'], [88, 'Lancement du client Minecraft…'], [100, 'Jeu lancé ! (simulation démo)']];
-        steps.forEach(([v, txt], i) => {
-          window.setTimeout(() => {
-            fill.style.width = v + '%';
-            pct.textContent = v + '%';
-            lbl.textContent = txt;
-            if (v === 100) toast(txt);
+          ? ['Checking Java 21…', 'Checking modified mods…', 'Starting Minecraft…', 'Game launched! (demo)']
+          : ['Vérification de Java 21…', 'Vérification des mods modifiés…', 'Démarrage de Minecraft…', 'Jeu lancé ! (simulation démo)'];
+        steps.forEach((s, i) => {
+          setTimeout(() => {
+            txt.textContent = s;
+            if (i === steps.length - 1) {
+              spin.classList.add('hidden');
+              toast(s);
+            }
           }, i * 520);
         });
       });
 
-      document.getElementById('btn-join-session').addEventListener('click', () => {
-        toast(isEn ? 'Tunnel ready: "Serveur KORE" added to Multiplayer!' : 'Tunnel prêt : « Serveur KORE » ajouté au Multijoueur !');
-      });
+      // Host Server view
+      const consoleOut = document.getElementById('console-output');
+      const admConsoleOut = document.getElementById('admin-console-output');
+      const transferBox = document.getElementById('server-transfer-progress');
+      const transferBar = document.getElementById('server-transfer-bar');
+      const transferPct = document.getElementById('server-transfer-percent');
+      const transferLbl = document.getElementById('server-transfer-label');
+      const lockText = document.getElementById('status-lock-text');
 
-      // Host server simulation
-      const hostTerm = document.getElementById('host-term');
-      const hostBtn = document.getElementById('btn-host-toggle');
-      const sessionChip = document.getElementById('session-chip');
-      const lockChip = document.getElementById('admin-lock-chip');
-      function logLine(el, cls, txt) {
-        const s = document.createElement('div');
-        if (cls) s.className = cls;
-        s.textContent = txt;
-        el.appendChild(s);
+      function appendLog(el, text, cls) {
+        const d = document.createElement('div');
+        if (cls) d.className = cls;
+        d.textContent = text;
+        el.appendChild(d);
         el.scrollTop = el.scrollHeight;
       }
-      hostBtn.addEventListener('click', () => {
-        hosting = !hosting;
-        if (hosting) {
-          hostTerm.textContent = '';
-          hostBtn.textContent = isEn ? 'Stop & sync save' : 'Arrêter & sauvegarder';
-          hostBtn.className = 'btn btn-danger';
-          sessionChip.textContent = isEn ? 'Server: Hosting (Alex)' : 'Serveur : En ligne (Alex)';
-          lockChip.textContent = 'start.txt';
-          lockChip.className = 'chip warn';
-          logLine(hostTerm, 'ok', '[KORE] Verrou start.txt posé sur le stockage.');
-          logLine(hostTerm, '', '[KORE] Téléchargement différentiel (sauvegarde3) : 2 fichiers modifiés.');
-          logLine(hostTerm, 'ok', '[P2P] Tunnel Hyperswarm actif + relais Reverse SSH prêt.');
-          logLine(hostTerm, '', '[Server thread/INFO]: Starting minecraft server version 1.21.1');
-          logLine(hostTerm, 'ok', '[Server thread/INFO]: Done (2.98s)! For help, type "help"');
-        } else {
-          hostBtn.textContent = isEn ? 'Host session' : 'Héberger la session';
-          hostBtn.className = 'btn btn-primary';
-          sessionChip.textContent = isEn ? 'Server: Free' : 'Serveur : Libre';
-          lockChip.textContent = isEn ? 'Free' : 'Libre';
-          lockChip.className = 'chip ok';
-          logLine(hostTerm, 'warn', '[KORE] Arrêt propre du serveur…');
-          logLine(hostTerm, 'ok', '[KORE] Upload différentiel (hardlink@openssh.com) : 3.4 Mo envoyés.');
-          logLine(hostTerm, 'ok', '[KORE] Verrou start.txt libéré. Un ami peut prendre le relais.');
-        }
-      });
-
-      function handleCmd(inputEl, termEl) {
-        const c = inputEl.value.trim();
+      function runCmd(input, out) {
+        const c = input.value.trim();
         if (!c) return;
-        logLine(termEl, 'cmd', '> ' + c);
-        if (c === 'list') logLine(termEl, '', '[Server thread/INFO]: There are 2 of 10 players online: Alex, Sam');
-        else if (c === 'help') logLine(termEl, '', '[Server thread/INFO]: Available demo commands: list, time set day, say <msg>');
-        else if (c.startsWith('time')) logLine(termEl, 'ok', '[Server thread/INFO]: Set the time to 1000');
-        else if (c.startsWith('say ')) logLine(termEl, '', '[Server thread/INFO]: [Server] ' + c.slice(4));
-        else logLine(termEl, '', '[Server thread/INFO]: Executed: ' + c);
-        inputEl.value = '';
+        appendLog(out, '> ' + c, 'text-cyan-300');
+        if (c === 'list') appendLog(out, '[Server thread/INFO]: There are 2 of 10 players online: Alex, Sam');
+        else if (c === 'help') appendLog(out, '[Server thread/INFO]: Demo commands: list, time set day, say <message>');
+        else if (c.startsWith('time')) appendLog(out, '[Server thread/INFO]: Set the time to 1000', 'text-emerald-300');
+        else if (c.startsWith('say ')) appendLog(out, '[Server thread/INFO]: [Server] ' + c.slice(4));
+        else appendLog(out, '[Server thread/INFO]: Executed: ' + c);
+        input.value = '';
       }
-      document.getElementById('btn-host-send').addEventListener('click', () => handleCmd(document.getElementById('host-cmd'), hostTerm));
-      document.getElementById('host-cmd').addEventListener('keydown', (e) => { if (e.key === 'Enter') handleCmd(e.target, hostTerm); });
+      appendLog(admConsoleOut, '[19:42:01] [Server thread/INFO]: Starting minecraft server version 1.21.1');
+      appendLog(admConsoleOut, '[19:42:04] [Server thread/INFO]: Done (3.412s)! For help, type "help"', 'text-emerald-300');
+      appendLog(admConsoleOut, '[19:42:18] [Server thread/INFO]: Alex joined the game');
 
-      // Admin Login
-      document.getElementById('btn-admin-login-submit').addEventListener('click', () => {
-        const val = document.getElementById('admin-pwd-input').value;
-        if (val === 'admin') {
-          document.getElementById('admin-login-err').hidden = true;
-          document.getElementById('modal-admin-login').hidden = true;
-          document.getElementById('modal-admin').hidden = false;
-        } else {
-          document.getElementById('admin-login-err').hidden = false;
-        }
-      });
-
-      // Admin Tabs
-      document.querySelectorAll('.admin-side button[data-atab]').forEach((b) => {
-        b.addEventListener('click', () => {
-          document.querySelectorAll('.admin-side button[data-atab]').forEach((x) => x.classList.toggle('active', x === b));
-          document.querySelectorAll('.admin-pane').forEach((p) => p.classList.toggle('active', p.id === 'atab-' + b.dataset.atab));
+      document.getElementById('btn-start-server').addEventListener('click', () => {
+        if (hosting) return;
+        hosting = true;
+        consoleOut.innerHTML = '';
+        transferBox.classList.remove('hidden');
+        transferLbl.textContent = isEn ? 'Downloading latest save…' : 'Téléchargement des fichiers modifiés…';
+        transferBar.style.width = '0%';
+        transferPct.textContent = '0%';
+        [30, 68, 100].forEach((pct, i) => {
+          setTimeout(() => {
+            transferBar.style.width = pct + '%';
+            transferPct.textContent = pct + '%';
+            if (pct === 100) {
+              setTimeout(() => transferBox.classList.add('hidden'), 300);
+              lockText.textContent = isEn ? 'Hosting (Alex)' : 'En ligne (Alex)';
+              lockText.className = 'text-xs text-amber-300 font-semibold';
+              document.getElementById('stop-overlay').classList.remove('hidden');
+              document.getElementById('console-input-form').classList.remove('hidden');
+              document.getElementById('btn-start-server').disabled = true;
+              appendLog(consoleOut, '[KORE] Session réservée pour Alex.', 'text-emerald-300');
+              appendLog(consoleOut, '[KORE] 2 fichiers modifiés récupérés (synchro rapide).');
+              appendLog(consoleOut, '[Server thread/INFO]: Starting minecraft server version 1.21.1');
+              appendLog(consoleOut, '[Server thread/INFO]: Done (2.98s)! For help, type "help"', 'text-emerald-300');
+            }
+          }, (i + 1) * 320);
         });
       });
 
-      // Mods list
-      const modsList = document.getElementById('mods-list');
-      function renderMods(q) {
-        const f = (q || '').toLowerCase();
-        modsList.innerHTML = mods
-          .filter((m) => m.toLowerCase().includes(f))
-          .map((m) => `<div class="list-item"><code>${m}</code><button type="button" class="btn btn-danger btn-sm" data-del-mod="${m}">${isEn ? 'Remove' : 'Supprimer'}</button></div>`)
-          .join('');
-        modsList.querySelectorAll('[data-del-mod]').forEach((b) => {
-          b.addEventListener('click', () => {
-            const idx = mods.indexOf(b.dataset.delMod);
-            if (idx >= 0) mods.splice(idx, 1);
-            renderMods(document.getElementById('mod-filter').value);
-            toast(isEn ? 'Mod removed (demo).' : 'Mod retiré (démo).');
+      document.getElementById('btn-stop-sync').addEventListener('click', () => {
+        hosting = false;
+        document.getElementById('stop-overlay').classList.add('hidden');
+        document.getElementById('console-input-form').classList.add('hidden');
+        transferBox.classList.remove('hidden');
+        transferLbl.textContent = isEn ? 'Saving changes back…' : 'Sauvegarde des changements…';
+        transferBar.style.width = '100%';
+        transferPct.textContent = '100%';
+        setTimeout(() => {
+          transferBox.classList.add('hidden');
+          document.getElementById('btn-start-server').disabled = false;
+          lockText.textContent = isEn ? 'Free' : 'Libre';
+          lockText.className = 'text-xs text-emerald-300 font-semibold';
+          appendLog(consoleOut, '[KORE] Monde sauvegardé (3.4 Mo envoyés).', 'text-emerald-300');
+          appendLog(consoleOut, '[KORE] Serveur libéré — un ami peut prendre le relais !', 'text-indigo-300');
+        }, 600);
+      });
+
+      document.getElementById('console-input-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        runCmd(document.getElementById('console-input'), consoleOut);
+      });
+      document.getElementById('remote-console-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        runCmd(document.getElementById('remote-cmd-input'), admConsoleOut);
+      });
+      document.getElementById('btn-clear-admin-console').addEventListener('click', () => { admConsoleOut.innerHTML = ''; });
+      document.getElementById('btn-debug-toggle').addEventListener('click', () => document.getElementById('debug-overlay').classList.remove('hidden'));
+      document.getElementById('btn-debug-close').addEventListener('click', () => document.getElementById('debug-overlay').classList.add('hidden'));
+
+      // Settings sliders
+      document.getElementById('slider-ram-client').addEventListener('input', (e) => { document.getElementById('val-ram-client').textContent = e.target.value + 'G'; });
+      document.getElementById('slider-ram-server').addEventListener('input', (e) => { document.getElementById('val-ram-server').textContent = e.target.value + 'G'; });
+      document.getElementById('btn-load-config').addEventListener('click', () => toast(isEn ? 'Simulated .kore file loaded!' : 'Fichier .kore fictif importé avec succès !'));
+
+      // Admin tabs
+      document.querySelectorAll('.admin-tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.admin-tab-btn').forEach((b) => {
+            b.className = b === btn
+              ? 'admin-tab-btn active text-left px-3 py-2 rounded-xl text-xs text-white font-semibold bg-white/10 transition-colors'
+              : 'admin-tab-btn text-left px-3 py-2 rounded-xl text-xs text-white/50 hover:text-white hover:bg-white/5 transition-colors';
+          });
+          document.querySelectorAll('.admin-section').forEach((sec) => {
+            sec.classList.toggle('hidden', sec.id !== btn.dataset.tab);
           });
         });
-      }
-      renderMods('');
-      document.getElementById('mod-filter').addEventListener('input', (e) => renderMods(e.target.value));
-      document.getElementById('btn-add-mod').addEventListener('click', () => {
-        const name = 'waystones-neoforge-' + (Math.floor(Math.random() * 9) + 1) + '.0.jar';
-        mods.unshift(name);
-        renderMods(document.getElementById('mod-filter').value);
-        toast(isEn ? `Added ${name} + checksums updated.` : `${name} ajouté + empreintes mises à jour.`);
       });
 
-      // Saves list
-      const savesList = document.getElementById('saves-list');
+      // New modpack pop-in
+      const newMpModal = document.getElementById('admin-new-modpack-modal');
+      document.getElementById('btn-open-new-modpack').addEventListener('click', () => newMpModal.classList.remove('hidden'));
+      document.getElementById('btn-cancel-new-modpack').addEventListener('click', () => newMpModal.classList.add('hidden'));
+      document.getElementById('btn-create-modpack').addEventListener('click', () => {
+        const name = (document.getElementById('new-modpack-input').value || '').trim().replace(/[^a-zA-Z0-9_-]/g, '');
+        if (!name) return;
+        const loader = document.getElementById('new-modpack-loader').value;
+        packs.push({ name, mc: '1.21.1', loader, lver: loader === 'neoforge' ? '21.1.72' : '52.0.0', pver: '1.0' });
+        curPack = packs.length - 1;
+        fillPacks();
+        newMpModal.classList.add('hidden');
+        document.getElementById('new-modpack-input').value = '';
+        toast(isEn ? `Created modpack ${name} (demo).` : `Modpack ${name} créé (démo).`);
+      });
+
+      // Mods tab
+      function renderMods() {
+        const q = (document.getElementById('mp-mods-search').value || '').toLowerCase();
+        const list = document.getElementById('mp-mods-list');
+        list.innerHTML = modsData[modsScope]
+          .filter((m) => m.toLowerCase().includes(q))
+          .map((m) => `<div class="flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-white/[0.03] border border-white/[0.05] text-xs"><code class="font-mono text-slate-200 truncate">${m}</code><button type="button" data-del="${m}" class="px-2.5 py-1 rounded-md bg-red-500/15 hover:bg-red-500 text-red-300 hover:text-white text-[11px] font-semibold transition-colors">${isEn ? 'Remove' : 'Supprimer'}</button></div>`)
+          .join('');
+        list.querySelectorAll('[data-del]').forEach((b) => {
+          b.addEventListener('click', () => {
+            modsData[modsScope] = modsData[modsScope].filter((x) => x !== b.dataset.del);
+            renderMods();
+            toast(isEn ? 'Mod removed (demo).' : 'Mod supprimé (démo).');
+          });
+        });
+        document.getElementById('mp-mods-context').textContent = `${packs[curPack].name}/mods/${modsScope}`;
+      }
+      function switchModsScope(scope) {
+        modsScope = scope;
+        document.getElementById('tab-mods-client').className = scope === 'client' ? 'px-2.5 py-1 rounded-md text-[11px] font-semibold bg-indigo-600 text-white transition-colors' : 'px-2.5 py-1 rounded-md text-[11px] font-semibold text-slate-400 hover:text-white transition-colors';
+        document.getElementById('tab-mods-server').className = scope === 'server' ? 'px-2.5 py-1 rounded-md text-[11px] font-semibold bg-indigo-600 text-white transition-colors' : 'px-2.5 py-1 rounded-md text-[11px] font-semibold text-slate-400 hover:text-white transition-colors';
+        document.getElementById('btn-upload-mods').textContent = scope === 'client' ? '+ Ajouter (Client)' : '+ Ajouter (Serveur)';
+        renderMods();
+      }
+      document.getElementById('tab-mods-client').addEventListener('click', () => switchModsScope('client'));
+      document.getElementById('tab-mods-server').addEventListener('click', () => switchModsScope('server'));
+      document.getElementById('mp-mods-search').addEventListener('input', renderMods);
+      document.getElementById('btn-refresh-mods').addEventListener('click', () => { renderMods(); toast(isEn ? 'Mods refreshed.' : 'Liste des mods actualisée.'); });
+      document.getElementById('btn-upload-mods').addEventListener('click', () => {
+        const jar = `waystones-${Math.floor(Math.random() * 9) + 1}.0.jar`;
+        modsData[modsScope].unshift(jar);
+        renderMods();
+        toast(isEn ? `Added ${jar} (demo).` : `${jar} ajouté (démo).`);
+      });
+      renderMods();
+
+      // Saves tab
       function renderSaves() {
-        savesList.innerHTML = saves.map((s) => {
-          const isAct = s.id === activeSave;
-          return `<div class="list-item"><div><code>sauvegarde${s.id}</code> <span style="color:var(--faint);font-size:11px;margin-left:6px;">${s.size} · ${s.files} fichiers · ${s.date}</span></div>` +
-            (isAct ? `<span class="chip ok">${isEn ? 'Active' : 'Active'}</span>` : `<button type="button" class="btn btn-ghost btn-sm" data-rb="${s.id}">${isEn ? 'Rollback' : 'Activer'}</button>`) +
-            `</div>`;
+        const list = document.getElementById('adm-saves-list');
+        list.innerHTML = saves.map((s) => {
+          const act = s.id === activeSave;
+          return `<div class="flex items-center justify-between gap-2 px-3 py-2.5 rounded-lg bg-white/[0.03] border border-white/[0.06] text-xs"><div><code class="font-mono font-semibold text-white">sauvegarde${s.id}</code><span class="text-slate-400 ml-2">${s.size} · ${s.files} fichiers · ${s.date}</span></div>${act ? `<span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[11px] font-semibold">${isEn ? 'Active' : 'Active'}</span>` : `<button type="button" data-rb="${s.id}" class="px-3 py-1 rounded-lg bg-white/10 hover:bg-indigo-600 text-white text-[11px] font-semibold transition-colors">${isEn ? 'Restore' : 'Restaurer'}</button>`}</div>`;
         }).join('');
-        savesList.querySelectorAll('[data-rb]').forEach((b) => {
+        list.querySelectorAll('[data-rb]').forEach((b) => {
           b.addEventListener('click', () => {
             activeSave = Number(b.dataset.rb);
             renderSaves();
-            toast(isEn ? `Active save switched to sauvegarde${activeSave}.` : `version_manifest.json pointé sur sauvegarde${activeSave}.`);
+            toast(isEn ? `Restored sauvegarde${activeSave}.` : `Sauvegarde active basculée sur sauvegarde${activeSave}.`);
           });
         });
       }
       renderSaves();
+      document.getElementById('btn-refresh-saves').addEventListener('click', () => toast(isEn ? 'Saves refreshed.' : 'Sauvegardes actualisées.'));
+      document.getElementById('btn-upload-custom-save').addEventListener('click', () => toast(isEn ? 'Demo: imports a world folder.' : 'Démo : importe un dossier de monde complet.'));
 
-      document.getElementById('btn-save-props').addEventListener('click', () => toast(isEn ? 'server.properties saved (demo).' : 'server.properties enregistré + checksum recalculé.'));
-      document.getElementById('btn-save-mp').addEventListener('click', () => toast(isEn ? 'Modpack versions saved (demo).' : 'Versions enregistrées (demo).'));
-      document.getElementById('btn-unlock-start').addEventListener('click', () => {
-        lockChip.textContent = isEn ? 'Free' : 'Libre';
-        lockChip.className = 'chip ok';
-        sessionChip.textContent = isEn ? 'Server: Free' : 'Serveur : Libre';
-        toast(isEn ? 'start.txt deleted — session unlocked.' : 'start.txt supprimé — session débloquée.');
+      // Server properties bidirectional sync
+      const propsEditor = document.getElementById('srv-props-editor');
+      function quickToRaw() {
+        propsEditor.value = [
+          `motd=${document.getElementById('sp-motd').value}`,
+          `difficulty=${document.getElementById('sp-difficulty').value}`,
+          `gamemode=${document.getElementById('sp-gamemode').value}`,
+          `max-players=${document.getElementById('sp-max-players').value}`,
+          `view-distance=${document.getElementById('sp-view-distance').value}`,
+          `pvp=${document.getElementById('sp-pvp').checked}`,
+          `allow-flight=${document.getElementById('sp-allow-flight').checked}`,
+          `online-mode=${document.getElementById('sp-online-mode').checked}`
+        ].join('\n');
+      }
+      function rawToQuick() {
+        const map = {};
+        propsEditor.value.split('\n').forEach((l) => {
+          const i = l.indexOf('=');
+          if (i > 0) map[l.slice(0, i).trim()] = l.slice(i + 1).trim();
+        });
+        if (map.motd !== undefined) document.getElementById('sp-motd').value = map.motd;
+        if (map.difficulty) document.getElementById('sp-difficulty').value = map.difficulty;
+        if (map.gamemode) document.getElementById('sp-gamemode').value = map.gamemode;
+        if (map['max-players']) document.getElementById('sp-max-players').value = map['max-players'];
+        if (map['view-distance']) document.getElementById('sp-view-distance').value = map['view-distance'];
+        if (map.pvp !== undefined) document.getElementById('sp-pvp').checked = map.pvp === 'true';
+        if (map['allow-flight'] !== undefined) document.getElementById('sp-allow-flight').checked = map['allow-flight'] === 'true';
+        if (map['online-mode'] !== undefined) document.getElementById('sp-online-mode').checked = map['online-mode'] === 'true';
+      }
+      quickToRaw();
+      document.getElementById('tab-props-quick').addEventListener('click', () => {
+        rawToQuick();
+        document.getElementById('panel-props-quick').classList.remove('hidden');
+        document.getElementById('panel-props-raw').classList.add('hidden');
+        document.getElementById('tab-props-quick').className = 'px-2.5 py-1 rounded-md text-[11px] font-semibold bg-indigo-600 text-white transition-colors';
+        document.getElementById('tab-props-raw').className = 'px-2.5 py-1 rounded-md text-[11px] font-semibold text-slate-400 hover:text-white transition-colors';
       });
-      document.getElementById('btn-export-kore').addEventListener('click', () => toast(isEn ? 'Sealed .kore file exported (AES-256-GCM).' : 'Fichier .kore scellé exporté (AES-256-GCM).'));
-      document.getElementById('btn-toggle-maint').addEventListener('click', (e) => {
+      document.getElementById('tab-props-raw').addEventListener('click', () => {
+        quickToRaw();
+        document.getElementById('panel-props-raw').classList.remove('hidden');
+        document.getElementById('panel-props-quick').classList.add('hidden');
+        document.getElementById('tab-props-raw').className = 'px-2.5 py-1 rounded-md text-[11px] font-semibold bg-indigo-600 text-white transition-colors';
+        document.getElementById('tab-props-quick').className = 'px-2.5 py-1 rounded-md text-[11px] font-semibold text-slate-400 hover:text-white transition-colors';
+      });
+      document.getElementById('btn-refresh-server-props').addEventListener('click', () => { quickToRaw(); toast(isEn ? 'Config reloaded.' : 'Config rechargée.'); });
+      document.getElementById('btn-save-server-props').addEventListener('click', () => toast(isEn ? 'server.properties saved (demo).' : 'server.properties enregistré (démo).'));
+
+      // Modpack tab
+      document.getElementById('mp-loader-select').addEventListener('change', (e) => {
+        document.getElementById('lbl-forge-ver').textContent = e.target.value === 'neoforge' ? 'Version NeoForge' : 'Version Forge';
+      });
+      document.getElementById('btn-update-versions').addEventListener('click', () => {
+        const p = packs[curPack];
+        p.mc = document.getElementById('mp-mc-ver').value.trim() || p.mc;
+        p.loader = document.getElementById('mp-loader-select').value;
+        p.lver = document.getElementById('mp-forge-ver').value.trim() || p.lver;
+        p.pver = document.getElementById('mp-modpack-ver').value.trim() || p.pver;
+        syncPack(curPack);
+        toast(isEn ? 'Modpack versions saved (demo).' : 'Versions enregistrées (démo).');
+      });
+      document.getElementById('btn-force-unlock-modpack').addEventListener('click', () => {
+        hosting = false;
+        lockText.textContent = isEn ? 'Free' : 'Libre';
+        lockText.className = 'text-xs text-emerald-300 font-semibold';
+        toast(isEn ? 'Session unlocked!' : 'Session débloquée !');
+      });
+      document.getElementById('btn-delete-remote-modpack').addEventListener('click', () => toast(isEn ? 'Disabled in demo mode.' : 'Désactivé en mode démo.'));
+
+      // Security tab
+      document.getElementById('btn-adm-save').addEventListener('click', () => {
+        adminPass = document.getElementById('adm-admin-pass').value || 'admin';
+        toast(isEn ? 'Admin password updated (demo).' : 'Mot de passe admin mis à jour (démo).');
+      });
+      document.getElementById('btn-export-sealed-config').addEventListener('click', () => toast(isEn ? 'Demo: .kore invite file exported.' : 'Démo : fichier .kore prêt à partager.'));
+      document.getElementById('btn-toggle-maintenance').addEventListener('click', (e) => {
         maintOn = !maintOn;
-        e.target.textContent = maintOn ? (isEn ? 'Enabled' : 'Activé') : (isEn ? 'Disabled' : 'Désactivé');
-        toast(maintOn ? 'Mode maintenance activé (démo).' : 'Mode maintenance désactivé.');
+        const dur = document.getElementById('maintenance-time-input').value.trim();
+        const disp = document.getElementById('maintenance-time-display');
+        if (maintOn) {
+          e.target.textContent = isEn ? 'Disable' : 'Désactiver';
+          if (dur) { disp.classList.remove('hidden'); disp.querySelector('span').textContent = dur; }
+          else disp.classList.add('hidden');
+          adminView.classList.add('hidden');
+          maintView.classList.remove('hidden');
+        } else {
+          e.target.textContent = isEn ? 'Enable' : 'Activer';
+          maintView.classList.add('hidden');
+        }
       });
-      document.getElementById('btn-toggle-relay').addEventListener('click', (e) => {
+      document.getElementById('btn-maintenance-bypass').addEventListener('click', () => {
+        if (document.getElementById('maintenance-password-input').value === adminPass) {
+          maintOn = false;
+          document.getElementById('btn-toggle-maintenance').textContent = isEn ? 'Enable' : 'Activer';
+          maintView.classList.add('hidden');
+          toast(isEn ? 'Maintenance unlocked.' : 'Accès maintenance déverrouillé.');
+        } else {
+          toast(isEn ? 'Wrong password (try "admin").' : 'Mot de passe incorrect (essayez « admin »).');
+        }
+      });
+      document.getElementById('btn-toggle-force-ssh').addEventListener('click', () => {
         relayForced = !relayForced;
-        e.target.textContent = relayForced ? (isEn ? 'Forced SSH Relay' : 'Relais SSH forcé') : (isEn ? 'Auto (P2P first)' : "Auto (P2P d'abord)");
+        document.getElementById('force-ssh-badge').textContent = relayForced ? 'Relais forcé' : "Auto (direct d'abord)";
+        toast(relayForced ? 'Relais de secours forcé (démo).' : 'Mode automatique rétabli.');
       });
-      document.getElementById('btn-admin-send').addEventListener('click', () => handleCmd(document.getElementById('admin-cmd'), document.getElementById('admin-term')));
-      document.getElementById('admin-cmd').addEventListener('keydown', (e) => { if (e.key === 'Enter') handleCmd(e.target, document.getElementById('admin-term')); });
 
-      // Accept view switching from parent website pills
+      // Updates tab
+      function renderUpdates() {
+        document.getElementById('lu-files-list').innerHTML = updates.map((u) =>
+          `<div class="flex items-center justify-between gap-2 px-3 py-2.5 rounded-lg bg-white/[0.03] border border-white/[0.06] text-xs"><code class="font-mono text-white">${u.name} <span class="text-slate-400">(${u.size})</span></code>${u.active ? `<span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[11px] font-semibold">Active</span>` : `<span class="px-2.5 py-0.5 rounded-full bg-white/10 text-slate-400 text-[11px]">Ancienne</span>`}</div>`
+        ).join('');
+      }
+      renderUpdates();
+      document.getElementById('btn-upload-launcher-update').addEventListener('click', () => {
+        const box = document.getElementById('lu-upload-progress');
+        const bar = document.getElementById('lu-upload-bar');
+        const pct = document.getElementById('lu-upload-percent');
+        box.classList.remove('hidden');
+        [25, 62, 100].forEach((v, i) => {
+          setTimeout(() => {
+            bar.style.width = v + '%';
+            pct.textContent = v + '%';
+            if (v === 100) {
+              setTimeout(() => box.classList.add('hidden'), 350);
+              toast(isEn ? 'Update uploaded (demo simulation).' : 'Mise à jour simulée avec succès !');
+            }
+          }, (i + 1) * 320);
+        });
+      });
+
+      // Disk widget refresh
+      document.getElementById('btn-refresh-vm-disk').addEventListener('click', () => toast(isEn ? 'Storage space refreshed (demo).' : 'Espace disque actualisé (démo).'));
+
+      // Parent page quick-jump pills
       window.addEventListener('message', (e) => {
         if (!e.data || e.data.type !== 'kore-demo-view') return;
         const v = e.data.view;
-        document.getElementById('modal-settings').hidden = true;
-        document.getElementById('modal-admin-login').hidden = true;
-        document.getElementById('modal-admin').hidden = true;
-        if (v === 'play' || v === 'host') showView(v);
-        else if (v === 'settings') document.getElementById('modal-settings').hidden = false;
-        else if (v === 'admin') document.getElementById('modal-admin').hidden = false;
+        settingsModal.classList.add('hidden');
+        adminAuth.classList.add('hidden');
+        adminView.classList.add('hidden');
+        profileDrop.classList.add('hidden');
+        if (v === 'play') showMain('play');
+        else if (v === 'host') showMain('server');
+        else if (v === 'settings') settingsModal.classList.remove('hidden');
+        else if (v === 'admin') adminView.classList.remove('hidden');
       });
     })();
   </script>
