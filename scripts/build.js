@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /**
  * KORE Launcher — Zero-dependency static site generator for GitHub Pages.
- * Minimalist obsidian design inspired by h1ve.online with animated topology graphs,
+ * Minimalist obsidian design inspired by h1ve.online with centered hero,
+ * interactive 3-step architecture graph + SSH relay firewall simulation,
  * punchy micro-interactions, real KORE UI live demo, and direct .exe download resolver.
  * Reads Markdown sources from ./content/ and emits HTML into ./, ./docs/, ./en/, ./en/docs/,
  * plus ./assets/search-index.js.
@@ -224,6 +225,8 @@ const CODE_ICON =
   '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>';
 const EXTERNAL_ICON =
   '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>';
+const SHIELD_ICON =
+  '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="9" y1="9" x2="15" y2="15"/><line x1="15" y1="9" x2="9" y2="15"/></svg>';
 
 /* ==================== HELPERS ==================== */
 
@@ -316,7 +319,7 @@ function renderInlineFormattingOnly(str) {
   s = s.replace(/\*\*\*([^*]+)\*\*\*/g, '<strong><em>$1</em></strong>');
   s = s.replace(/\*\*([^*]+(?:\*(?!\*)[^*]*)*)\*\*/g, '<strong>$1</strong>');
   s = s.replace(/(^|[^*\w])\*([^*\n]+)\*(?!\*)/g, '$1<em>$2</em>');
-  s = s.replace(/(^|[^\w])_([^_\n]+)_(?!\w)/g, '$1<em>$2</em>');
+  s = s.replace(/(^|[^*\w])_([^_\n]+)_(?!\w)/g, '$1<em>$2</em>');
   return s;
 }
 
@@ -985,136 +988,161 @@ function renderDownload(lang) {
 
 /* ==================== LANDING PAGE RENDERER ==================== */
 
-function renderHeroGraph(isFr) {
-  return `
-          <div class="hero-graph-wrap">
-            <svg class="hero-graph-svg" viewBox="0 0 520 400" fill="none" role="img" aria-label="${isFr ? 'Schéma montrant comment les amis hébergent à tour de rôle grâce à un stockage partagé gratuit' : 'Diagram showing how friends take turns hosting using free shared storage'}">
-              <defs>
-                <filter id="hg-glow-e" x="-40%" y="-40%" width="180%" height="180%">
-                  <feGaussianBlur stdDeviation="3" result="b"/>
-                  <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-                </filter>
-                <filter id="hg-glow-i" x="-40%" y="-40%" width="180%" height="180%">
-                  <feGaussianBlur stdDeviation="3" result="b"/>
-                  <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-                </filter>
-              </defs>
-              <path id="hg-direct" d="M 192 84 Q 260 56 328 84" stroke="rgba(52,211,153,0.45)" stroke-width="2"/>
-              <path d="M 192 84 Q 260 56 328 84" stroke="#34d399" stroke-width="2" class="graph-edge-flow"/>
-              <path id="hg-upload" d="M 110 124 Q 126 196 168 206" stroke="rgba(129,140,248,0.42)" stroke-width="2"/>
-              <path d="M 110 124 Q 126 196 168 206" stroke="#818cf8" stroke-width="2" class="graph-edge-flow slow"/>
-              <path id="hg-relay" d="M 352 206 Q 394 196 410 124" stroke="rgba(56,189,248,0.35)" stroke-width="1.8" stroke-dasharray="5 5"/>
-              <path d="M 352 206 Q 394 196 410 124" stroke="#38bdf8" stroke-width="1.8" class="graph-edge-flow slow"/>
-              <path id="hg-handoff" d="M 260 250 L 260 302" stroke="rgba(129,140,248,0.42)" stroke-width="2"/>
-              <path d="M 260 250 L 260 302" stroke="#818cf8" stroke-width="2" class="graph-edge-flow slow"/>
-              <circle r="4" fill="#34d399" filter="url(#hg-glow-e)"><animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#hg-direct"/></animateMotion></circle>
-              <circle r="3.5" fill="#818cf8" filter="url(#hg-glow-i)"><animateMotion dur="2.9s" repeatCount="indefinite"><mpath href="#hg-upload"/></animateMotion></circle>
-              <circle r="3.5" fill="#38bdf8" filter="url(#hg-glow-i)"><animateMotion dur="3.4s" repeatCount="indefinite"><mpath href="#hg-relay"/></animateMotion></circle>
-              <circle r="3.5" fill="#c7d2fe" filter="url(#hg-glow-i)"><animateMotion dur="2.2s" repeatCount="indefinite"><mpath href="#hg-handoff"/></animateMotion></circle>
-              <g font-family="Geist Mono, monospace" font-size="10.5" text-anchor="middle">
-                <rect x="198" y="34" width="124" height="20" rx="10" fill="#0d121f" stroke="rgba(52,211,153,0.35)"/>
-                <text x="260" y="48" fill="#6ee7b7">${isFr ? 'Connexion directe' : 'Direct link'}</text>
-                <rect x="30" y="160" width="112" height="20" rx="10" fill="#0d121f" stroke="rgba(129,140,248,0.35)"/>
-                <text x="86" y="174" fill="#c7d2fe">${isFr ? 'Sauvegarde auto' : 'Auto save'}</text>
-                <rect x="378" y="160" width="118" height="20" rx="10" fill="#0d121f" stroke="rgba(56,189,248,0.35)"/>
-                <text x="437" y="174" fill="#7dd3fc">${isFr ? 'Relais si besoin' : 'Auto relay'}</text>
-                <rect x="274" y="264" width="134" height="20" rx="10" fill="#0d121f" stroke="rgba(129,140,248,0.35)"/>
-                <text x="341" y="278" fill="#c7d2fe">${isFr ? 'Monde toujours à jour' : 'Always up to date'}</text>
-              </g>
-              <g class="graph-node">
-                <rect class="node-box" x="26" y="48" width="166" height="76" rx="14" fill="#121724" stroke="rgba(52,211,153,0.55)" stroke-width="1.3"/>
-                <circle class="graph-live-dot" cx="46" cy="70" r="4.5" fill="#34d399"/>
-                <text x="58" y="74" fill="#f4f6f8" font-family="Geist, sans-serif" font-size="14" font-weight="600">${isFr ? 'PC d’Alex' : 'Alex’s PC'}</text>
-                <text x="42" y="96" fill="#6ee7b7" font-family="Geist Mono, monospace" font-size="10.5">${isFr ? 'Hôte ce soir' : 'Hosts tonight'}</text>
-                <text x="42" y="112" fill="#8a94a2" font-family="Geist, sans-serif" font-size="11">${isFr ? 'Fait tourner la partie' : 'Runs the game session'}</text>
-              </g>
-              <g class="graph-node">
-                <rect class="node-box" x="328" y="48" width="166" height="76" rx="14" fill="#121724" stroke="rgba(255,255,255,0.14)" stroke-width="1.2"/>
-                <circle cx="348" cy="70" r="4" fill="#38bdf8"/>
-                <text x="360" y="74" fill="#f4f6f8" font-family="Geist, sans-serif" font-size="14" font-weight="600">${isFr ? 'PC de Sam' : 'Sam’s PC'}</text>
-                <text x="344" y="96" fill="#7dd3fc" font-family="Geist Mono, monospace" font-size="10.5">${isFr ? 'Joueur invité' : 'Friend joining'}</text>
-                <text x="344" y="112" fill="#8a94a2" font-family="Geist, sans-serif" font-size="11">${isFr ? 'Rejoint en un clic' : 'Joins in one click'}</text>
-              </g>
-              <g class="graph-node">
-                <rect class="node-box" x="150" y="176" width="220" height="74" rx="16" fill="#151b2e" stroke="rgba(129,140,248,0.65)" stroke-width="1.6"/>
-                <circle cx="174" cy="204" r="10" fill="rgba(99,102,241,0.22)" stroke="rgba(129,140,248,0.6)"/>
-                <text x="174" y="208" text-anchor="middle" fill="#c7d2fe" font-family="Poppins, sans-serif" font-size="11" font-weight="900">K</text>
-                <text x="193" y="204" fill="#f4f6f8" font-family="Geist, sans-serif" font-size="14.5" font-weight="600">${isFr ? 'Stockage partagé' : 'Shared storage'}</text>
-                <text x="193" y="222" fill="#6ee7b7" font-family="Geist Mono, monospace" font-size="10.5">${isFr ? '0 €/mois · Oracle ou chez vous' : '€0/mo · Oracle or home'}</text>
-                <text x="260" y="240" text-anchor="middle" fill="#a2abb8" font-family="Geist, sans-serif" font-size="11">${isFr ? 'Garde le monde et les mods' : 'Keeps world and mods safe'}</text>
-              </g>
-              <g class="graph-node">
-                <rect class="node-box" x="166" y="304" width="188" height="74" rx="14" fill="#121724" stroke="rgba(255,255,255,0.14)" stroke-width="1.2"/>
-                <circle cx="186" cy="328" r="4" fill="#818cf8"/>
-                <text x="198" y="332" fill="#f4f6f8" font-family="Geist, sans-serif" font-size="14" font-weight="600">${isFr ? 'PC de Léa' : 'Lea’s PC'}</text>
-                <text x="182" y="352" fill="#c7d2fe" font-family="Geist Mono, monospace" font-size="10.5">${isFr ? 'Hôte demain' : 'Hosts tomorrow'}</text>
-                <text x="182" y="368" fill="#8a94a2" font-family="Geist, sans-serif" font-size="11">${isFr ? 'Prend le relais sans Alex' : 'Takes over without Alex'}</text>
-              </g>
-            </svg>
-            <p class="hero-graph-caption">${isFr ? 'Le monde n’est plus bloqué sur le PC d’une seule personne.' : 'Your world is no longer stuck on one person’s PC.'}</p>
-          </div>`;
-}
-
 function renderArchGraph(isFr) {
   return `
-        <div class="arch-graph-panel">
+        <div class="arch-graph-panel" id="arch-graph-panel" data-phase="0" data-firewall="off">
           <div class="arch-graph-head">
-            <h3>${isFr ? 'Le flux en un coup d’œil' : 'How sessions flow'}</h3>
+            <h3>${isFr ? 'Le cycle d’une partie' : 'Life of a session'}</h3>
             <div class="graph-legend">
-              <span class="graph-legend-item"><span class="legend-swatch emerald"></span>${isFr ? 'Connexion directe en jeu' : 'Direct game link'}</span>
-              <span class="graph-legend-item"><span class="legend-swatch indigo"></span>${isFr ? 'Envoi des fichiers modifiés' : 'Changed files only'}</span>
-              <span class="graph-legend-item"><span class="legend-swatch cyan"></span>${isFr ? 'Relais auto (0 réglage box)' : 'Auto relay (no router setup)'}</span>
+              <span class="graph-legend-item"><span class="legend-swatch emerald"></span>${isFr ? 'Partie en direct' : 'Live game'}</span>
+              <span class="graph-legend-item"><span class="legend-swatch indigo"></span>${isFr ? 'Sauvegarde des modifs' : 'Changed files only'}</span>
+              <span class="graph-legend-item"><span class="legend-swatch cyan"></span>${isFr ? 'Relais SSH (0 réglage box)' : 'SSH relay (no router setup)'}</span>
+              <span class="graph-legend-item"><span class="legend-swatch rose"></span>${isFr ? 'Bloqué par pare-feu' : 'Blocked by firewall'}</span>
             </div>
           </div>
-          <svg class="arch-graph-svg" viewBox="0 0 960 300" fill="none" role="img" aria-label="${isFr ? 'Graphe du fonctionnement entre joueurs et stockage partagé' : 'Flow diagram between players and shared storage'}">
+
+          <svg class="arch-graph-svg" viewBox="0 0 960 310" fill="none" role="img" aria-label="${isFr ? 'Graphe interactif montrant le passage de relais entre Alex et Léa et le basculement automatique sur le relais SSH en cas de blocage pare-feu' : 'Interactive graph showing Alex and Lea taking turns hosting and automatic SSH relay fallback when blocked by a firewall'}">
             <defs>
               <filter id="ag-glow" x="-40%" y="-40%" width="180%" height="180%">
                 <feGaussianBlur stdDeviation="3" result="b"/>
                 <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
               </filter>
             </defs>
-            <path id="ag-play" d="M 248 82 L 712 82" stroke="rgba(52,211,153,0.42)" stroke-width="2.2"/>
-            <path d="M 248 82 L 712 82" stroke="#34d399" stroke-width="2.2" class="graph-edge-flow"/>
-            <path id="ag-save" d="M 148 134 Q 170 218 358 218" stroke="rgba(129,140,248,0.42)" stroke-width="2"/>
-            <path d="M 148 134 Q 170 218 358 218" stroke="#818cf8" stroke-width="2" class="graph-edge-flow slow"/>
-            <path id="ag-relay" d="M 602 218 Q 790 218 812 134" stroke="rgba(56,189,248,0.34)" stroke-width="2" stroke-dasharray="6 6"/>
-            <path d="M 602 218 Q 790 218 812 134" stroke="#38bdf8" stroke-width="2" class="graph-edge-flow slow"/>
-            <path id="ag-next" d="M 480 176 L 480 128" stroke="rgba(129,140,248,0.42)" stroke-width="2"/>
-            <circle r="4.5" fill="#34d399" filter="url(#ag-glow)"><animateMotion dur="3.1s" repeatCount="indefinite"><mpath href="#ag-play"/></animateMotion></circle>
-            <circle r="4" fill="#818cf8" filter="url(#ag-glow)"><animateMotion dur="2.8s" repeatCount="indefinite"><mpath href="#ag-save"/></animateMotion></circle>
-            <circle r="4" fill="#38bdf8" filter="url(#ag-glow)"><animateMotion dur="3.5s" repeatCount="indefinite"><mpath href="#ag-relay"/></animateMotion></circle>
-            <g font-family="Geist Mono, monospace" font-size="11.5" text-anchor="middle">
-              <rect x="358" y="48" width="244" height="24" rx="12" fill="#0d121f" stroke="rgba(52,211,153,0.38)"/>
-              <text x="480" y="64" fill="#6ee7b7">${isFr ? 'Partie en direct sans lag' : 'Live game, low ping'}</text>
-              <rect x="114" y="198" width="194" height="24" rx="12" fill="#0d121f" stroke="rgba(129,140,248,0.38)"/>
-              <text x="211" y="214" fill="#c7d2fe">${isFr ? 'Sauvegarde à l’arrêt' : 'Saved on stop'}</text>
-              <rect x="652" y="198" width="204" height="24" rx="12" fill="#0d121f" stroke="rgba(56,189,248,0.38)"/>
-              <text x="754" y="214" fill="#7dd3fc">${isFr ? 'Relais si la box bloque' : 'Relay if router blocks'}</text>
+
+            <g class="ag-edge" data-edge="alex-play">
+              <path id="ag-alex-play" class="ag-direct-base" d="M 260 80 L 368 80" stroke="rgba(52,211,153,0.45)" stroke-width="2.4"/>
+              <path d="M 260 80 L 368 80" stroke="#34d399" stroke-width="2.4" class="graph-edge-flow"/>
+              <circle class="ag-direct-dot" r="4.5" fill="#34d399" filter="url(#ag-glow)">
+                <animateMotion dur="1.8s" repeatCount="indefinite"><mpath href="#ag-alex-play"/></animateMotion>
+              </circle>
+              <g class="ag-live-pill">
+                <rect x="272" y="42" width="84" height="22" rx="11" fill="#0d121f" stroke="rgba(52,211,153,0.4)"/>
+                <text x="314" y="57" text-anchor="middle" fill="#6ee7b7" font-family="Geist Mono, monospace" font-size="10.5">${isFr ? 'En direct' : 'Live game'}</text>
+              </g>
+              <g class="ag-blocked-badge">
+                <circle cx="314" cy="80" r="12" fill="#2a0f14" stroke="#f87171" stroke-width="1.8"/>
+                <path d="M 309 75 L 319 85 M 319 75 L 309 85" stroke="#fca5a5" stroke-width="2" stroke-linecap="round"/>
+                <rect x="274" y="42" width="80" height="22" rx="11" fill="#2a0f14" stroke="rgba(248,113,113,0.65)"/>
+                <text x="314" y="57" text-anchor="middle" fill="#fca5a5" font-family="Geist Mono, monospace" font-size="10.5">${isFr ? 'Bloqué' : 'Blocked'}</text>
+              </g>
             </g>
-            <g class="graph-node">
-              <rect class="node-box" x="30" y="40" width="218" height="94" rx="16" fill="#121724" stroke="rgba(52,211,153,0.52)" stroke-width="1.3"/>
-              <circle class="graph-live-dot" cx="54" cy="68" r="4.5" fill="#34d399"/>
-              <text x="68" y="72" fill="#f4f6f8" font-family="Geist, sans-serif" font-size="15" font-weight="600">${isFr ? 'L’ami qui héberge' : 'The friend hosting'}</text>
-              <text x="50" y="96" fill="#a2abb8" font-family="Geist, sans-serif" font-size="12">${isFr ? 'Clique sur « Héberger ».' : 'Clicks “Host session”.'}</text>
-              <text x="50" y="114" fill="#8a94a2" font-family="Geist, sans-serif" font-size="11.5">${isFr ? 'Son PC fait tourner le monde.' : 'Their PC runs the world.'}</text>
+
+            <g class="ag-edge" data-edge="lea-play">
+              <path id="ag-lea-play" class="ag-direct-base" d="M 700 80 L 592 80" stroke="rgba(52,211,153,0.45)" stroke-width="2.4"/>
+              <path d="M 700 80 L 592 80" stroke="#34d399" stroke-width="2.4" class="graph-edge-flow"/>
+              <circle class="ag-direct-dot" r="4.5" fill="#34d399" filter="url(#ag-glow)">
+                <animateMotion dur="1.8s" repeatCount="indefinite"><mpath href="#ag-lea-play"/></animateMotion>
+              </circle>
+              <g class="ag-live-pill">
+                <rect x="604" y="42" width="84" height="22" rx="11" fill="#0d121f" stroke="rgba(52,211,153,0.4)"/>
+                <text x="646" y="57" text-anchor="middle" fill="#6ee7b7" font-family="Geist Mono, monospace" font-size="10.5">${isFr ? 'En direct' : 'Live game'}</text>
+              </g>
+              <g class="ag-blocked-badge">
+                <circle cx="646" cy="80" r="12" fill="#2a0f14" stroke="#f87171" stroke-width="1.8"/>
+                <path d="M 641 75 L 651 85 M 651 75 L 641 85" stroke="#fca5a5" stroke-width="2" stroke-linecap="round"/>
+                <rect x="606" y="42" width="80" height="22" rx="11" fill="#2a0f14" stroke="rgba(248,113,113,0.65)"/>
+                <text x="646" y="57" text-anchor="middle" fill="#fca5a5" font-family="Geist Mono, monospace" font-size="10.5">${isFr ? 'Bloqué' : 'Blocked'}</text>
+              </g>
             </g>
-            <g class="graph-node">
-              <rect class="node-box" x="712" y="40" width="218" height="94" rx="16" fill="#121724" stroke="rgba(56,189,248,0.42)" stroke-width="1.3"/>
-              <circle cx="736" cy="68" r="4.5" fill="#38bdf8"/>
-              <text x="750" y="72" fill="#f4f6f8" font-family="Geist, sans-serif" font-size="15" font-weight="600">${isFr ? 'Les autres joueurs' : 'All other players'}</text>
-              <text x="732" y="96" fill="#a2abb8" font-family="Geist, sans-serif" font-size="12">${isFr ? 'Cliquent sur « Rejoindre ».' : 'Click “Join session”.'}</text>
-              <text x="732" y="114" fill="#8a94a2" font-family="Geist, sans-serif" font-size="11.5">${isFr ? 'Aucun port box à ouvrir.' : 'Zero router ports to open.'}</text>
+
+            <g class="ag-edge" data-edge="alex-save">
+              <path id="ag-alex-save" d="M 148 126 Q 168 236 348 236" stroke="rgba(129,140,248,0.45)" stroke-width="2.2"/>
+              <path d="M 148 126 Q 168 236 348 236" stroke="#818cf8" stroke-width="2.2" class="graph-edge-flow slow"/>
+              <circle r="4.5" fill="#818cf8" filter="url(#ag-glow)">
+                <animateMotion dur="2.5s" repeatCount="indefinite"><mpath href="#ag-alex-save"/></animateMotion>
+              </circle>
+              <rect x="122" y="188" width="142" height="24" rx="12" fill="#0d121f" stroke="rgba(129,140,248,0.42)"/>
+              <text x="193" y="204" text-anchor="middle" fill="#c7d2fe" font-family="Geist Mono, monospace" font-size="10.5">${isFr ? 'Sauvegarde auto' : 'Auto save'}</text>
             </g>
-            <g class="graph-node">
-              <rect class="node-box" x="358" y="176" width="244" height="96" rx="18" fill="#151b2e" stroke="rgba(129,140,248,0.65)" stroke-width="1.6"/>
-              <text x="480" y="206" text-anchor="middle" fill="#f4f6f8" font-family="Geist, sans-serif" font-size="15.5" font-weight="600">${isFr ? 'Stockage partagé (0 €)' : 'Shared storage (€0)'}</text>
-              <text x="480" y="229" text-anchor="middle" fill="#6ee7b7" font-family="Geist Mono, monospace" font-size="11">${isFr ? 'Oracle gratuit · ou votre serveur' : 'Free Oracle · or your own server'}</text>
-              <text x="480" y="251" text-anchor="middle" fill="#a2abb8" font-family="Geist, sans-serif" font-size="12">${isFr ? 'Le monde et les mods restent dispo' : 'World and mods stay ready'}</text>
+
+            <g class="ag-edge" data-edge="storage-lea">
+              <path id="ag-storage-lea" d="M 612 236 Q 792 236 812 126" stroke="rgba(129,140,248,0.45)" stroke-width="2.2"/>
+              <path d="M 612 236 Q 792 236 812 126" stroke="#818cf8" stroke-width="2.2" class="graph-edge-flow slow"/>
+              <circle r="4.5" fill="#c7d2fe" filter="url(#ag-glow)">
+                <animateMotion dur="2.5s" repeatCount="indefinite"><mpath href="#ag-storage-lea"/></animateMotion>
+              </circle>
+              <rect x="698" y="188" width="136" height="24" rx="12" fill="#0d121f" stroke="rgba(129,140,248,0.42)"/>
+              <text x="766" y="204" text-anchor="middle" fill="#c7d2fe" font-family="Geist Mono, monospace" font-size="10.5">${isFr ? 'Monde à jour' : 'World synced'}</text>
             </g>
-            <rect x="380" y="128" width="200" height="22" rx="11" fill="#0d121f" stroke="rgba(129,140,248,0.28)"/>
-            <text x="480" y="143" text-anchor="middle" fill="#a2abb8" font-family="Geist Mono, monospace" font-size="10.5">${isFr ? 'Demain, n’importe qui relance' : 'Tomorrow, anyone can host'}</text>
+
+            <g class="ag-edge" data-edge="fw-alex-relay">
+              <path id="ag-fw-alex-relay" d="M 196 126 Q 230 212 348 212" stroke="rgba(56,189,248,0.34)" stroke-width="2.4"/>
+              <path d="M 196 126 Q 230 212 348 212" stroke="#38bdf8" stroke-width="2.6" class="graph-edge-flow"/>
+              <circle r="4.5" fill="#38bdf8" filter="url(#ag-glow)">
+                <animateMotion dur="1.6s" repeatCount="indefinite"><mpath href="#ag-fw-alex-relay"/></animateMotion>
+              </circle>
+              <rect x="198" y="164" width="118" height="22" rx="11" fill="#0b1524" stroke="rgba(56,189,248,0.65)"/>
+              <text x="257" y="179" text-anchor="middle" fill="#7dd3fc" font-family="Geist Mono, monospace" font-size="10.5">${isFr ? 'Via relais SSH' : 'Via SSH relay'}</text>
+            </g>
+
+            <g class="ag-edge" data-edge="fw-lea-relay">
+              <path id="ag-fw-lea-relay" d="M 764 126 Q 730 212 612 212" stroke="rgba(56,189,248,0.34)" stroke-width="2.4"/>
+              <path d="M 764 126 Q 730 212 612 212" stroke="#38bdf8" stroke-width="2.6" class="graph-edge-flow"/>
+              <circle r="4.5" fill="#38bdf8" filter="url(#ag-glow)">
+                <animateMotion dur="1.6s" repeatCount="indefinite"><mpath href="#ag-fw-lea-relay"/></animateMotion>
+              </circle>
+              <rect x="644" y="164" width="118" height="22" rx="11" fill="#0b1524" stroke="rgba(56,189,248,0.65)"/>
+              <text x="703" y="179" text-anchor="middle" fill="#7dd3fc" font-family="Geist Mono, monospace" font-size="10.5">${isFr ? 'Via relais SSH' : 'Via SSH relay'}</text>
+            </g>
+
+            <g class="ag-edge" data-edge="relay-fallback">
+              <path id="ag-relay-a" d="M 480 194 L 480 126" stroke="rgba(56,189,248,0.38)" stroke-width="2" stroke-dasharray="5 5"/>
+              <path d="M 480 194 L 480 126" stroke="#38bdf8" stroke-width="2.6" class="graph-edge-flow ag-relay-active-line"/>
+              <circle r="4" fill="#38bdf8" filter="url(#ag-glow)">
+                <animateMotion dur="1.5s" repeatCount="indefinite"><mpath href="#ag-relay-a"/></animateMotion>
+              </circle>
+              <rect x="418" y="149" width="124" height="22" rx="11" fill="#0d121f" stroke="rgba(56,189,248,0.45)"/>
+              <text id="ag-relay-label" x="480" y="164" text-anchor="middle" fill="#7dd3fc" font-family="Geist Mono, monospace" font-size="10.5">${isFr ? 'Relais auto' : 'Auto relay'}</text>
+            </g>
+
+            <g class="ag-node" data-node="alex">
+              <rect class="node-box" x="36" y="34" width="224" height="92" rx="16" fill="#121724" stroke="rgba(52,211,153,0.55)" stroke-width="1.4"/>
+              <circle class="graph-live-dot" cx="58" cy="60" r="4.5" fill="#34d399"/>
+              <text x="72" y="64" fill="#f4f6f8" font-family="Geist, sans-serif" font-size="15" font-weight="600">${isFr ? 'PC d’Alex' : 'Alex’s PC'}</text>
+              <text id="ag-alex-sub" x="54" y="88" fill="#6ee7b7" font-family="Geist Mono, monospace" font-size="11">${isFr ? 'Hôte ce soir' : 'Hosts tonight'}</text>
+              <text id="ag-alex-desc" x="54" y="108" fill="#a2abb8" font-family="Geist, sans-serif" font-size="11.5">${isFr ? 'Fait tourner la partie' : 'Runs the game session'}</text>
+            </g>
+
+            <g class="ag-node" data-node="friends">
+              <rect class="node-box" x="368" y="34" width="224" height="92" rx="16" fill="#121724" stroke="rgba(56,189,248,0.45)" stroke-width="1.4"/>
+              <circle cx="390" cy="60" r="4.5" fill="#38bdf8"/>
+              <text x="404" y="64" fill="#f4f6f8" font-family="Geist, sans-serif" font-size="15" font-weight="600">${isFr ? 'Les autres joueurs' : 'All other players'}</text>
+              <text id="ag-friends-sub" x="386" y="88" fill="#7dd3fc" font-family="Geist Mono, monospace" font-size="11">${isFr ? 'Rejoignent Alex' : 'Join Alex'}</text>
+              <text x="386" y="108" fill="#a2abb8" font-family="Geist, sans-serif" font-size="11.5">${isFr ? 'Aucun port box à ouvrir' : 'Zero router ports to open'}</text>
+            </g>
+
+            <g class="ag-node" data-node="lea">
+              <rect class="node-box" x="700" y="34" width="224" height="92" rx="16" fill="#121724" stroke="rgba(129,140,248,0.4)" stroke-width="1.4"/>
+              <circle cx="722" cy="60" r="4.5" fill="#818cf8"/>
+              <text x="736" y="64" fill="#f4f6f8" font-family="Geist, sans-serif" font-size="15" font-weight="600">${isFr ? 'PC de Léa' : 'Lea’s PC'}</text>
+              <text id="ag-lea-sub" x="718" y="88" fill="#c7d2fe" font-family="Geist Mono, monospace" font-size="11">${isFr ? 'En attente' : 'Standby'}</text>
+              <text id="ag-lea-desc" x="718" y="108" fill="#a2abb8" font-family="Geist, sans-serif" font-size="11.5">${isFr ? 'Pas besoin d’elle ce soir' : 'Not needed tonight'}</text>
+            </g>
+
+            <g class="ag-node" data-node="storage">
+              <rect class="node-box" x="348" y="194" width="264" height="94" rx="18" fill="#151b2e" stroke="rgba(129,140,248,0.65)" stroke-width="1.6"/>
+              <text x="480" y="224" text-anchor="middle" fill="#f4f6f8" font-family="Geist, sans-serif" font-size="15.5" font-weight="600">${isFr ? 'Stockage partagé (0 €)' : 'Shared storage (€0)'}</text>
+              <text x="480" y="246" text-anchor="middle" fill="#6ee7b7" font-family="Geist Mono, monospace" font-size="11">${isFr ? 'Oracle gratuit · ou votre serveur' : 'Free Oracle · or your own server'}</text>
+              <text id="ag-storage-sub" x="480" y="268" text-anchor="middle" fill="#a2abb8" font-family="Geist, sans-serif" font-size="11.5">${isFr ? 'En veille · Prêt' : 'Idle · Ready'}</text>
+            </g>
           </svg>
-          <p class="arch-graph-note">${isFr ? '<strong>Seul le premier téléchargement est long.</strong> Ensuite, le launcher envoie uniquement les fichiers qui ont vraiment changé.' : '<strong>Only the first download is slow.</strong> After that, the launcher only transfers files that actually changed.'}</p>
+
+          <div class="arch-slider-box">
+            <input type="range" id="arch-phase-slider" class="arch-slider" min="0" max="2" step="1" value="0" aria-label="${isFr ? 'Étapes d’une session KORE' : 'KORE session steps'}">
+            <div class="arch-slider-steps" role="group" aria-label="${isFr ? 'Choisir une étape' : 'Choose a step'}">
+              <button type="button" class="arch-step-btn active" data-arch-step="0" aria-pressed="true">${isFr ? '1. Alex héberge ce soir' : '1. Alex hosts tonight'}</button>
+              <button type="button" class="arch-step-btn" data-arch-step="1" aria-pressed="false">${isFr ? '2. Sauvegarde auto' : '2. Auto save'}</button>
+              <button type="button" class="arch-step-btn" data-arch-step="2" aria-pressed="false">${isFr ? '3. Léa reprend demain' : '3. Lea hosts tomorrow'}</button>
+            </div>
+            <div class="arch-slider-footer">
+              <button type="button" id="arch-fw-toggle" class="arch-fw-toggle" aria-pressed="false">
+                ${SHIELD_ICON}
+                <span id="arch-fw-label">${isFr ? 'Simuler un blocage pare-feu' : 'Simulate firewall block'}</span>
+              </button>
+              <span id="arch-fw-pill" class="arch-fw-pill" hidden></span>
+            </div>
+            <p class="arch-graph-note" id="arch-phase-desc">${isFr ? '<strong>Ce soir :</strong> Alex clique sur « Héberger ». Son PC fait tourner Minecraft et les autres amis rejoignent en un clic — zéro port à ouvrir sur la box.' : '<strong>Tonight:</strong> Alex clicks “Host session”. Their PC runs Minecraft and friends join in one click — zero router ports to open.'}</p>
+          </div>
         </div>`;
 }
 
@@ -1133,28 +1161,25 @@ function renderLanding(lang) {
   <main>
     <section class="hero-x">
       <div class="wrap">
-        <div class="hero-x-grid">
-          <div class="hero-x-copy">
-            <div class="pill-row">
-              <span class="mono-pill accent">${isFr ? '0 €/mois · Gratuit' : '€0/month · Free'}</span>
-              <span class="mono-pill indigo">${isFr ? 'Sans hôte fixe' : 'Anyone can host'}</span>
-              <span class="mono-pill">Open source</span>
-            </div>
-            <h1 class="hx-title">${isFr ? 'Votre monde,<span class="grad">gratuit et sans hôte fixe.</span>' : 'Your world,<span class="grad">free and anyone can host.</span>'}</h1>
-            <p class="hx-lead">${isFr
-              ? 'Le but est simple : <strong>ne jamais payer de serveur Minecraft</strong>. Contrairement à <strong>Essential</strong> où le créateur doit toujours rester connecté, ici <strong>n’importe quel ami peut lancer la partie à tour de rôle</strong>. Utilisez un hébergement gratuit chez Oracle — ou directement votre propre petit serveur si vous en avez déjà un.'
-              : 'The goal is simple: <strong>never pay for a Minecraft server</strong>. Unlike <strong>Essential</strong> where the world creator must always stay online, here <strong>any friend can launch and host in turns</strong>. Use free Oracle Cloud storage — or your own small home server if you already have one.'}</p>
-            <div class="hx-actions">
-              <a class="btn btn-primary btn-lg" href="#architecture">${isFr ? 'Comment ça marche' : 'How it works'}</a>
-              <a class="btn btn-ghost btn-lg" href="#${demoId}">${isFr ? 'Tester la démo' : 'Try live demo'}</a>
-            </div>
-            <div class="hx-meta">
-              <span>${CHECK_ICON}${isFr ? '0 € à vie' : '€0 for life'}</span>
-              <span>${CHECK_ICON}${isFr ? 'N’importe qui peut héberger' : 'Anyone can host'}</span>
-              <span>${CHECK_ICON}${isFr ? 'Tout se fait dans l’interface' : 'Everything inside the app'}</span>
-            </div>
+        <div class="hero-x-center">
+          <div class="pill-row">
+            <span class="mono-pill accent">${isFr ? '0 €/mois · Gratuit' : '€0/month · Free'}</span>
+            <span class="mono-pill indigo">${isFr ? 'Sans hôte fixe' : 'Anyone can host'}</span>
+            <span class="mono-pill">Open source</span>
           </div>
-          ${renderHeroGraph(isFr)}
+          <h1 class="hx-title">${isFr ? 'Votre monde,<span class="grad">gratuit et sans hôte fixe.</span>' : 'Your world,<span class="grad">free and anyone can host.</span>'}</h1>
+          <p class="hx-lead">${isFr
+            ? 'Le but est simple : <strong>ne jamais payer de serveur Minecraft</strong>. Contrairement à <strong>Essential</strong> où le créateur doit toujours rester connecté, ici <strong>n’importe quel ami peut lancer la partie à tour de rôle</strong>. Utilisez un hébergement gratuit chez Oracle — ou directement votre propre petit serveur si vous en avez déjà un.'
+            : 'The goal is simple: <strong>never pay for a Minecraft server</strong>. Unlike <strong>Essential</strong> where the world creator must always stay online, here <strong>any friend can launch and host in turns</strong>. Use free Oracle Cloud storage — or your own small home server if you already have one.'}</p>
+          <div class="hx-actions">
+            <a class="btn btn-primary btn-lg" href="#architecture">${isFr ? 'Comment ça marche' : 'How it works'}</a>
+            <a class="btn btn-ghost btn-lg" href="#${demoId}">${isFr ? 'Tester la démo' : 'Try live demo'}</a>
+          </div>
+          <div class="hx-meta">
+            <span>${CHECK_ICON}${isFr ? '0 € à vie' : '€0 for life'}</span>
+            <span>${CHECK_ICON}${isFr ? 'N’importe qui peut héberger' : 'Anyone can host'}</span>
+            <span>${CHECK_ICON}${isFr ? 'Tout se fait dans l’interface' : 'Everything inside the app'}</span>
+          </div>
         </div>
       </div>
       <a class="hero-scroll-cue" href="#architecture">
@@ -1171,8 +1196,8 @@ function renderLanding(lang) {
           <span class="x-eyebrow">${isFr ? 'Comment ça marche' : 'How it works'}</span>
           <h2 class="x-title">${isFr ? 'Tout le groupe joue, <span class="grad">zéro abonnement.</span>' : 'Everyone plays, <span class="grad">zero monthly bill.</span>'}</h2>
           <p class="x-sub">${isFr
-            ? 'Au lieu de louer un serveur cher allumé 24h/24, le jeu tourne sur le PC de l’ami qui lance la partie. Le stockage garde simplement le monde et les mods au chaud entre deux sessions.'
-            : 'Instead of renting an expensive 24/7 server, the game runs on whichever friend hosts tonight. The shared storage simply keeps your world and mods ready between sessions.'}</p>
+            ? 'Déplacez le curseur ci-dessous pour voir comment la partie passe d’un ami à l’autre — et testez le bouton pare-feu pour voir le relais SSH prendre automatiquement le relais.'
+            : 'Move the slider below to see how hosting rotates between friends — and try the firewall button to watch the SSH relay take over automatically.'}</p>
         </div>
 
         ${renderArchGraph(isFr)}
