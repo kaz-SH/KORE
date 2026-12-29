@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>KORE Launcher — Votre PC, le serveur.</title>
-  <meta name="description" content="Launcher Minecraft moddé open source Host Anywhere : hébergez à tour de rôle sur votre PC, synchronisez mods et sauvegardes en différentiel sur un stockage gratuit Oracle Cloud Always Free.">
+  <title>KORE Launcher — Votre monde, sans hôte fixe.</title>
+  <meta name="description" content="Launcher Minecraft moddé open source Host Anywhere : contrairement à Essential, n'importe quel ami peut héberger à tour de rôle grâce à un minuscule stockage partagé (Raspberry Pi, petit VPS ou Oracle Always Free 0 €).">
   <link rel="icon" href="favicon.ico">
   <link rel="stylesheet" href="assets/styles.css">
 </head>
@@ -53,24 +53,21 @@
           <div class="hero-x-copy">
             <div class="pill-row">
               <span class="mono-pill indigo">Host Anywhere</span>
-              <span class="mono-pill">0 €/mois</span>
+              <span class="mono-pill">Raspberry Pi · VPS · Oracle</span>
               <span class="mono-pill accent">100 % open source</span>
             </div>
-            <h1 class="hx-title">Votre PC,<span class="grad">le serveur.</span></h1>
+            <h1 class="hx-title">Votre monde,<span class="grad">sans hôte fixe.</span></h1>
             <p class="hx-lead">
-              Jouez à Minecraft moddé entre amis <strong>sans louer de serveur 24/7</strong>. Chacun héberge à tour de rôle ; mods, versions et sauvegardes se synchronisent en différentiel sur une VM gratuite <strong>Oracle Cloud Always Free</strong>.
+              Contrairement à des mods comme <strong>Essential</strong> où le créateur du monde doit toujours rester connecté, ici <strong>n’importe quel ami peut lancer la partie à tour de rôle</strong>. Le monde et les mods se synchronisent automatiquement sur un minuscule stockage partagé.
             </p>
             <div class="hx-actions">
-              <a class="btn btn-primary btn-lg" href="download.html">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                Télécharger
-              </a>
-              <a class="btn btn-ghost btn-lg" href="docs/installation-administrateur.html">Installer le serveur (0 €)</a>
+              <a class="btn btn-primary btn-lg" href="#architecture">Comment ça marche</a>
+              <a class="btn btn-ghost btn-lg" href="#apercu">Voir l’interface</a>
             </div>
             <div class="hx-meta">
-              <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Windows 10/11</span>
-              <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>SFTP Ed25519</span>
-              <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Zéro WinSCP</span>
+              <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Aucun hôte bloqué</span>
+              <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>~10 Mo RAM côté stockage</span>
+              <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Zéro serveur 24/7 à louer</span>
             </div>
           </div>
 
@@ -109,7 +106,7 @@
           </div>
         </div>
       </div>
-      <a class="hero-scroll-cue" href="#apercu">
+      <a class="hero-scroll-cue" href="#architecture">
         <span>Défiler</span>
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
       </a>
@@ -117,45 +114,13 @@
 
     <hr class="x-divider">
 
-    <!-- TABBED APP SHOWCASE -->
-    <section class="x-section reveal" id="apercu">
-      <div class="wrap">
-        <div class="x-head">
-          <span class="x-eyebrow">Interface</span>
-          <h2 class="x-title">Tout dans <span class="grad">le launcher.</span></h2>
-          <p class="x-sub">Du lancement client au panneau d’administration complet, chaque action se fait sans terminal ni WinSCP.</p>
-        </div>
-
-        <div class="app-tabs-wrap">
-          <div class="app-tabs" role="tablist" aria-label="Écrans KORE Launcher">
-            <button type="button" class="app-tab" role="tab" aria-selected="true" data-showcase-tab data-img-src="assets/images/accueil-launcher.png" data-img-alt="Accueil — sélection du modpack, statut session et lancement">Accueil</button>
-            <button type="button" class="app-tab" role="tab" aria-selected="false" data-showcase-tab data-img-src="assets/images/hebergement-serveur.png" data-img-alt="Serveur hôte — verrouillage, lancement local et sauvegarde différentielle">Serveur hôte</button>
-            <button type="button" class="app-tab" role="tab" aria-selected="false" data-showcase-tab data-img-src="assets/images/admin-mods.png" data-img-alt="Panel Admin — ajout et suppression de mods client et serveur">Mods</button>
-            <button type="button" class="app-tab" role="tab" aria-selected="false" data-showcase-tab data-img-src="assets/images/admin-sauvegardes.png" data-img-alt="Panel Admin — sauvegardes versionnées et rollback en un clic">Sauvegardes</button>
-            <button type="button" class="app-tab" role="tab" aria-selected="false" data-showcase-tab data-img-src="assets/images/admin-config.png" data-img-alt="Panel Admin — éditeur server.properties intégré">Config</button>
-            <button type="button" class="app-tab" role="tab" aria-selected="false" data-showcase-tab data-img-src="assets/images/admin-securite.png" data-img-alt="Panel Admin — mot de passe, export .kore, maintenance et relais SSH">Sécurité</button>
-            <button type="button" class="app-tab" role="tab" aria-selected="false" data-showcase-tab data-img-src="assets/images/admin-console.png" data-img-alt="Panel Admin — console temps réel et espace disque VM">Console</button>
-          </div>
-        </div>
-
-        <div class="showcase-frame">
-          <button type="button" class="showcase-btn" id="showcase-trigger" data-lightbox aria-label="Accueil — sélection du modpack, statut session et lancement">
-            <img id="showcase-img" src="assets/images/accueil-launcher.png" alt="Accueil — sélection du modpack, statut session et lancement">
-          </button>
-          <p class="showcase-caption" id="showcase-caption">Accueil — sélection du modpack, statut session et lancement</p>
-        </div>
-      </div>
-    </section>
-
-    <hr class="x-divider">
-
-    <!-- ARCHITECTURE PIPELINE + 3 CARDS + OPEN SOURCE -->
+    <!-- ARCHITECTURE PIPELINE + MINIMAL SPECS + OPEN SOURCE -->
     <section class="x-section reveal" id="architecture">
       <div class="wrap">
         <div class="x-head">
           <span class="x-eyebrow">Architecture</span>
           <h2 class="x-title">La synchro, <span class="grad">sans friction.</span></h2>
-          <p class="x-sub">Seul le premier transfert est long. Les suivants ne transfèrent que les fichiers modifiés grâce aux empreintes locales et aux liens physiques SFTP.</p>
+          <p class="x-sub">Seul le premier transfert est long. Les suivants n’envoient que les fichiers modifiés grâce aux empreintes locales et aux liens physiques SFTP.</p>
         </div>
 
         <div class="pipeline-panel">
@@ -171,8 +136,8 @@
               <div class="pipeline-node">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
               </div>
-              <h4>Hôte PC</h4>
-              <p>Lance le serveur Minecraft local avec votre CPU et RAM.</p>
+              <h4>N’importe quel PC</h4>
+              <p>L’ami disponible héberge le jeu avec son CPU et sa RAM.</p>
             </div>
             <div class="pipeline-step">
               <div class="pipeline-node">
@@ -192,8 +157,8 @@
               <div class="pipeline-node">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
               </div>
-              <h4>Oracle Always Free</h4>
-              <p>Conteneur Docker léger (~10 Mo RAM) gratuit à vie.</p>
+              <h4>Mini stockage</h4>
+              <p>Raspberry Pi, petit VPS ou VM Oracle gratuite (~10 Mo RAM).</p>
             </div>
           </div>
         </div>
@@ -212,7 +177,37 @@
           <div class="mini-card">
             <span class="mini-card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg></span>
             <h3>Zéro WinSCP, zéro terminal</h3>
-            <p>Mods, <code>server.properties</code>, mises à jour du launcher, espace disque VM et console temps réel intégrés.</p>
+            <p>Mods, <code>server.properties</code>, mises à jour du launcher, espace disque et console temps réel intégrés.</p>
+          </div>
+        </div>
+
+        <!-- Minimal Hardware Specs -->
+        <div class="specs-panel">
+          <div class="specs-head">
+            <h3>Une machine minuscule suffit</h3>
+            <p>Le stockage ne fait tourner aucun calcul Minecraft : un vieux <strong>Raspberry Pi</strong> ou un <strong>VPS premier prix</strong> héberge le conteneur Docker sans effort.</p>
+          </div>
+          <div class="specs-grid">
+            <div class="spec-item">
+              <span class="spec-label">Processeur</span>
+              <span class="spec-val">1 vCPU</span>
+              <p class="spec-desc">ARM64 ou x86_64. Sert uniquement au SFTP et au relais SSH.</p>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">Mémoire RAM</span>
+              <span class="spec-val accent">~10 Mo</span>
+              <p class="spec-desc">Conso du conteneur (256–512 Mo sur la machine suffisent largement).</p>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">Stockage</span>
+              <span class="spec-val">10 – 150 Go</span>
+              <p class="spec-desc">Selon vos mondes. Aucun doublon grâce aux hardlinks SFTP.</p>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">Compatible</span>
+              <span class="spec-val">Pi · VPS · Oracle</span>
+              <p class="spec-desc">Raspberry Pi, vieux mini-PC, petit VPS ou Oracle Always Free (0 €).</p>
+            </div>
           </div>
         </div>
 
@@ -235,34 +230,135 @@
 
     <hr class="x-divider">
 
-    <!-- ROLE START -->
+    <!-- AIRY ALTERNATING SHOWCASE -->
+    <section class="x-section reveal" id="apercu">
+      <div class="wrap">
+        <div class="x-head">
+          <span class="x-eyebrow">Interface</span>
+          <h2 class="x-title">Tout dans <span class="grad">le launcher.</span></h2>
+          <p class="x-sub">Chaque capture s’agrandit au clic. Du lancement client à l’administration complète, tout est clair et centralisé.</p>
+        </div>
+
+        <div class="showcase-rows">
+          <div class="showcase-row">
+            <div class="showcase-row-copy">
+              <span class="showcase-kicker">Joueurs</span>
+              <h3>Rejoindre en un clic</h3>
+              <p>Choisissez votre modpack, voyez tout de suite si une session est en cours et lancez Minecraft : mods, version et modloader (Forge ou NeoForge) sont synchronisés automatiquement.</p>
+            </div>
+            <div class="showcase-row-media">
+              <button type="button" class="showcase-btn" data-lightbox aria-label="Accueil — sélection du modpack, statut session et lancement">
+                <img src="assets/images/accueil-launcher.png" alt="Accueil — sélection du modpack, statut session et lancement">
+              </button>
+            </div>
+          </div>
+
+          <div class="showcase-row reverse">
+            <div class="showcase-row-copy">
+              <span class="showcase-kicker">Hébergement</span>
+              <h3>Héberger à tour de rôle</h3>
+              <p>Le créateur du monde est absent ? N’importe quel ami clique sur <strong>Héberger la session</strong>. Le serveur verrouille le modpack (<code>start.txt</code>), télécharge la sauvegarde, ouvre le tunnel réseau puis renvoie uniquement les fichiers modifiés à l’arrêt.</p>
+            </div>
+            <div class="showcase-row-media">
+              <button type="button" class="showcase-btn" data-lightbox aria-label="Serveur hôte — verrouillage, lancement local et sauvegarde différentielle">
+                <img src="assets/images/hebergement-serveur.png" alt="Serveur hôte — verrouillage, lancement local et sauvegarde différentielle">
+              </button>
+            </div>
+          </div>
+
+          <div class="showcase-row">
+            <div class="showcase-row-copy">
+              <span class="showcase-kicker">Panel Admin</span>
+              <h3>Gérer les mods sans WinSCP</h3>
+              <p>Ajoutez ou supprimez des fichiers <code>.jar</code> côté client et côté serveur directement dans l’interface. Les empreintes de synchronisation se mettent à jour toutes seules.</p>
+            </div>
+            <div class="showcase-row-media">
+              <button type="button" class="showcase-btn" data-lightbox aria-label="Panel Admin — ajout et suppression de mods client et serveur">
+                <img src="assets/images/admin-mods.png" alt="Panel Admin — ajout et suppression de mods client et serveur">
+              </button>
+            </div>
+          </div>
+
+          <div class="showcase-row reverse">
+            <div class="showcase-row-copy">
+              <span class="showcase-kicker">Suivi en direct</span>
+              <h3>Console temps réel &amp; espace disque</h3>
+              <p>Suivez les logs du serveur même lorsque c’est un ami qui héberge, envoyez des commandes à distance et gardez un œil sur l’espace disque restant sur votre stockage.</p>
+            </div>
+            <div class="showcase-row-media">
+              <button type="button" class="showcase-btn" data-lightbox aria-label="Panel Admin — console temps réel et espace disque du stockage">
+                <img src="assets/images/admin-console.png" alt="Panel Admin — console temps réel et espace disque du stockage">
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="showcase-extra-head">
+          <h3>Autres onglets du Panel Administrateur</h3>
+          <span>Cliquez sur une image pour l’agrandir</span>
+        </div>
+        <div class="showcase-extra-grid">
+          <figure class="showcase-mini">
+            <button type="button" data-lightbox aria-label="Sauvegardes versionnées et rollback en un clic">
+              <img src="assets/images/admin-sauvegardes.png" alt="Sauvegardes versionnées et rollback en un clic">
+            </button>
+            <figcaption>
+              <strong>Sauvegardes</strong>
+              <span>Historique versionné, import et rollback en un clic.</span>
+            </figcaption>
+          </figure>
+          <figure class="showcase-mini">
+            <button type="button" data-lightbox aria-label="Éditeur server.properties intégré">
+              <img src="assets/images/admin-config.png" alt="Éditeur server.properties intégré">
+            </button>
+            <figcaption>
+              <strong>Config serveur</strong>
+              <span>Réglages rapides ou fichier brut <code>server.properties</code>.</span>
+            </figcaption>
+          </figure>
+          <figure class="showcase-mini">
+            <button type="button" data-lightbox aria-label="Sécurité — mot de passe, export .kore, maintenance et relais SSH">
+              <img src="assets/images/admin-securite.png" alt="Sécurité — mot de passe, export .kore, maintenance et relais SSH">
+            </button>
+            <figcaption>
+              <strong>Sécurité</strong>
+              <span>Export <code>.kore</code>, mot de passe admin et relais SSH.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <hr class="x-divider">
+
+    <!-- ROLE START — CLEAR & REASSURING -->
     <section class="x-section reveal">
       <div class="wrap">
         <div class="x-head">
-          <span class="x-eyebrow">Démarrer</span>
-          <h2 class="x-title">Par où commencer ?</h2>
-          <p class="x-sub">Choisissez le guide adapté à votre rôle dans le groupe.</p>
+          <span class="x-eyebrow">Comment s’organiser</span>
+          <h2 class="x-title">Un seul admin suffit <span class="grad">pour tout le groupe.</span></h2>
+          <p class="x-sub">Pas besoin d’être développeur ou expert Linux : une seule personne suit le guide pas à pas avec captures d’écran, une fois pour toutes. Tous les autres se contentent de jouer.</p>
         </div>
 
         <div class="roles-grid">
           <div class="role-panel">
-            <span class="role-kicker">Joueurs &amp; hôtes</span>
-            <h3>Rejoindre ou héberger une partie</h3>
-            <p>Installez Java 21, KORE Launcher, importez votre fichier <code>.kore</code> et jouez en quelques minutes.</p>
+            <span class="role-kicker">Tous les autres joueurs</span>
+            <h3>Joueurs &amp; hôtes</h3>
+            <p>Rien à installer côté serveur ni aucune commande à taper. Vous importez le fichier <code>.kore</code> reçu de l’admin, vous jouez — et vous pouvez héberger la session quand vous voulez.</p>
             <ul class="role-links">
               <li><a href="download.html"><span>Télécharger (Launcher &amp; Java 21)</span><span class="meta">Windows x64</span></a></li>
-              <li><a href="docs/installation-utilisateur.html"><span>Guide d’installation joueur</span><span class="meta">Pas à pas</span></a></li>
+              <li><a href="docs/installation-utilisateur.html"><span>Guide d’installation joueur</span><span class="meta">Simple &amp; rapide</span></a></li>
               <li><a href="docs/troubleshooting.html"><span>Dépannage rapide</span><span class="meta">Java, SSH, crash</span></a></li>
             </ul>
           </div>
           <div class="role-panel role-admin">
-            <span class="role-kicker">Administrateur</span>
-            <h3>Déployer le stockage et gérer les modpacks</h3>
-            <p>Déployez Docker sur Oracle Cloud Always Free (0 €/mois) puis pilotez tout depuis le panel intégré.</p>
+            <span class="role-kicker">1 personne dans le groupe (sans expérience requise)</span>
+            <h3>L’administrateur</h3>
+            <p>Son rôle est très simple et guidé clic par clic : installer une seule fois le stockage, partager le fichier <code>.kore</code> aux amis, ajouter les mods depuis le launcher et débloquer une session ou restaurer une sauvegarde en un clic si besoin.</p>
             <ul class="role-links">
-              <li><a href="docs/installation-administrateur.html"><span>Oracle Cloud Always Free + Docker</span><span class="meta">16 captures</span></a></li>
-              <li><a href="docs/panel-administrateur.html"><span>Panel Administrateur</span><span class="meta">7 onglets</span></a></li>
-              <li><a href="docs/arborescence-stockage.html"><span>Architecture /serveur</span><span class="meta">Fichiers &amp; volumes</span></a></li>
+              <li><a href="docs/installation-administrateur.html"><span>Guide d’installation admin (0 €/mois)</span><span class="meta">16 captures</span></a></li>
+              <li><a href="docs/panel-administrateur.html"><span>Découvrir le Panel Administrateur</span><span class="meta">Sans terminal</span></a></li>
+              <li><a href="docs/arborescence-stockage.html"><span>Architecture /serveur</span><span class="meta">Pour les curieux</span></a></li>
             </ul>
           </div>
         </div>
@@ -278,9 +374,9 @@
             <span class="brand-mark" aria-hidden="true"><span class="brand-k">K</span></span>
             <span class="brand-label">KORE.</span>
           </a>
-          <p class="footer-sig">Votre PC, le serveur.</p>
-          <div class="footer-tag">Host Anywhere · 0 €/mois · Open source</div>
-          <p class="footer-desc">Un launcher Minecraft moddé pensé pour jouer entre amis, sans location de serveur 24/7 ni configuration complexe.</p>
+          <p class="footer-sig">Votre monde, sans hôte fixe.</p>
+          <div class="footer-tag">Host Anywhere · Raspberry Pi / VPS / Oracle · Open source</div>
+          <p class="footer-desc">Un launcher Minecraft moddé pensé pour jouer entre amis, sans location de serveur 24/7 ni hôte obligé de rester en ligne.</p>
         </div>
         <div class="footer-cols">
           <div class="footer-col">
