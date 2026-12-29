@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>KORE Launcher — Your PC, the server.</title>
-  <meta name="description" content="Open-source Host Anywhere modded Minecraft launcher: take turns hosting on your PC while syncing mods and saves differentially over free Oracle Cloud Always Free storage.">
+  <title>KORE Launcher — Your world, anyone can host.</title>
+  <meta name="description" content="Open-source Host Anywhere modded Minecraft launcher: unlike Essential, any friend can take turns hosting thanks to a tiny shared storage container (Raspberry Pi, cheap VPS, or free Oracle Always Free).">
   <link rel="icon" href="../favicon.ico">
   <link rel="stylesheet" href="../assets/styles.css">
 </head>
@@ -53,24 +53,21 @@
           <div class="hero-x-copy">
             <div class="pill-row">
               <span class="mono-pill indigo">Host Anywhere</span>
-              <span class="mono-pill">€0/month</span>
+              <span class="mono-pill">Raspberry Pi · VPS · Oracle</span>
               <span class="mono-pill accent">100% open source</span>
             </div>
-            <h1 class="hx-title">Your PC,<span class="grad">the server.</span></h1>
+            <h1 class="hx-title">Your world,<span class="grad">anyone can host.</span></h1>
             <p class="hx-lead">
-              Play modded Minecraft with friends <strong>without renting a 24/7 server</strong>. Take turns hosting on your own PC while mods, versions, and saves sync differentially over a free <strong>Oracle Cloud Always Free</strong> VM.
+              Unlike mods such as <strong>Essential</strong> where the world owner must always stay online, here <strong>any friend can launch and host the session in turns</strong>. Your world and mods sync automatically over tiny shared storage.
             </p>
             <div class="hx-actions">
-              <a class="btn btn-primary btn-lg" href="download.html">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                Download
-              </a>
-              <a class="btn btn-ghost btn-lg" href="docs/admin-installation.html">Set up the server (€0)</a>
+              <a class="btn btn-primary btn-lg" href="#architecture">How it works</a>
+              <a class="btn btn-ghost btn-lg" href="#overview">Try live demo</a>
             </div>
             <div class="hx-meta">
-              <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Windows 10/11</span>
-              <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>SFTP Ed25519</span>
-              <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Zero WinSCP</span>
+              <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>No locked host</span>
+              <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>~10 MB RAM on storage</span>
+              <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Zero 24/7 server rental</span>
             </div>
           </div>
 
@@ -109,7 +106,7 @@
           </div>
         </div>
       </div>
-      <a class="hero-scroll-cue" href="#overview">
+      <a class="hero-scroll-cue" href="#architecture">
         <span>Scroll</span>
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
       </a>
@@ -117,39 +114,7 @@
 
     <hr class="x-divider">
 
-    <!-- TABBED APP SHOWCASE -->
-    <section class="x-section reveal" id="overview">
-      <div class="wrap">
-        <div class="x-head">
-          <span class="x-eyebrow">Interface</span>
-          <h2 class="x-title">Everything in <span class="grad">one launcher.</span></h2>
-          <p class="x-sub">From one-click client launching to the full admin panel, every task runs without a terminal or WinSCP.</p>
-        </div>
-
-        <div class="app-tabs-wrap">
-          <div class="app-tabs" role="tablist" aria-label="KORE Launcher screens">
-            <button type="button" class="app-tab" role="tab" aria-selected="true" data-showcase-tab data-img-src="../assets/images/accueil-launcher.png" data-img-alt="Home — modpack selector, session status, and play button">Home</button>
-            <button type="button" class="app-tab" role="tab" aria-selected="false" data-showcase-tab data-img-src="../assets/images/hebergement-serveur.png" data-img-alt="Host tab — lock, local server start, and differential save sync">Host</button>
-            <button type="button" class="app-tab" role="tab" aria-selected="false" data-showcase-tab data-img-src="../assets/images/admin-mods.png" data-img-alt="Admin Panel — add and remove client and server mods">Mods</button>
-            <button type="button" class="app-tab" role="tab" aria-selected="false" data-showcase-tab data-img-src="../assets/images/admin-sauvegardes.png" data-img-alt="Admin Panel — versioned saves and one-click rollback">Saves</button>
-            <button type="button" class="app-tab" role="tab" aria-selected="false" data-showcase-tab data-img-src="../assets/images/admin-config.png" data-img-alt="Admin Panel — built-in server.properties editor">Config</button>
-            <button type="button" class="app-tab" role="tab" aria-selected="false" data-showcase-tab data-img-src="../assets/images/admin-securite.png" data-img-alt="Admin Panel — password, .kore export, maintenance, and SSH relay">Security</button>
-            <button type="button" class="app-tab" role="tab" aria-selected="false" data-showcase-tab data-img-src="../assets/images/admin-console.png" data-img-alt="Admin Panel — live console and VM disk space">Console</button>
-          </div>
-        </div>
-
-        <div class="showcase-frame">
-          <button type="button" class="showcase-btn" id="showcase-trigger" data-lightbox aria-label="Home — modpack selector, session status, and play button">
-            <img id="showcase-img" src="../assets/images/accueil-launcher.png" alt="Home — modpack selector, session status, and play button">
-          </button>
-          <p class="showcase-caption" id="showcase-caption">Home — modpack selector, session status, and play button</p>
-        </div>
-      </div>
-    </section>
-
-    <hr class="x-divider">
-
-    <!-- ARCHITECTURE PIPELINE + 3 CARDS + OPEN SOURCE -->
+    <!-- ARCHITECTURE PIPELINE + MINIMAL SPECS + OPEN SOURCE -->
     <section class="x-section reveal" id="architecture">
       <div class="wrap">
         <div class="x-head">
@@ -171,8 +136,8 @@
               <div class="pipeline-node">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
               </div>
-              <h4>PC Host</h4>
-              <p>Runs the Minecraft server locally with your CPU and RAM.</p>
+              <h4>Any PC</h4>
+              <p>Whoever is free hosts the game with their own CPU and RAM.</p>
             </div>
             <div class="pipeline-step">
               <div class="pipeline-node">
@@ -192,8 +157,8 @@
               <div class="pipeline-node">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
               </div>
-              <h4>Oracle Always Free</h4>
-              <p>Lightweight Docker container (~10 MB RAM) free for life.</p>
+              <h4>Tiny storage</h4>
+              <p>Raspberry Pi, cheap VPS, or free Oracle VM (~10 MB RAM).</p>
             </div>
           </div>
         </div>
@@ -212,7 +177,37 @@
           <div class="mini-card">
             <span class="mini-card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg></span>
             <h3>Zero WinSCP, zero terminal</h3>
-            <p>Mods, <code>server.properties</code>, launcher updates, VM disk space, and live console built right in.</p>
+            <p>Mods, <code>server.properties</code>, launcher updates, disk space, and live console built right in.</p>
+          </div>
+        </div>
+
+        <!-- Minimal Hardware Specs -->
+        <div class="specs-panel">
+          <div class="specs-head">
+            <h3>A tiny machine is all you need</h3>
+            <p>The storage host never runs Minecraft itself: an old <strong>Raspberry Pi</strong> or an entry-level <strong>VPS</strong> runs the Docker container effortlessly.</p>
+          </div>
+          <div class="specs-grid">
+            <div class="spec-item">
+              <span class="spec-label">Processor</span>
+              <span class="spec-val">1 vCPU</span>
+              <p class="spec-desc">ARM64 or x86_64. Handles SFTP sync and the SSH relay only.</p>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">Memory (RAM)</span>
+              <span class="spec-val accent">~10 MB</span>
+              <p class="spec-desc">Container footprint (256–512 MB system RAM is plenty).</p>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">Storage</span>
+              <span class="spec-val">10 – 150 GB</span>
+              <p class="spec-desc">Depends on your worlds. Zero duplication thanks to SFTP hardlinks.</p>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">Compatible</span>
+              <span class="spec-val">Pi · VPS · Oracle</span>
+              <p class="spec-desc">Raspberry Pi, spare mini-PC, cheap VPS, or Oracle Always Free (€0).</p>
+            </div>
           </div>
         </div>
 
@@ -235,34 +230,64 @@
 
     <hr class="x-divider">
 
-    <!-- ROLE START -->
-    <section class="x-section reveal">
+    <!-- LIVE INTERACTIVE LAUNCHER DEMO -->
+    <section class="x-section reveal" id="overview">
       <div class="wrap">
         <div class="x-head">
-          <span class="x-eyebrow">Get started</span>
-          <h2 class="x-title">Where to start?</h2>
-          <p class="x-sub">Pick the guide matching your role in the group.</p>
+          <span class="x-eyebrow">Interface</span>
+          <h2 class="x-title">Try the launcher <span class="grad">right here.</span></h2>
+          <p class="x-sub">Explore a real interactive replica of the Electron interface: pick a modpack, simulate hosting a session, or unlock the Admin Panel with a mock account.</p>
+        </div>
+
+        <div class="demo-shell">
+          <div class="demo-toolbar">
+            <div class="demo-toolbar-left">
+              <div class="demo-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <span class="demo-badge">Interactive demo</span>
+            </div>
+            <div class="demo-pills" role="group" aria-label="Demo views">
+              <button type="button" class="demo-pill active" data-demo-jump="play">Play</button>
+              <button type="button" class="demo-pill" data-demo-jump="host">Host</button>
+              <button type="button" class="demo-pill" data-demo-jump="admin">Admin Panel</button>
+              <button type="button" class="demo-pill" data-demo-jump="settings">Settings</button>
+            </div>
+          </div>
+          <iframe id="kore-demo-iframe" class="demo-iframe" src="../demo/launcher.html?lang=en" title="Interactive KORE Launcher demo"></iframe>
+        </div>
+        <p class="demo-hint">Mock account: <code>Alex</code> · Admin password: <code>admin</code> · 100% local simulation · <a href="../demo/launcher.html?lang=en" target="_blank" rel="noopener noreferrer">Open fullscreen</a></p>
+      </div>
+    </section>
+
+    <hr class="x-divider">
+
+    <!-- ROLE START — CLEAR & REASSURING -->
+    <section class="x-section reveal" id="start">
+      <div class="wrap">
+        <div class="x-head">
+          <span class="x-eyebrow">How it works for groups</span>
+          <h2 class="x-title">One admin is enough <span class="grad">for everyone.</span></h2>
+          <p class="x-sub">You don’t need to be a developer or Linux expert: one person follows the setup guide once and for all. Everyone else just plays.</p>
         </div>
 
         <div class="roles-grid">
           <div class="role-panel">
-            <span class="role-kicker">Players &amp; hosts</span>
-            <h3>Join or host a session</h3>
-            <p>Install Java 21, KORE Launcher, import your <code>.kore</code> file, and start playing in minutes.</p>
+            <span class="role-kicker">All other players</span>
+            <h3>Players &amp; hosts</h3>
+            <p>Nothing to configure on the server and zero commands to run. Import the <code>.kore</code> file your admin sends, play — and host a session whenever you like.</p>
             <ul class="role-links">
-              <li><a href="download.html"><span>Download (Launcher &amp; Java 21)</span><span class="meta">Windows x64</span></a></li>
-              <li><a href="docs/user-installation.html"><span>Player Installation Guide</span><span class="meta">Step by step</span></a></li>
-              <li><a href="docs/troubleshooting.html"><span>Quick Troubleshooting</span><span class="meta">Java, SSH, crashes</span></a></li>
+              <li><a href="download.html"><span>Download (Launcher &amp; Java 21)</span><span aria-hidden="true">→</span></a></li>
+              <li><a href="docs/user-installation.html"><span>Player Installation Guide</span><span aria-hidden="true">→</span></a></li>
+              <li><a href="docs/troubleshooting.html"><span>Quick Troubleshooting</span><span aria-hidden="true">→</span></a></li>
             </ul>
           </div>
           <div class="role-panel role-admin">
-            <span class="role-kicker">Administrator</span>
-            <h3>Deploy storage and manage modpacks</h3>
-            <p>Run Docker on Oracle Cloud Always Free (€0/month), then manage everything from the built-in panel.</p>
+            <span class="role-kicker">1 person in the group (no experience required)</span>
+            <h3>The administrator</h3>
+            <p>Their job is simple and click-by-click: set up the storage once, share the <code>.kore</code> file with friends, add mods inside the launcher, and unlock a session or roll back a save in one click if needed.</p>
             <ul class="role-links">
-              <li><a href="docs/admin-installation.html"><span>Oracle Cloud Always Free + Docker</span><span class="meta">16 screenshots</span></a></li>
-              <li><a href="docs/admin-panel.html"><span>Admin Panel</span><span class="meta">7 tabs</span></a></li>
-              <li><a href="docs/storage-structure.html"><span>Storage Structure</span><span class="meta">Files &amp; volumes</span></a></li>
+              <li><a href="docs/admin-installation.html"><span>Admin Installation Guide</span><span aria-hidden="true">→</span></a></li>
+              <li><a href="docs/admin-panel.html"><span>Explore the Admin Panel</span><span aria-hidden="true">→</span></a></li>
+              <li><a href="docs/storage-structure.html"><span>How storage is organized</span><span aria-hidden="true">→</span></a></li>
             </ul>
           </div>
         </div>
@@ -278,9 +303,9 @@
             <span class="brand-mark" aria-hidden="true"><span class="brand-k">K</span></span>
             <span class="brand-label">KORE.</span>
           </a>
-          <p class="footer-sig">Your PC, the server.</p>
-          <div class="footer-tag">Host Anywhere · €0/month · Open source</div>
-          <p class="footer-desc">A modded Minecraft launcher built for playing with friends without renting a 24/7 server or dealing with complex setup.</p>
+          <p class="footer-sig">Your world, anyone can host.</p>
+          <div class="footer-tag">Host Anywhere · Raspberry Pi / VPS / Oracle · Open source</div>
+          <p class="footer-desc">A modded Minecraft launcher built for playing with friends without renting a 24/7 server or keeping one host locked online.</p>
         </div>
         <div class="footer-cols">
           <div class="footer-col">
@@ -337,7 +362,7 @@
   </div>
 
   <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true">
-    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
     <img id="lightbox-img" src="" alt="">
     <div class="lightbox-caption" id="lightbox-caption"></div>
   </div>
