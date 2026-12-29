@@ -1,6 +1,9 @@
 #!/usr/bin/env node
 /**
  * KORE Launcher — Zero-dependency static site generator for GitHub Pages.
+ * Minimalist obsidian design inspired by h1ve.online with centered hero,
+ * interactive 3-step architecture graph + SSH relay firewall simulation,
+ * punchy micro-interactions, real KORE UI live demo, and GitHub Releases download page.
  * Reads Markdown sources from ./content/ and emits HTML into ./, ./docs/, ./en/, ./en/docs/,
  * plus ./assets/search-index.js.
  */
@@ -12,9 +15,9 @@ const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
 const REPO_URL = 'https://github.com/kaz-SH/KORE_launcher';
+const RELEASES_URL = `${REPO_URL}/releases/latest`;
+const JAVA21_URL = 'https://www.oracle.com/java/technologies/downloads/#java21';
 const COMPOSE_URL = `${REPO_URL}/blob/main/docker/docker-compose.yml`;
-const GOOGLE_FONTS =
-  'https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@900&display=swap';
 
 /* ==================== PAGE MANIFEST ==================== */
 
@@ -28,7 +31,7 @@ const DOC_PAGES = [
     altOut: 'en/docs/index.html',
     navTitle: 'Sommaire du wiki',
     pageTitle: 'Wiki — KORE Launcher',
-    description: 'Sommaire complet de la documentation KORE Launcher (installation, hébergement Oracle Cloud, panel admin, dépannage).'
+    description: 'Sommaire complet de la documentation KORE Launcher (installation, hébergement gratuit Oracle ou serveur perso, panel admin, dépannage).'
   },
   {
     lang: 'fr',
@@ -46,9 +49,9 @@ const DOC_PAGES = [
     src: 'content/installation-administrateur.md',
     out: 'docs/installation-administrateur.html',
     altOut: 'en/docs/admin-installation.html',
-    navTitle: 'Oracle Cloud + Docker',
+    navTitle: 'Guide admin',
     pageTitle: 'Installation Administrateur — KORE Launcher',
-    description: 'Déployer gratuitement (0 €/mois) le serveur de stockage KORE sur Oracle Cloud Always Free avec Docker.'
+    description: 'Déployer gratuitement (0 €/mois) le serveur de stockage KORE sur Oracle Cloud Always Free ou sur votre propre serveur avec Docker.'
   },
   {
     lang: 'fr',
@@ -58,7 +61,7 @@ const DOC_PAGES = [
     altOut: 'en/docs/admin-panel.html',
     navTitle: 'Panel Administrateur',
     pageTitle: 'Panel Administrateur — KORE Launcher',
-    description: 'Gérer mods, sauvegardes, server.properties, modpacks, sécurité (.kore), mises à jour, console et stockage VM.'
+    description: 'Gérer mods, sauvegardes, server.properties, modpacks, sécurité (.kore), mises à jour, console et stockage.'
   },
   {
     lang: 'fr',
@@ -66,7 +69,7 @@ const DOC_PAGES = [
     src: 'content/arborescence-stockage.md',
     out: 'docs/arborescence-stockage.html',
     altOut: 'en/docs/storage-structure.html',
-    navTitle: 'Arborescence /serveur',
+    navTitle: 'Organisation du stockage',
     pageTitle: 'Architecture & Arborescence — KORE Launcher',
     description: 'Organisation exacte du stockage distant /serveur, rôle de chaque fichier et volumes Docker.'
   },
@@ -89,7 +92,7 @@ const DOC_PAGES = [
     altOut: 'docs/index.html',
     navTitle: 'Wiki Overview',
     pageTitle: 'Wiki — KORE Launcher',
-    description: 'Complete KORE Launcher documentation overview (setup, Oracle Cloud hosting, admin panel, troubleshooting).'
+    description: 'Complete KORE Launcher documentation overview (setup, free Oracle or home hosting, admin panel, troubleshooting).'
   },
   {
     lang: 'en',
@@ -107,9 +110,9 @@ const DOC_PAGES = [
     src: 'content/en/admin-installation.md',
     out: 'en/docs/admin-installation.html',
     altOut: 'docs/installation-administrateur.html',
-    navTitle: 'Oracle Cloud + Docker',
+    navTitle: 'Admin Guide',
     pageTitle: 'Administrator Installation Guide — KORE Launcher',
-    description: 'Deploy a free (€0/month) KORE storage server on Oracle Cloud Always Free with Docker.'
+    description: 'Deploy a free (€0/month) KORE storage server on Oracle Cloud Always Free or your own machine with Docker.'
   },
   {
     lang: 'en',
@@ -119,7 +122,7 @@ const DOC_PAGES = [
     altOut: 'docs/panel-administrateur.html',
     navTitle: 'Admin Panel',
     pageTitle: 'Admin Panel — KORE Launcher',
-    description: 'Manage mods, saves, server.properties, modpacks, security (.kore), updates, live console, and VM disk space.'
+    description: 'Manage mods, saves, server.properties, modpacks, security (.kore), updates, live console, and storage disk space.'
   },
   {
     lang: 'en',
@@ -129,7 +132,7 @@ const DOC_PAGES = [
     altOut: 'docs/arborescence-stockage.html',
     navTitle: 'Storage Structure',
     pageTitle: 'Storage Structure — KORE Launcher',
-    description: 'Exact /serveur remote directory layout, file roles, SFTP hardlinks, and Docker volumes.'
+    description: 'Exact /serveur remote directory layout, file roles, and Docker volumes.'
   },
   {
     lang: 'en',
@@ -164,8 +167,9 @@ const UI = {
     home: 'Accueil',
     docs: 'Documentation',
     player: 'Guide joueur',
-    admin: 'Installation admin',
+    admin: 'Guide admin',
     trouble: 'Dépannage',
+    download: 'Télécharger',
     search: 'Rechercher',
     searchPlaceholder: 'Rechercher dans la documentation…',
     navHint: 'Entrée pour ouvrir · Échap pour fermer',
@@ -175,15 +179,16 @@ const UI = {
     copy: 'Copier',
     close: 'Fermer',
     openMenu: 'Ouvrir la navigation',
-    githubTitle: 'Dépôt GitHub KORE Launcher',
+    githubTitle: 'Code source sur GitHub',
     codeLabel: 'code'
   },
   en: {
     home: 'Home',
     docs: 'Documentation',
     player: 'Player Guide',
-    admin: 'Admin Setup',
+    admin: 'Admin Guide',
     trouble: 'Troubleshooting',
+    download: 'Download',
     search: 'Search',
     searchPlaceholder: 'Search documentation…',
     navHint: 'Enter to open · Esc to close',
@@ -193,10 +198,35 @@ const UI = {
     copy: 'Copy',
     close: 'Close',
     openMenu: 'Open navigation',
-    githubTitle: 'KORE Launcher GitHub repository',
+    githubTitle: 'Source code on GitHub',
     codeLabel: 'code'
   }
 };
+
+/* ==================== SVG ICONS ==================== */
+
+const SEARCH_ICON =
+  '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>';
+const DOWNLOAD_ICON_SM =
+  '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>';
+const DOWNLOAD_ICON =
+  '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>';
+const GITHUB_ICON =
+  '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.36.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.79-.01 3.17 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>';
+const MENU_ICON =
+  '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>';
+const CLOSE_ICON =
+  '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>';
+const COPY_ICON =
+  '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>';
+const CHECK_ICON =
+  '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
+const CODE_ICON =
+  '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>';
+const EXTERNAL_ICON =
+  '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>';
+const SHIELD_ICON =
+  '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="9" y1="9" x2="15" y2="15"/><line x1="15" y1="9" x2="9" y2="15"/></svg>';
 
 /* ==================== HELPERS ==================== */
 
@@ -252,7 +282,6 @@ function resolveDocLink(page, rawHref) {
     return { href: rel + normalizedHash, external: false };
   }
 
-  // Links pointing to repository README.md / README.en.md
   if (filePart.endsWith('README.en.md')) {
     const rel = path.posix.relative(path.posix.dirname(page.out), 'en/index.html');
     return { href: rel + normalizedHash, external: false };
@@ -263,13 +292,12 @@ function resolveDocLink(page, rawHref) {
     return { href: rel + normalizedHash, external: false };
   }
 
-  return { href: href, external: false };
+  return { href, external: false };
 }
 
 function resolveImageSrc(page, rawSrc) {
   const src = rawSrc.trim();
   if (/^https?:\/\//i.test(src)) return src;
-  // Map ./images/... or ../images/... -> assets/images/...
   const idx = src.indexOf('images/');
   if (idx !== -1) {
     return relPrefix(page.out) + 'assets/' + src.slice(idx);
@@ -286,6 +314,15 @@ function badgeFromShields(alt, url) {
   return `<span class="${cls}">${escapeHtml(rawLabel)}</span>`;
 }
 
+function renderInlineFormattingOnly(str) {
+  let s = escapeHtml(str);
+  s = s.replace(/\*\*\*([^*]+)\*\*\*/g, '<strong><em>$1</em></strong>');
+  s = s.replace(/\*\*([^*]+(?:\*(?!\*)[^*]*)*)\*\*/g, '<strong>$1</strong>');
+  s = s.replace(/(^|[^*\w])\*([^*\n]+)\*(?!\*)/g, '$1<em>$2</em>');
+  s = s.replace(/(^|[^*\w])_([^_\n]+)_(?!\w)/g, '$1<em>$2</em>');
+  return s;
+}
+
 function renderInline(text, page) {
   const placeholders = [];
   const stash = (html) => {
@@ -295,11 +332,7 @@ function renderInline(text, page) {
   };
 
   let s = String(text);
-
-  // 1. Inline code spans
   s = s.replace(/`([^`]+)`/g, (_, code) => stash(`<code>${escapeHtml(code)}</code>`));
-
-  // 2. Images (convert shields.io badges to native pills)
   s = s.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, (_, alt, url) => {
     const badge = badgeFromShields(alt, url);
     if (badge) return stash(badge);
@@ -310,32 +343,14 @@ function renderInline(text, page) {
       `</button>`
     );
   });
-
-  // 3. Links (allow inline code placeholders inside link text)
   s = s.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, label, rawHref) => {
     const { href, external } = resolveDocLink(page, rawHref);
     const renderedLabel = renderInlineFormattingOnly(label);
     const attrs = external ? ' target="_blank" rel="noopener noreferrer"' : '';
     return stash(`<a href="${escapeHtml(href)}"${attrs}>${renderedLabel}</a>`);
   });
-
-  // 4. Escape remaining HTML & apply bold/italic
   s = renderInlineFormattingOnly(s);
-
-  // 5. Restore placeholders
   return s.replace(/\u0000(\d+)\u0000/g, (_, idx) => placeholders[Number(idx)]);
-}
-
-function renderInlineFormattingOnly(str) {
-  let s = escapeHtml(str);
-  // Bold + italic
-  s = s.replace(/\*\*\*([^*]+)\*\*\*/g, '<strong><em>$1</em></strong>');
-  // Bold
-  s = s.replace(/\*\*([^*]+(?:\*(?!\*)[^*]*)*)\*\*/g, '<strong>$1</strong>');
-  // Italic (single asterisk or underscore word boundary)
-  s = s.replace(/(^|[^*\w])\*([^*\n]+)\*(?!\*)/g, '$1<em>$2</em>');
-  s = s.replace(/(^|[^\w])_([^_\n]+)_(?!\w)/g, '$1<em>$2</em>');
-  return s;
 }
 
 function countLeadingSpaces(line) {
@@ -406,8 +421,6 @@ function renderFigure(alt, rawSrc, page) {
 
 function parseMarkdown(raw, page) {
   const allLines = raw.replace(/\r\n/g, '\n').split('\n');
-
-  // Preprocess: strip wiki-only header switcher & footer back-links
   const cleanedLines = allLines.filter((line) => {
     const t = line.trim();
     if (/^←\s*(Retour|Back to)\b/i.test(t)) return false;
@@ -417,7 +430,6 @@ function parseMarkdown(raw, page) {
     return true;
   });
 
-  // Drop trailing standalone horizontal rule left behind after stripping footer link
   while (cleanedLines.length > 0 && !cleanedLines[cleanedLines.length - 1].trim()) cleanedLines.pop();
   if (cleanedLines.length > 0 && /^-{3,}\s*$/.test(cleanedLines[cleanedLines.length - 1].trim())) {
     cleanedLines.pop();
@@ -464,19 +476,9 @@ function parseMarkdown(raw, page) {
       const line = lines[i];
       const trimmed = line.trim();
 
-      if (!trimmed) {
-        i += 1;
-        continue;
-      }
+      if (!trimmed) { i += 1; continue; }
+      if (/^(-{3,}|\*{3,}|_{3,})\s*$/.test(trimmed)) { out.push('<hr>'); i += 1; continue; }
 
-      // Horizontal rule
-      if (/^(-{3,}|\*{3,}|_{3,})\s*$/.test(trimmed)) {
-        out.push('<hr>');
-        i += 1;
-        continue;
-      }
-
-      // Fenced code block
       const fenceMatch = line.match(/^\s*```(\S*)\s*$/);
       if (fenceMatch) {
         const lang = fenceMatch[1];
@@ -491,7 +493,6 @@ function parseMarkdown(raw, page) {
         continue;
       }
 
-      // Heading
       const hMatch = trimmed.match(/^(#{1,6})\s+(.+?)\s*$/);
       if (hMatch) {
         const level = Math.min(hMatch[1].length, 4);
@@ -509,7 +510,6 @@ function parseMarkdown(raw, page) {
         continue;
       }
 
-      // Blockquote / callout
       if (/^>\s?/.test(trimmed)) {
         const quoteLines = [];
         while (i < lines.length && /^\s*>\s?/.test(lines[i])) {
@@ -523,7 +523,6 @@ function parseMarkdown(raw, page) {
         continue;
       }
 
-      // GFM Table
       if (trimmed.includes('|') && i + 1 < lines.length && isTableSeparator(lines[i + 1])) {
         const headers = parseTableRow(line);
         i += 2;
@@ -535,9 +534,7 @@ function parseMarkdown(raw, page) {
         const thead = `<thead><tr>${headers.map((h) => `<th>${renderInline(h, page)}</th>`).join('')}</tr></thead>`;
         const tbody =
           '<tbody>' +
-          rows
-            .map((r) => `<tr>${headers.map((_, ci) => `<td>${renderInline(r[ci] || '', page)}</td>`).join('')}</tr>`)
-            .join('') +
+          rows.map((r) => `<tr>${headers.map((_, ci) => `<td>${renderInline(r[ci] || '', page)}</td>`).join('')}</tr>`).join('') +
           '</tbody>';
         const tblHtml = `<div class="table-wrap"><table>${thead}${tbody}</table></div>`;
         out.push(tblHtml);
@@ -545,7 +542,6 @@ function parseMarkdown(raw, page) {
         continue;
       }
 
-      // Lists (ordered / unordered) with full continuation support
       const listMatch = line.match(/^(\s*)(\d+\.|[*-])\s+(.*)$/);
       if (listMatch) {
         const baseIndent = countLeadingSpaces(listMatch[1]);
@@ -565,41 +561,28 @@ function parseMarkdown(raw, page) {
           while (i < lines.length) {
             const next = lines[i];
             if (!next.trim()) {
-              if (inFence) {
-                itemLines.push('');
-                i += 1;
-                continue;
-              }
-              // Peek ahead to next non-blank line
+              if (inFence) { itemLines.push(''); i += 1; continue; }
               let p = i + 1;
               while (p < lines.length && !lines[p].trim()) p += 1;
               if (p >= lines.length) break;
               const peekLine = lines[p];
               const peekIndent = countLeadingSpaces(peekLine);
-              // If next non-blank line is a sibling item at the same indent, advance to it so the list continues
-              if (peekIndent === baseIndent) {
-                const siblingMatch = peekLine.match(itemRe);
-                if (siblingMatch) {
-                  i = p;
-                  break;
-                }
+              if (peekIndent === baseIndent && peekLine.match(itemRe)) {
+                i = p;
+                break;
               }
-              // Stop if next non-blank line is a lower-indented or non-sibling block
               if (peekIndent <= baseIndent) break;
               itemLines.push('');
               i += 1;
               continue;
             }
-
             const nextIndent = countLeadingSpaces(next);
             if (!inFence && nextIndent <= baseIndent) break;
-
             if (/^\s*```/.test(next)) inFence = !inFence;
             itemLines.push(next);
             i += 1;
           }
 
-          // Dedent continuation lines relative to minimum non-blank indent
           const contLines = itemLines.slice(1);
           const nonBlankCont = contLines.filter((l) => l.trim().length > 0);
           let dedentedCont = contLines;
@@ -624,7 +607,6 @@ function parseMarkdown(raw, page) {
         continue;
       }
 
-      // Standalone image (non-badge)
       const imgMatch = trimmed.match(/^!\[([^\]]*)\]\(([^)]+)\)\s*$/);
       if (imgMatch && !imgMatch[2].includes('img.shields.io/badge/')) {
         out.push(renderFigure(imgMatch[1], imgMatch[2], page));
@@ -632,7 +614,6 @@ function parseMarkdown(raw, page) {
         continue;
       }
 
-      // Paragraph
       const pLines = [trimmed];
       i += 1;
       while (i < lines.length && lines[i].trim() && !isBlockStart(lines, i)) {
@@ -650,26 +631,12 @@ function parseMarkdown(raw, page) {
   const html = parseBlocks(cleanedLines).join('\n');
   const firstH1 = cleanedLines.find((l) => /^#\s+/.test(l.trim()));
   const h1Text = firstH1 ? stripTags(renderInline(firstH1.trim().replace(/^#\s+/, ''), page)) : page.navTitle;
-
   return { html, headings, sections, h1Text };
 }
 
-/* ==================== SVG ICONS ==================== */
-
-const SEARCH_ICON =
-  '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>';
-const GITHUB_ICON =
-  '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.36.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.79-.01 3.17 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>';
-const MENU_ICON =
-  '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>';
-const CLOSE_ICON =
-  '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>';
-const COPY_ICON =
-  '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>';
-
 /* ==================== SHARED CHROME ==================== */
 
-function renderShell({ lang, title, description, outFile, altOut, activeNav, showMenuBtn, bodyContent, is404 }) {
+function renderShell({ lang, title, description, outFile, altOut, activeNav, showMenuBtn, isDocs, bodyContent, is404 }) {
   const t = UI[lang];
   const prefix = is404 ? '/' : relPrefix(outFile);
   const homeUrl = lang === 'fr' ? `${prefix}index.html` : `${prefix}en/index.html`;
@@ -677,16 +644,14 @@ function renderShell({ lang, title, description, outFile, altOut, activeNav, sho
   const playerUrl = lang === 'fr' ? `${prefix}docs/installation-utilisateur.html` : `${prefix}en/docs/user-installation.html`;
   const adminUrl = lang === 'fr' ? `${prefix}docs/installation-administrateur.html` : `${prefix}en/docs/admin-installation.html`;
   const troubleUrl = lang === 'fr' ? `${prefix}docs/troubleshooting.html` : `${prefix}en/docs/troubleshooting.html`;
+  const downloadUrl = lang === 'fr' ? `${prefix}download.html` : `${prefix}en/download.html`;
 
   const altHref = is404
-    ? lang === 'fr'
-      ? '/en/index.html'
-      : '/index.html'
+    ? lang === 'fr' ? '/en/index.html' : '/index.html'
     : path.posix.relative(path.posix.dirname(outFile), altOut);
 
   const frHref = lang === 'fr' ? '#' : altHref;
   const enHref = lang === 'en' ? '#' : altHref;
-
   const navLink = (key, href, label) =>
     `<a href="${href}"${activeNav === key ? ' aria-current="page"' : ''}>${escapeHtml(label)}</a>`;
 
@@ -698,22 +663,19 @@ function renderShell({ lang, title, description, outFile, altOut, activeNav, sho
   <title>${escapeHtml(title)}</title>
   <meta name="description" content="${escapeHtml(description)}">
   <link rel="icon" href="${prefix}favicon.ico">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="${GOOGLE_FONTS}" rel="stylesheet">
   <link rel="stylesheet" href="${prefix}assets/styles.css">
 </head>
-<body data-base="${prefix}">
+<body data-base="${prefix}"${isDocs ? ' class="docs-body"' : ''}>
   <header class="topbar">
     <div class="topbar-inner">
       <div class="topbar-left">
         ${showMenuBtn ? `<button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-label="${escapeHtml(t.openMenu)}" aria-expanded="false" aria-controls="docs-sidebar">${MENU_ICON}</button>` : ''}
         <a class="brand" href="${homeUrl}">
           <span class="brand-mark" aria-hidden="true"><span class="brand-k">K</span></span>
-          <span class="brand-label">KORE<span class="brand-suffix"> Launcher</span></span>
+          <span class="brand-label">KORE<span class="brand-suffix">.</span></span>
         </a>
+        <span class="brand-pill">Open source</span>
         <nav class="top-nav" aria-label="Navigation principale">
-          ${navLink('home', homeUrl, t.home)}
           ${navLink('docs', docsIndex, t.docs)}
           ${navLink('player', playerUrl, t.player)}
           ${navLink('admin', adminUrl, t.admin)}
@@ -730,6 +692,10 @@ function renderShell({ lang, title, description, outFile, altOut, activeNav, sho
           <a href="${frHref}" class="${lang === 'fr' ? 'active' : ''}" hreflang="fr">FR</a>
           <a href="${enHref}" class="${lang === 'en' ? 'active' : ''}" hreflang="en">EN</a>
         </div>
+        <a class="nav-cta" href="${downloadUrl}"${activeNav === 'download' ? ' aria-current="page"' : ''} aria-label="${escapeHtml(t.download)}">
+          ${DOWNLOAD_ICON_SM}
+          <span class="nav-cta-label">${escapeHtml(t.download)}</span>
+        </a>
         <a class="icon-btn" href="${REPO_URL}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(t.githubTitle)}" aria-label="${escapeHtml(t.githubTitle)}">
           ${GITHUB_ICON}
         </a>
@@ -764,6 +730,68 @@ function renderShell({ lang, title, description, outFile, altOut, activeNav, sho
 </body>
 </html>
 `;
+}
+
+function renderFooter(lang, outFile, altOut) {
+  const isFr = lang === 'fr';
+  const p = relPrefix(outFile);
+  const docsBase = isFr ? `${p}docs/` : `${p}en/docs/`;
+  const dlUrl = isFr ? `${p}download.html` : `${p}en/download.html`;
+  const homeUrl = isFr ? `${p}index.html` : `${p}en/index.html`;
+  const altHref = path.posix.relative(path.posix.dirname(outFile), altOut);
+
+  return `
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="${homeUrl}">
+            <span class="brand-mark" aria-hidden="true"><span class="brand-k">K</span></span>
+            <span class="brand-label">KORE.</span>
+          </a>
+          <p class="footer-sig">${isFr ? 'Gratuit, et sans hôte fixe.' : 'Free, and anyone can host.'}</p>
+          <div class="footer-tag">${isFr ? '0 €/mois · Oracle gratuit ou votre serveur · Open source' : '€0/month · Free Oracle or your server · Open source'}</div>
+          <p class="footer-desc">${isFr ? 'Un launcher Minecraft moddé pensé pour jouer entre amis sans jamais payer d’abonnement ni bloquer le PC d’un seul joueur.' : 'A modded Minecraft launcher built for playing with friends without ever paying a subscription or locking the world to one PC.'}</p>
+        </div>
+        <div class="footer-cols">
+          <div class="footer-col">
+            <h4>${isFr ? 'Démarrer' : 'Start'}</h4>
+            <ul>
+              <li><a href="${dlUrl}">${isFr ? 'Télécharger' : 'Download'}</a></li>
+              <li><a href="${docsBase}index.html">${isFr ? 'Sommaire du wiki' : 'Wiki Overview'}</a></li>
+              <li><a href="${docsBase}${isFr ? 'installation-utilisateur.html' : 'user-installation.html'}">${isFr ? 'Guide joueur' : 'Player Guide'}</a></li>
+              <li><a href="${docsBase}troubleshooting.html">${isFr ? 'Dépannage' : 'Troubleshooting'}</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>${isFr ? 'Administration' : 'Admin'}</h4>
+            <ul>
+              <li><a href="${docsBase}${isFr ? 'installation-administrateur.html' : 'admin-installation.html'}">${isFr ? 'Guide admin' : 'Admin Guide'}</a></li>
+              <li><a href="${docsBase}${isFr ? 'panel-administrateur.html' : 'admin-panel.html'}">${isFr ? 'Panel Administrateur' : 'Admin Panel'}</a></li>
+              <li><a href="${docsBase}${isFr ? 'arborescence-stockage.html' : 'storage-structure.html'}">${isFr ? 'Organisation du stockage' : 'How storage is organized'}</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>${isFr ? 'Projet' : 'Project'}</h4>
+            <ul>
+              <li><a href="${REPO_URL}" target="_blank" rel="noopener noreferrer">${isFr ? 'Dépôt GitHub' : 'GitHub repo'}</a></li>
+              <li><a href="${RELEASES_URL}" target="_blank" rel="noopener noreferrer">Releases</a></li>
+              <li><a href="${JAVA21_URL}" target="_blank" rel="noopener noreferrer">Oracle Java 21</a></li>
+              <li><a href="${REPO_URL}/issues" target="_blank" rel="noopener noreferrer">${isFr ? 'Contribuer / Bugs' : 'Contribute / Issues'}</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>${isFr ? 'KORE Launcher · 100 % open source · Code généré par IA' : 'KORE Launcher · 100% open source · AI-generated codebase'}</span>
+        <div class="footer-checks">
+          <span>${CHECK_ICON}${isFr ? '0 €/mois sans serveur loué' : '€0/month, no rented server'}</span>
+          <span>${CHECK_ICON}${isFr ? 'Tout se fait dans l’interface' : 'Everything inside the app'}</span>
+          <span><a href="${isFr ? '#' : altHref}">FR</a> · <a href="${isFr ? altHref : '#'}">EN</a></span>
+        </div>
+      </div>
+    </div>
+  </footer>`;
 }
 
 /* ==================== DOC PAGE RENDERER ==================== */
@@ -826,15 +854,11 @@ function renderDocPage(page, parsed) {
   const bodyContent = `
   <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
   <div class="docs-shell">
-    <aside class="sidebar" id="docs-sidebar" aria-label="${escapeHtml(t.docs)}">
-      ${sidebarHtml}
-    </aside>
+    <aside class="sidebar" id="docs-sidebar" aria-label="${escapeHtml(t.docs)}">${sidebarHtml}</aside>
     <main class="docs-main">
       <article class="docs-article">
         ${breadcrumb}
-        <div class="prose">
-          ${parsed.html}
-        </div>
+        <div class="prose">${parsed.html}</div>
         ${pager}
       </article>
     </main>
@@ -851,6 +875,111 @@ function renderDocPage(page, parsed) {
     altOut: page.altOut,
     activeNav,
     showMenuBtn: true,
+    isDocs: true,
+    bodyContent,
+    is404: false
+  });
+}
+
+/* ==================== DOWNLOAD PAGE RENDERER ==================== */
+
+function renderDownload(lang) {
+  const isFr = lang === 'fr';
+  const outFile = isFr ? 'download.html' : 'en/download.html';
+  const altOut = isFr ? 'en/download.html' : 'download.html';
+  const p = relPrefix(outFile);
+  const docsBase = isFr ? `${p}docs/` : `${p}en/docs/`;
+
+  const bodyContent = `
+  <main>
+    <div class="wrap">
+      <section class="download-hero">
+        <div class="pill-row" style="justify-content:center;">
+          <span class="mono-pill indigo">${isFr ? 'Windows 10/11 (64 bits)' : 'Windows 10/11 (64-bit)'}</span>
+          <span class="mono-pill accent">${isFr ? '100 % gratuit & open source' : '100% free & open source'}</span>
+        </div>
+        <h1>${isFr ? 'Télécharger' : 'Download'} <span class="grad">KORE Launcher.</span></h1>
+        <p>${isFr ? 'Installez Java 21 puis récupérez la dernière version Windows (<code>.exe</code>) sur la page officielle des releases GitHub.' : 'Install Java 21, then grab the latest Windows installer (<code>.exe</code>) from the official GitHub Releases page.'}</p>
+      </section>
+
+      <section class="download-grid">
+        <div class="download-card featured">
+          <div class="download-card-head">
+            <span class="download-card-icon">${DOWNLOAD_ICON}</span>
+            <span class="mono-pill indigo">${isFr ? 'Recommandé' : 'Recommended'}</span>
+          </div>
+          <h2>KORE Launcher</h2>
+          <p>${isFr ? 'Installateur Windows officiel (<code>KORE-Setup-X.X.X.exe</code>) publié sur la page des releases GitHub du projet.' : 'Official Windows installer (<code>KORE-Setup-X.X.X.exe</code>) published on the project’s GitHub Releases page.'}</p>
+          <ul>
+            <li>${isFr ? '<strong>Compatible Windows 10 et 11</strong> (64 bits).' : '<strong>Supports Windows 10 and 11</strong> (64-bit).'}</li>
+            <li>${isFr ? '<strong>Toujours à jour</strong> : redirige directement vers la dernière version publiée sur GitHub.' : '<strong>Always up to date</strong>: points straight to the latest release published on GitHub.'}</li>
+            <li>${isFr ? '<strong>Simple à utiliser</strong> : glissez le fichier d’invitation <code>.kore</code> reçu de votre admin et jouez.' : '<strong>Simple to use</strong>: load the <code>.kore</code> invite file from your admin and play.'}</li>
+          </ul>
+          <div class="download-card-actions">
+            <a class="btn btn-primary" href="${RELEASES_URL}" target="_blank" rel="noopener noreferrer">${DOWNLOAD_ICON}${isFr ? 'Télécharger sur GitHub Releases' : 'Download on GitHub Releases'}</a>
+            <a class="btn btn-ghost" href="${docsBase}${isFr ? 'installation-utilisateur.html' : 'user-installation.html'}">${isFr ? 'Guide joueur' : 'Player Guide'}</a>
+          </div>
+        </div>
+
+        <div class="download-card oracle">
+          <div class="download-card-head">
+            <span class="download-card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8Z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg></span>
+            <span class="mono-pill">${isFr ? 'Prérequis' : 'Required'}</span>
+          </div>
+          <h2>Java 21 (Oracle)</h2>
+          <p>${isFr ? 'Indispensable pour lancer Minecraft et héberger une partie depuis votre PC. Téléchargez la version officielle directement chez Oracle.' : 'Required to launch Minecraft and host a session from your PC. Download the official release directly from Oracle.'}</p>
+          <ul>
+            <li>${isFr ? '<strong>Minecraft 1.20.5 / 1.21+</strong> et la majorité des modpacks récents.' : '<strong>Minecraft 1.20.5 / 1.21+</strong> and most modern modpacks.'}</li>
+            <li>${isFr ? '<strong>Détecté tout seul</strong> par KORE Launcher une fois installé.' : '<strong>Detected automatically</strong> by KORE Launcher once installed.'}</li>
+            <li>${isFr ? 'Anciens modpacks <strong>1.18 – 1.20.4</strong> : prenez Java 17 si votre admin vous le demande.' : 'Older <strong>1.18 – 1.20.4</strong> modpacks: install Java 17 if your admin asks for it.'}</li>
+          </ul>
+          <div class="download-card-actions">
+            <a class="btn btn-ghost" href="${JAVA21_URL}" target="_blank" rel="noopener noreferrer">${isFr ? 'Télécharger Java 21 sur Oracle' : 'Download Java 21 on Oracle'}${EXTERNAL_ICON}</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="steps-mini">
+        <div class="step-mini">
+          <div class="step-mini-num">${isFr ? 'ÉTAPE 01' : 'STEP 01'}</div>
+          <h3>${isFr ? 'Installer Java 21' : 'Install Java 21'}</h3>
+          <p>${isFr ? `Lancez l’installateur Windows récupéré sur la <a href="${JAVA21_URL}" target="_blank" rel="noopener noreferrer">page officielle Oracle Java 21</a>.` : `Run the Windows installer from the <a href="${JAVA21_URL}" target="_blank" rel="noopener noreferrer">official Oracle Java 21 page</a>.`}</p>
+        </div>
+        <div class="step-mini">
+          <div class="step-mini-num">${isFr ? 'ÉTAPE 02' : 'STEP 02'}</div>
+          <h3>${isFr ? 'Installer KORE Launcher' : 'Install KORE Launcher'}</h3>
+          <p>${isFr ? 'Ouvrez le fichier <code>.exe</code> récupéré sur GitHub Releases (ou transmis par votre administrateur) et suivez l’installation classique.' : 'Open the <code>.exe</code> downloaded from GitHub Releases (or sent by your admin) and follow the standard setup wizard.'}</p>
+        </div>
+        <div class="step-mini">
+          <div class="step-mini-num">${isFr ? 'ÉTAPE 03' : 'STEP 03'}</div>
+          <h3>${isFr ? 'Importer votre .kore' : 'Import your .kore'}</h3>
+          <p>${isFr ? 'Au premier lancement, chargez le fichier d’invitation reçu de votre admin puis connectez votre compte Microsoft.' : 'On first launch, load the invite file from your admin and sign in with your Microsoft account.'}</p>
+        </div>
+      </section>
+
+      <section class="opensource-banner">
+        <div class="opensource-copy">
+          <div class="opensource-badge">${CODE_ICON}${isFr ? '100 % open source' : '100% open source'}</div>
+          <h3>${isFr ? 'Code source public, gratuit et transparent.' : 'Public, free, and transparent source code.'}</h3>
+          <p>${isFr ? 'Tout l’écosystème KORE — launcher, image serveur <code>ghcr.io/kaz-sh/kore-server:latest</code> et documentation — est intégralement <strong>open source</strong>. Le code a été généré par IA : vous pouvez l’auditer, signaler un bug ou proposer une amélioration sur GitHub.' : 'The entire KORE ecosystem — launcher, server image <code>ghcr.io/kaz-sh/kore-server:latest</code>, and documentation — is completely <strong>open source</strong>. The codebase was generated by AI: inspect it, report bugs, or contribute on GitHub.'}</p>
+        </div>
+        <a class="btn btn-ghost" href="${REPO_URL}" target="_blank" rel="noopener noreferrer">${GITHUB_ICON}github.com/kaz-SH/KORE_launcher</a>
+      </section>
+    </div>
+  </main>
+  ${renderFooter(lang, outFile, altOut)}`;
+
+  return renderShell({
+    lang,
+    title: isFr ? 'Télécharger — KORE Launcher' : 'Download — KORE Launcher',
+    description: isFr
+      ? 'Téléchargez KORE Launcher (.exe) pour Windows 10/11 depuis les releases GitHub officielles et installez Java 21 (Oracle). 100 % gratuit et open source.'
+      : 'Download KORE Launcher (.exe) for Windows 10/11 from the official GitHub Releases page and install Oracle Java 21. 100% free and open source.',
+    outFile,
+    altOut,
+    activeNav: 'download',
+    showMenuBtn: false,
+    isDocs: true,
     bodyContent,
     is404: false
   });
@@ -858,292 +987,367 @@ function renderDocPage(page, parsed) {
 
 /* ==================== LANDING PAGE RENDERER ==================== */
 
+function renderArchGraph(isFr) {
+  return `
+        <div class="arch-graph-panel" id="arch-graph-panel" data-phase="0" data-firewall="off">
+          <div class="arch-graph-head">
+            <h3>${isFr ? 'Le cycle d’une partie' : 'Life of a session'}</h3>
+            <div class="graph-legend">
+              <span class="graph-legend-item"><span class="legend-swatch emerald"></span>${isFr ? 'Partie en direct' : 'Live game'}</span>
+              <span class="graph-legend-item"><span class="legend-swatch indigo"></span>${isFr ? 'Sauvegarde des modifs' : 'Changed files only'}</span>
+              <span class="graph-legend-item"><span class="legend-swatch cyan"></span>${isFr ? 'Relais SSH (0 réglage box)' : 'SSH relay (no router setup)'}</span>
+              <span class="graph-legend-item"><span class="legend-swatch rose"></span>${isFr ? 'Bloqué par pare-feu' : 'Blocked by firewall'}</span>
+            </div>
+          </div>
+
+          <svg class="arch-graph-svg" viewBox="0 0 960 310" fill="none" role="img" aria-label="${isFr ? 'Graphe interactif montrant le passage de relais entre Alex et Léa et le basculement automatique sur le relais SSH en cas de blocage pare-feu' : 'Interactive graph showing Alex and Lea taking turns hosting and automatic SSH relay fallback when blocked by a firewall'}">
+            <defs>
+              <filter id="ag-glow" x="-40%" y="-40%" width="180%" height="180%">
+                <feGaussianBlur stdDeviation="3" result="b"/>
+                <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+
+            <g class="ag-edge" data-edge="alex-play">
+              <path id="ag-alex-play" class="ag-direct-base" d="M 260 80 L 368 80" stroke="rgba(52,211,153,0.45)" stroke-width="2.4"/>
+              <path d="M 260 80 L 368 80" stroke="#34d399" stroke-width="2.4" class="graph-edge-flow"/>
+              <circle class="ag-direct-dot" r="4.5" fill="#34d399" filter="url(#ag-glow)">
+                <animateMotion dur="1.8s" repeatCount="indefinite"><mpath href="#ag-alex-play"/></animateMotion>
+              </circle>
+              <g class="ag-live-pill">
+                <rect x="272" y="42" width="84" height="22" rx="11" fill="#0d121f" stroke="rgba(52,211,153,0.4)"/>
+                <text x="314" y="57" text-anchor="middle" fill="#6ee7b7" font-family="Geist Mono, monospace" font-size="10.5">${isFr ? 'En direct' : 'Live game'}</text>
+              </g>
+              <g class="ag-blocked-badge">
+                <circle cx="314" cy="80" r="12" fill="#2a0f14" stroke="#f87171" stroke-width="1.8"/>
+                <path d="M 309 75 L 319 85 M 319 75 L 309 85" stroke="#fca5a5" stroke-width="2" stroke-linecap="round"/>
+                <rect x="274" y="42" width="80" height="22" rx="11" fill="#2a0f14" stroke="rgba(248,113,113,0.65)"/>
+                <text x="314" y="57" text-anchor="middle" fill="#fca5a5" font-family="Geist Mono, monospace" font-size="10.5">${isFr ? 'Bloqué' : 'Blocked'}</text>
+              </g>
+            </g>
+
+            <g class="ag-edge" data-edge="lea-play">
+              <path id="ag-lea-play" class="ag-direct-base" d="M 700 80 L 592 80" stroke="rgba(52,211,153,0.45)" stroke-width="2.4"/>
+              <path d="M 700 80 L 592 80" stroke="#34d399" stroke-width="2.4" class="graph-edge-flow"/>
+              <circle class="ag-direct-dot" r="4.5" fill="#34d399" filter="url(#ag-glow)">
+                <animateMotion dur="1.8s" repeatCount="indefinite"><mpath href="#ag-lea-play"/></animateMotion>
+              </circle>
+              <g class="ag-live-pill">
+                <rect x="604" y="42" width="84" height="22" rx="11" fill="#0d121f" stroke="rgba(52,211,153,0.4)"/>
+                <text x="646" y="57" text-anchor="middle" fill="#6ee7b7" font-family="Geist Mono, monospace" font-size="10.5">${isFr ? 'En direct' : 'Live game'}</text>
+              </g>
+              <g class="ag-blocked-badge">
+                <circle cx="646" cy="80" r="12" fill="#2a0f14" stroke="#f87171" stroke-width="1.8"/>
+                <path d="M 641 75 L 651 85 M 651 75 L 641 85" stroke="#fca5a5" stroke-width="2" stroke-linecap="round"/>
+                <rect x="606" y="42" width="80" height="22" rx="11" fill="#2a0f14" stroke="rgba(248,113,113,0.65)"/>
+                <text x="646" y="57" text-anchor="middle" fill="#fca5a5" font-family="Geist Mono, monospace" font-size="10.5">${isFr ? 'Bloqué' : 'Blocked'}</text>
+              </g>
+            </g>
+
+            <g class="ag-edge" data-edge="alex-save">
+              <path id="ag-alex-save" d="M 148 126 Q 168 236 348 236" stroke="rgba(129,140,248,0.45)" stroke-width="2.2"/>
+              <path d="M 148 126 Q 168 236 348 236" stroke="#818cf8" stroke-width="2.2" class="graph-edge-flow slow"/>
+              <circle r="4.5" fill="#818cf8" filter="url(#ag-glow)">
+                <animateMotion dur="2.5s" repeatCount="indefinite"><mpath href="#ag-alex-save"/></animateMotion>
+              </circle>
+              <rect x="122" y="188" width="142" height="24" rx="12" fill="#0d121f" stroke="rgba(129,140,248,0.42)"/>
+              <text x="193" y="204" text-anchor="middle" fill="#c7d2fe" font-family="Geist Mono, monospace" font-size="10.5">${isFr ? 'Sauvegarde auto' : 'Auto save'}</text>
+            </g>
+
+            <g class="ag-edge" data-edge="storage-lea">
+              <path id="ag-storage-lea" d="M 612 236 Q 792 236 812 126" stroke="rgba(129,140,248,0.45)" stroke-width="2.2"/>
+              <path d="M 612 236 Q 792 236 812 126" stroke="#818cf8" stroke-width="2.2" class="graph-edge-flow slow"/>
+              <circle r="4.5" fill="#c7d2fe" filter="url(#ag-glow)">
+                <animateMotion dur="2.5s" repeatCount="indefinite"><mpath href="#ag-storage-lea"/></animateMotion>
+              </circle>
+              <rect x="698" y="188" width="136" height="24" rx="12" fill="#0d121f" stroke="rgba(129,140,248,0.42)"/>
+              <text x="766" y="204" text-anchor="middle" fill="#c7d2fe" font-family="Geist Mono, monospace" font-size="10.5">${isFr ? 'Monde à jour' : 'World synced'}</text>
+            </g>
+
+            <g class="ag-edge" data-edge="fw-alex-relay">
+              <path id="ag-fw-alex-relay" d="M 196 126 Q 230 212 348 212" stroke="rgba(56,189,248,0.34)" stroke-width="2.4"/>
+              <path d="M 196 126 Q 230 212 348 212" stroke="#38bdf8" stroke-width="2.6" class="graph-edge-flow"/>
+              <circle r="4.5" fill="#38bdf8" filter="url(#ag-glow)">
+                <animateMotion dur="1.6s" repeatCount="indefinite"><mpath href="#ag-fw-alex-relay"/></animateMotion>
+              </circle>
+              <rect x="198" y="164" width="118" height="22" rx="11" fill="#0b1524" stroke="rgba(56,189,248,0.65)"/>
+              <text x="257" y="179" text-anchor="middle" fill="#7dd3fc" font-family="Geist Mono, monospace" font-size="10.5">${isFr ? 'Via relais SSH' : 'Via SSH relay'}</text>
+            </g>
+
+            <g class="ag-edge" data-edge="fw-lea-relay">
+              <path id="ag-fw-lea-relay" d="M 764 126 Q 730 212 612 212" stroke="rgba(56,189,248,0.34)" stroke-width="2.4"/>
+              <path d="M 764 126 Q 730 212 612 212" stroke="#38bdf8" stroke-width="2.6" class="graph-edge-flow"/>
+              <circle r="4.5" fill="#38bdf8" filter="url(#ag-glow)">
+                <animateMotion dur="1.6s" repeatCount="indefinite"><mpath href="#ag-fw-lea-relay"/></animateMotion>
+              </circle>
+              <rect x="644" y="164" width="118" height="22" rx="11" fill="#0b1524" stroke="rgba(56,189,248,0.65)"/>
+              <text x="703" y="179" text-anchor="middle" fill="#7dd3fc" font-family="Geist Mono, monospace" font-size="10.5">${isFr ? 'Via relais SSH' : 'Via SSH relay'}</text>
+            </g>
+
+            <g class="ag-edge" data-edge="relay-fallback">
+              <path id="ag-relay-a" d="M 480 194 L 480 126" stroke="rgba(56,189,248,0.38)" stroke-width="2" stroke-dasharray="5 5"/>
+              <path d="M 480 194 L 480 126" stroke="#38bdf8" stroke-width="2.6" class="graph-edge-flow ag-relay-active-line"/>
+              <circle r="4" fill="#38bdf8" filter="url(#ag-glow)">
+                <animateMotion dur="1.5s" repeatCount="indefinite"><mpath href="#ag-relay-a"/></animateMotion>
+              </circle>
+              <rect x="418" y="149" width="124" height="22" rx="11" fill="#0d121f" stroke="rgba(56,189,248,0.45)"/>
+              <text id="ag-relay-label" x="480" y="164" text-anchor="middle" fill="#7dd3fc" font-family="Geist Mono, monospace" font-size="10.5">${isFr ? 'Relais auto' : 'Auto relay'}</text>
+            </g>
+
+            <g class="ag-node" data-node="alex">
+              <rect class="node-box" x="36" y="34" width="224" height="92" rx="16" fill="#121724" stroke="rgba(52,211,153,0.55)" stroke-width="1.4"/>
+              <circle class="graph-live-dot" cx="58" cy="60" r="4.5" fill="#34d399"/>
+              <text x="72" y="64" fill="#f4f6f8" font-family="Geist, sans-serif" font-size="15" font-weight="600">${isFr ? 'PC d’Alex' : 'Alex’s PC'}</text>
+              <text id="ag-alex-sub" x="54" y="88" fill="#6ee7b7" font-family="Geist Mono, monospace" font-size="11">${isFr ? 'Hôte ce soir' : 'Hosts tonight'}</text>
+              <text id="ag-alex-desc" x="54" y="108" fill="#a2abb8" font-family="Geist, sans-serif" font-size="11.5">${isFr ? 'Fait tourner la partie' : 'Runs the game session'}</text>
+            </g>
+
+            <g class="ag-node" data-node="friends">
+              <rect class="node-box" x="368" y="34" width="224" height="92" rx="16" fill="#121724" stroke="rgba(56,189,248,0.45)" stroke-width="1.4"/>
+              <circle cx="390" cy="60" r="4.5" fill="#38bdf8"/>
+              <text x="404" y="64" fill="#f4f6f8" font-family="Geist, sans-serif" font-size="15" font-weight="600">${isFr ? 'Les autres joueurs' : 'All other players'}</text>
+              <text id="ag-friends-sub" x="386" y="88" fill="#7dd3fc" font-family="Geist Mono, monospace" font-size="11">${isFr ? 'Rejoignent Alex' : 'Join Alex'}</text>
+              <text x="386" y="108" fill="#a2abb8" font-family="Geist, sans-serif" font-size="11.5">${isFr ? 'Aucun port box à ouvrir' : 'Zero router ports to open'}</text>
+            </g>
+
+            <g class="ag-node" data-node="lea">
+              <rect class="node-box" x="700" y="34" width="224" height="92" rx="16" fill="#121724" stroke="rgba(129,140,248,0.4)" stroke-width="1.4"/>
+              <circle cx="722" cy="60" r="4.5" fill="#818cf8"/>
+              <text x="736" y="64" fill="#f4f6f8" font-family="Geist, sans-serif" font-size="15" font-weight="600">${isFr ? 'PC de Léa' : 'Lea’s PC'}</text>
+              <text id="ag-lea-sub" x="718" y="88" fill="#c7d2fe" font-family="Geist Mono, monospace" font-size="11">${isFr ? 'En attente' : 'Standby'}</text>
+              <text id="ag-lea-desc" x="718" y="108" fill="#a2abb8" font-family="Geist, sans-serif" font-size="11.5">${isFr ? 'Pas besoin d’elle ce soir' : 'Not needed tonight'}</text>
+            </g>
+
+            <g class="ag-node" data-node="storage">
+              <rect class="node-box" x="348" y="194" width="264" height="94" rx="18" fill="#151b2e" stroke="rgba(129,140,248,0.65)" stroke-width="1.6"/>
+              <text x="480" y="224" text-anchor="middle" fill="#f4f6f8" font-family="Geist, sans-serif" font-size="15.5" font-weight="600">${isFr ? 'Stockage partagé (0 €)' : 'Shared storage (€0)'}</text>
+              <text x="480" y="246" text-anchor="middle" fill="#6ee7b7" font-family="Geist Mono, monospace" font-size="11">${isFr ? 'Oracle gratuit · ou votre serveur' : 'Free Oracle · or your own server'}</text>
+              <text id="ag-storage-sub" x="480" y="268" text-anchor="middle" fill="#a2abb8" font-family="Geist, sans-serif" font-size="11.5">${isFr ? 'En veille · Prêt' : 'Idle · Ready'}</text>
+            </g>
+          </svg>
+
+          <div class="arch-slider-box">
+            <input type="range" id="arch-phase-slider" class="arch-slider" min="0" max="2" step="1" value="0" aria-label="${isFr ? 'Étapes d’une session KORE' : 'KORE session steps'}">
+            <div class="arch-slider-steps" role="group" aria-label="${isFr ? 'Choisir une étape' : 'Choose a step'}">
+              <button type="button" class="arch-step-btn active" data-arch-step="0" aria-pressed="true">${isFr ? '1. Alex héberge ce soir' : '1. Alex hosts tonight'}</button>
+              <button type="button" class="arch-step-btn" data-arch-step="1" aria-pressed="false">${isFr ? '2. Sauvegarde auto' : '2. Auto save'}</button>
+              <button type="button" class="arch-step-btn" data-arch-step="2" aria-pressed="false">${isFr ? '3. Léa reprend demain' : '3. Lea hosts tomorrow'}</button>
+            </div>
+            <div class="arch-slider-footer">
+              <button type="button" id="arch-fw-toggle" class="arch-fw-toggle" aria-pressed="false">
+                ${SHIELD_ICON}
+                <span id="arch-fw-label">${isFr ? 'Simuler un blocage pare-feu' : 'Simulate firewall block'}</span>
+              </button>
+              <span id="arch-fw-pill" class="arch-fw-pill" hidden></span>
+            </div>
+            <p class="arch-graph-note" id="arch-phase-desc">${isFr ? '<strong>Ce soir :</strong> Alex clique sur « Héberger ». Son PC fait tourner Minecraft et les autres amis rejoignent en un clic — zéro port à ouvrir sur la box.' : '<strong>Tonight:</strong> Alex clicks “Host session”. Their PC runs Minecraft and friends join in one click — zero router ports to open.'}</p>
+          </div>
+        </div>`;
+}
+
 function renderLanding(lang) {
   const isFr = lang === 'fr';
   const outFile = isFr ? 'index.html' : 'en/index.html';
   const altOut = isFr ? 'en/index.html' : 'index.html';
   const p = relPrefix(outFile);
   const docsBase = isFr ? `${p}docs/` : `${p}en/docs/`;
-
-  const copy = isFr
-    ? {
-        title: 'KORE Launcher — Minecraft moddé entre amis, sans serveur payant',
-        desc: 'Launcher Minecraft moddé Host Anywhere : hébergez à tour de rôle sur votre PC, synchronisez mods et sauvegardes en différentiel sur un stockage gratuit Oracle Cloud Always Free.',
-        headline: 'Jouez à Minecraft moddé entre amis, sans louer de serveur.',
-        lead: 'N’importe quel joueur du groupe peut héberger la session sur son PC à tour de rôle. Les mods, versions et sauvegardes se synchronisent automatiquement en différentiel sur une VM gratuite Oracle Cloud Always Free (~10 Mo de RAM).',
-        ctaPlayer: 'Guide joueur',
-        ctaAdmin: 'Installer le serveur (0 €)',
-        heroNote: 'Transparence : l’intégralité du code de KORE Launcher a été générée par IA. Des bugs ou imperfections peuvent subsister — les retours et contributions sont les bienvenus sur',
-        heroImgAlt: 'Écran principal de KORE Launcher (sélection de modpack, statut session et lancement)',
-        pillarsTitle: 'Pourquoi KORE Launcher ?',
-        pillarsSub: 'Quatre choix techniques pour éviter les serveurs payants, les .zip partagés à la main et les ports de box ouverts.',
-        pillars: [
-          {
-            icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>',
-            title: 'Host Anywhere (0 €/mois)',
-            body: 'La puissance de calcul vient du PC de l’hôte. Le stockage centralisé tourne sur un petit NAS ou une VM gratuite <strong>Oracle Cloud Always Free</strong> avec Docker.'
-          },
-          {
-            icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>',
-            title: 'Synchronisation différentielle',
-            body: 'Seul le premier transfert est long. Ensuite, le cache MD5 local et les liens physiques SFTP (<code>hardlink@openssh.com</code>) n’envoient que les fichiers modifiés, avec verrouillage <code>start.txt</code>.'
-          },
-          {
-            icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>',
-            title: 'Zéro terminal pour les joueurs',
-            body: 'Installez le launcher, importez l’unique fichier <code>.kore</code> fourni par votre admin, connectez votre compte Microsoft puis cliquez sur Rejoindre et Lancer. P2P Hyperswarm et relais Reverse SSH sont automatiques.'
-          },
-          {
-            icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
-            title: 'Sécurité par défaut',
-            body: 'Authentification SSH par clé <strong>Ed25519</strong> dans un fichier scellé AES-256-GCM (<code>.kore</code>), coffre local <strong>Windows DPAPI</strong> et moteur SFTP 100 % en mémoire sans WinSCP.'
-          }
-        ],
-        rolesTitle: 'Par où commencer ?',
-        rolesSub: 'Choisissez le parcours correspondant à votre rôle dans le groupe.',
-        playerBadge: 'Joueurs & hôtes',
-        playerTitle: 'Rejoindre ou héberger une partie',
-        playerDesc: 'Aucune configuration serveur ni ligne de commande. Suivez le guide pas à pas pour être prêt en quelques minutes.',
-        playerLinks: [
-          { href: `${docsBase}installation-utilisateur.html`, label: 'Guide d’installation joueur', meta: 'Java, .kore, jouer' },
-          { href: `${docsBase}troubleshooting.html`, label: 'Dépannage rapide', meta: 'Java, SSH, crash' }
-        ],
-        adminBadge: 'Administrateur',
-        adminTitle: 'Déployer le stockage et gérer les modpacks',
-        adminDesc: 'Installez le conteneur Docker sur Oracle Cloud Always Free (0 €/mois) puis administrez tout depuis le launcher.',
-        adminLinks: [
-          { href: `${docsBase}installation-administrateur.html`, label: 'Installation Oracle Cloud + Docker', meta: '16 captures incluses' },
-          { href: `${docsBase}panel-administrateur.html`, label: 'Panel Administrateur', meta: '7 onglets' },
-          { href: `${docsBase}arborescence-stockage.html`, label: 'Architecture /serveur', meta: 'Fichiers & volumes' }
-        ],
-        galleryTitle: 'Aperçu de l’interface',
-        gallerySub: 'Cliquez sur une capture pour l’agrandir.',
-        gallery: [
-          { src: `${p}assets/images/accueil-launcher.png`, alt: 'Écran principal — sélection du modpack et lancement' },
-          { src: `${p}assets/images/hebergement-serveur.png`, alt: 'Onglet Serveur hôte — démarrer, arrêter et synchroniser' },
-          { src: `${p}assets/images/admin-mods.png`, alt: 'Panel Admin — gestion des mods client et serveur' },
-          { src: `${p}assets/images/admin-console.png`, alt: 'Panel Admin — console temps réel et stockage VM' }
-        ],
-        footerDesc: 'Launcher Minecraft moddé open source pensé pour jouer entre amis sans hébergement payant 24/7.',
-        footerDocs: 'Documentation',
-        footerLinks: [
-          { href: `${docsBase}index.html`, label: 'Sommaire du wiki' },
-          { href: `${docsBase}installation-utilisateur.html`, label: 'Guide joueur' },
-          { href: `${docsBase}installation-administrateur.html`, label: 'Oracle Cloud + Docker' },
-          { href: `${docsBase}panel-administrateur.html`, label: 'Panel Administrateur' },
-          { href: `${docsBase}arborescence-stockage.html`, label: 'Arborescence /serveur' },
-          { href: `${docsBase}troubleshooting.html`, label: 'Dépannage' }
-        ],
-        footerProject: 'Projet',
-        footerProjectLinks: [
-          { href: REPO_URL, label: 'Code source sur GitHub', ext: true },
-          { href: `${REPO_URL}/releases`, label: 'Releases', ext: true },
-          { href: `${REPO_URL}/issues`, label: 'Signaler un bug / Contribuer', ext: true }
-        ],
-        footerLegal: 'Code généré par IA · Documentation synchronisée depuis KORE_launcher.'
-      }
-    : {
-        title: 'KORE Launcher — Modded Minecraft with friends, no paid server',
-        desc: 'Host Anywhere modded Minecraft launcher: take turns hosting on your PC while syncing mods and saves differentially to free Oracle Cloud Always Free storage.',
-        headline: 'Play modded Minecraft with friends without renting a server.',
-        lead: 'Anyone in the group can take turns hosting the session on their own PC. Mods, versions, and saves sync automatically and differentially over a free Oracle Cloud Always Free VM (~10 MB of RAM).',
-        ctaPlayer: 'Player Guide',
-        ctaAdmin: 'Set up the server (€0)',
-        heroNote: 'Transparency: the entire KORE Launcher codebase was generated by AI. Rough edges or bugs can happen — feedback and contributions are very welcome on',
-        heroImgAlt: 'KORE Launcher main screen (modpack selector, session status, and play button)',
-        pillarsTitle: 'Why KORE Launcher?',
-        pillarsSub: 'Four technical choices that replace paid 24/7 servers, manual mod zips, and router port forwarding.',
-        pillars: [
-          {
-            icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>',
-            title: 'Host Anywhere (€0/month)',
-            body: 'Compute power comes from the host’s PC. Centralized storage runs on a small NAS or a free <strong>Oracle Cloud Always Free</strong> VM with Docker.'
-          },
-          {
-            icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>',
-            title: 'Differential sync',
-            body: 'Only the very first transfer takes a while. After that, a local MD5 cache and SFTP hardlinks (<code>hardlink@openssh.com</code>) send only changed files, protected by a <code>start.txt</code> lock.'
-          },
-          {
-            icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>',
-            title: 'Zero terminal for players',
-            body: 'Install the launcher, import the single <code>.kore</code> file from your admin, sign in with Microsoft, then click Rejoindre and Lancer. Hyperswarm P2P and Reverse SSH fallback are automatic.'
-          },
-          {
-            icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
-            title: 'Secure by default',
-            body: 'SSH authentication via <strong>Ed25519</strong> key inside an AES-256-GCM sealed <code>.kore</code> file, local <strong>Windows DPAPI</strong> vault, and 100% in-memory SFTP engine without WinSCP.'
-          }
-        ],
-        rolesTitle: 'Where to start?',
-        rolesSub: 'Pick the path that matches your role in the group.',
-        playerBadge: 'Players & hosts',
-        playerTitle: 'Join or host a session',
-        playerDesc: 'No server setup and no command line. Follow the step-by-step guide to start playing in minutes.',
-        playerLinks: [
-          { href: `${docsBase}user-installation.html`, label: 'Player Installation Guide', meta: 'Java, .kore, play' },
-          { href: `${docsBase}troubleshooting.html`, label: 'Quick Troubleshooting', meta: 'Java, SSH, crashes' }
-        ],
-        adminBadge: 'Administrator',
-        adminTitle: 'Deploy storage and manage modpacks',
-        adminDesc: 'Run the Docker container on Oracle Cloud Always Free (€0/month), then manage everything from the launcher.',
-        adminLinks: [
-          { href: `${docsBase}admin-installation.html`, label: 'Oracle Cloud + Docker Setup', meta: '16 screenshots included' },
-          { href: `${docsBase}admin-panel.html`, label: 'Admin Panel', meta: '7 tabs' },
-          { href: `${docsBase}storage-structure.html`, label: 'Storage Structure', meta: 'Files & volumes' }
-        ],
-        galleryTitle: 'Interface preview',
-        gallerySub: 'Click any screenshot to enlarge.',
-        gallery: [
-          { src: `${p}assets/images/accueil-launcher.png`, alt: 'Main screen — modpack selection and launch' },
-          { src: `${p}assets/images/hebergement-serveur.png`, alt: 'Host tab — start, stop, and sync session' },
-          { src: `${p}assets/images/admin-mods.png`, alt: 'Admin Panel — client and server mod management' },
-          { src: `${p}assets/images/admin-console.png`, alt: 'Admin Panel — live console and VM disk space' }
-        ],
-        footerDesc: 'Modded Minecraft launcher built for playing with friends without paying for 24/7 game hosting.',
-        footerDocs: 'Documentation',
-        footerLinks: [
-          { href: `${docsBase}index.html`, label: 'Wiki Overview' },
-          { href: `${docsBase}user-installation.html`, label: 'Player Guide' },
-          { href: `${docsBase}admin-installation.html`, label: 'Oracle Cloud + Docker' },
-          { href: `${docsBase}admin-panel.html`, label: 'Admin Panel' },
-          { href: `${docsBase}storage-structure.html`, label: 'Storage Structure' },
-          { href: `${docsBase}troubleshooting.html`, label: 'Troubleshooting' }
-        ],
-        footerProject: 'Project',
-        footerProjectLinks: [
-          { href: REPO_URL, label: 'Source code on GitHub', ext: true },
-          { href: `${REPO_URL}/releases`, label: 'Releases', ext: true },
-          { href: `${REPO_URL}/issues`, label: 'Report a bug / Contribute', ext: true }
-        ],
-        footerLegal: 'AI-generated codebase · Documentation synced from KORE_launcher.'
-      };
-
-  const pillarsHtml = copy.pillars
-    .map(
-      (item) => `
-      <div class="pillar">
-        <div class="pillar-icon">${item.icon}</div>
-        <h3>${escapeHtml(item.title)}</h3>
-        <p>${item.body}</p>
-      </div>`
-    )
-    .join('');
-
-  const galleryHtml = copy.gallery
-    .map(
-      (g) => `
-      <figure class="gallery-card">
-        <button type="button" data-lightbox aria-label="${escapeHtml(g.alt)}">
-          <img src="${g.src}" alt="${escapeHtml(g.alt)}" loading="lazy">
-        </button>
-        <figcaption>${escapeHtml(g.alt)}</figcaption>
-      </figure>`
-    )
-    .join('');
+  const dlUrl = isFr ? `${p}download.html` : `${p}en/download.html`;
+  const demoId = isFr ? 'apercu' : 'overview';
+  const startId = isFr ? 'demarrer' : 'start';
+  const demoSrc = isFr ? 'demo/launcher.html' : '../demo/launcher.html?lang=en';
 
   const bodyContent = `
-  <main class="landing-main">
-    <section class="hero">
-      <div class="hero-copy">
-        <h1>${escapeHtml(copy.headline)}</h1>
-        <p class="hero-lead">${escapeHtml(copy.lead)}</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="${docsBase}${isFr ? 'installation-utilisateur.html' : 'user-installation.html'}">${escapeHtml(copy.ctaPlayer)}</a>
-          <a class="btn btn-secondary" href="${docsBase}${isFr ? 'installation-administrateur.html' : 'admin-installation.html'}">${escapeHtml(copy.ctaAdmin)}</a>
+  <main>
+    <section class="hero-x">
+      <div class="wrap">
+        <div class="hero-x-center">
+          <div class="pill-row">
+            <span class="mono-pill accent">${isFr ? '0 €/mois · Gratuit' : '€0/month · Free'}</span>
+            <span class="mono-pill indigo">${isFr ? 'Sans hôte fixe' : 'Anyone can host'}</span>
+            <span class="mono-pill">Open source</span>
+          </div>
+          <h1 class="hx-title">${isFr ? 'Votre monde,<span class="grad">gratuit et sans hôte fixe.</span>' : 'Your world,<span class="grad">free and anyone can host.</span>'}</h1>
+          <p class="hx-lead">${isFr
+            ? 'Le but est simple : <strong>ne jamais payer de serveur Minecraft</strong>. Contrairement à <strong>Essential</strong> où le créateur doit toujours rester connecté, ici <strong>n’importe quel ami peut lancer la partie à tour de rôle</strong>. Utilisez un hébergement gratuit chez Oracle — ou directement votre propre petit serveur si vous en avez déjà un.'
+            : 'The goal is simple: <strong>never pay for a Minecraft server</strong>. Unlike <strong>Essential</strong> where the world creator must always stay online, here <strong>any friend can launch and host in turns</strong>. Use free Oracle Cloud storage — or your own small home server if you already have one.'}</p>
+          <div class="hx-actions">
+            <a class="btn btn-primary btn-lg" href="#architecture">${isFr ? 'Comment ça marche' : 'How it works'}</a>
+            <a class="btn btn-ghost btn-lg" href="#${demoId}">${isFr ? 'Tester la démo' : 'Try live demo'}</a>
+          </div>
+          <div class="hx-meta">
+            <span>${CHECK_ICON}${isFr ? '0 € à vie' : '€0 for life'}</span>
+            <span>${CHECK_ICON}${isFr ? 'N’importe qui peut héberger' : 'Anyone can host'}</span>
+            <span>${CHECK_ICON}${isFr ? 'Tout se fait dans l’interface' : 'Everything inside the app'}</span>
+          </div>
         </div>
-        <p class="hero-note">${escapeHtml(copy.heroNote)} <a href="${REPO_URL}" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
       </div>
-      <div class="hero-media">
-        <button type="button" class="frame-btn" data-lightbox aria-label="${escapeHtml(copy.heroImgAlt)}">
-          <img src="${p}assets/images/accueil-launcher.png" alt="${escapeHtml(copy.heroImgAlt)}">
-        </button>
+      <a class="hero-scroll-cue" href="#architecture">
+        <span>${isFr ? 'Défiler' : 'Scroll'}</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </a>
+    </section>
+
+    <hr class="x-divider">
+
+    <section class="x-section reveal" id="architecture">
+      <div class="wrap">
+        <div class="x-head">
+          <span class="x-eyebrow">${isFr ? 'Comment ça marche' : 'How it works'}</span>
+          <h2 class="x-title">${isFr ? 'Tout le groupe joue, <span class="grad">zéro abonnement.</span>' : 'Everyone plays, <span class="grad">zero monthly bill.</span>'}</h2>
+          <p class="x-sub">${isFr
+            ? 'Déplacez le curseur ci-dessous pour voir comment la partie passe d’un ami à l’autre — et testez le bouton pare-feu pour voir le relais SSH prendre automatiquement le relais.'
+            : 'Move the slider below to see how hosting rotates between friends — and try the firewall button to watch the SSH relay take over automatically.'}</p>
+        </div>
+
+        ${renderArchGraph(isFr)}
+
+        <div class="mini-grid-3">
+          <div class="mini-card">
+            <span class="mini-card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+            <h3>${isFr ? 'Un seul fichier d’invitation' : 'One simple invite file'}</h3>
+            <p>${isFr ? 'Votre admin vous envoie un petit fichier <code>.kore</code> à importer au premier lancement. Aucun mot de passe serveur à retenir et vos accès restent protégés automatiquement.' : 'Your admin sends you a single <code>.kore</code> file to load on first launch. No server passwords to remember, and your access stays protected automatically.'}</p>
+          </div>
+          <div class="mini-card">
+            <span class="mini-card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <h3>${isFr ? 'Sauvegardes automatiques' : 'Automatic backups'}</h3>
+            <p>${isFr ? 'À la fin de chaque session, vos progrès sont envoyés tout seuls et l’historique est conservé. Si un souci arrive, l’admin restaure une ancienne sauvegarde en un clic.' : 'Every session uploads your progress automatically and keeps history. If anything goes wrong, the admin restores an older save in one click.'}</p>
+          </div>
+          <div class="mini-card">
+            <span class="mini-card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/></svg></span>
+            <h3>${isFr ? 'Tout se fait dans l’interface' : 'Everything inside the launcher'}</h3>
+            <p>${isFr ? 'Pas besoin de toucher à un terminal ni de taper des commandes : ajout de mods, réglages du serveur, mises à jour du launcher et console en direct sont intégrés dans l’app.' : 'No terminal or command line to touch: adding mods, tweaking server settings, launcher updates, and the live console are all built right into the app.'}</p>
+          </div>
+        </div>
+
+        <div class="specs-panel">
+          <div class="specs-head">
+            <h3>${isFr ? 'Gratuit à vie — ou sur votre propre machine' : 'Free forever — or on your own machine'}</h3>
+            <p>${isFr
+              ? 'Le but est de <strong>ne rien payer</strong>. Si vous avez déjà un petit serveur, un <strong>Raspberry Pi</strong> ou un mini-PC chez vous, posez-y simplement le stockage : vous évitez ainsi l’installation un peu longue d’<strong>Oracle gratuit</strong>.'
+              : 'The whole point is <strong>paying nothing</strong>. If you already have a small server, a <strong>Raspberry Pi</strong>, or a mini-PC at home, put the storage there directly and skip the longer free <strong>Oracle Cloud</strong> setup.'}</p>
+          </div>
+          <div class="specs-grid">
+            <div class="spec-item">
+              <span class="spec-label">${isFr ? 'Coût' : 'Cost'}</span>
+              <span class="spec-val accent">${isFr ? '0 €/mois' : '€0/month'}</span>
+              <p class="spec-desc">${isFr ? 'Oracle gratuit à vie, ou votre propre machine déjà dispo à la maison.' : 'Free Oracle Cloud for life, or a small machine you already own.'}</p>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">${isFr ? 'Processeur' : 'Processor'}</span>
+              <span class="spec-val">${isFr ? '1 cœur' : '1 core'}</span>
+              <p class="spec-desc">${isFr ? 'Le jeu ne tourne pas dessus : sert juste à garder vos fichiers.' : 'Never runs Minecraft itself — only holds your world and mods.'}</p>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">${isFr ? 'Mémoire RAM' : 'Memory (RAM)'}</span>
+              <span class="spec-val">${isFr ? '512 Mo – 1 Go' : '512 MB – 1 GB'}</span>
+              <p class="spec-desc">${isFr ? 'Réaliste pour faire tourner le système et garder des transferts fluides.' : 'Realistic headroom for the OS, Docker, and smooth file syncs.'}</p>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">${isFr ? 'Espace disque' : 'Disk space'}</span>
+              <span class="spec-val">${isFr ? '20 – 150 Go' : '20 – 150 GB'}</span>
+              <p class="spec-desc">${isFr ? 'Selon vos mondes. Les anciennes sauvegardes ne doublent pas la place.' : 'Depends on your worlds. Older saves don’t double disk usage.'}</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="opensource-banner">
+          <div class="opensource-copy">
+            <div class="opensource-badge">${CODE_ICON}${isFr ? '100 % open source' : '100% open source'}</div>
+            <h3>${isFr ? 'Tout le projet est ouvert et transparent.' : 'Everything is open source and transparent.'}</h3>
+            <p>${isFr ? 'Le launcher, l’image serveur <code>ghcr.io/kaz-sh/kore-server:latest</code> et cette documentation sont entièrement <strong>open source</strong>. L’intégralité du code a été générée par IA : les retours, corrections et contributions sont accueillis avec grand plaisir.' : 'The launcher, the server image <code>ghcr.io/kaz-sh/kore-server:latest</code>, and this documentation are completely <strong>open source</strong>. The entire codebase was generated by AI — feedback, fixes, and contributions are very welcome.'}</p>
+          </div>
+          <a class="btn btn-ghost" href="${REPO_URL}" target="_blank" rel="noopener noreferrer">${GITHUB_ICON}${isFr ? 'Voir le dépôt GitHub' : 'View GitHub repository'}</a>
+        </div>
       </div>
     </section>
 
-    <section class="section">
-      <h2 class="section-heading">${escapeHtml(copy.pillarsTitle)}</h2>
-      <p class="section-sub">${escapeHtml(copy.pillarsSub)}</p>
-      <div class="pillars-grid">
-        ${pillarsHtml}
+    <hr class="x-divider">
+
+    <section class="x-section reveal" id="${demoId}">
+      <div class="wrap">
+        <div class="x-head">
+          <span class="x-eyebrow">Interface</span>
+          <h2 class="x-title">${isFr ? 'Testez le vrai launcher <span class="grad">directement ici.</span>' : 'Try the real launcher <span class="grad">right here.</span>'}</h2>
+          <p class="x-sub">${isFr
+            ? 'Cliquez librement dans une réplique fidèle de l’application : lancez un modpack, simulez une session hôte ou ouvrez le Panel Admin avec le compte fictif.'
+            : 'Click freely inside a faithful replica of the app: pick a modpack, simulate hosting a session, or open the Admin Panel using the mock account.'}</p>
+        </div>
+
+        <div class="demo-shell">
+          <div class="demo-toolbar">
+            <div class="demo-toolbar-left">
+              <div class="demo-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <span class="demo-badge">${isFr ? 'Démo interactive' : 'Interactive demo'}</span>
+            </div>
+            <div class="demo-pills" role="group" aria-label="${isFr ? 'Vues de la démo' : 'Demo views'}">
+              <button type="button" class="demo-pill active" data-demo-jump="play">${isFr ? 'Jouer' : 'Play'}</button>
+              <button type="button" class="demo-pill" data-demo-jump="host">${isFr ? 'Serveur hôte' : 'Host'}</button>
+              <button type="button" class="demo-pill" data-demo-jump="admin">${isFr ? 'Panel Admin' : 'Admin Panel'}</button>
+              <button type="button" class="demo-pill" data-demo-jump="settings">${isFr ? 'Réglages' : 'Settings'}</button>
+            </div>
+          </div>
+          <iframe id="kore-demo-iframe" class="demo-iframe" src="${demoSrc}" title="${isFr ? 'Démo interactive KORE Launcher' : 'Interactive KORE Launcher demo'}"></iframe>
+        </div>
+        <p class="demo-hint">${isFr
+          ? `Compte fictif : <code>Alex</code> · Mot de passe admin : <code>admin</code> · Simulation 100 % locale · <a href="${demoSrc}" target="_blank" rel="noopener noreferrer">Ouvrir en plein écran</a>`
+          : `Mock account: <code>Alex</code> · Admin password: <code>admin</code> · 100% local simulation · <a href="${demoSrc}" target="_blank" rel="noopener noreferrer">Open fullscreen</a>`}</p>
       </div>
     </section>
 
-    <section class="section">
-      <h2 class="section-heading">${escapeHtml(copy.rolesTitle)}</h2>
-      <p class="section-sub">${escapeHtml(copy.rolesSub)}</p>
-      <div class="roles-grid">
-        <div class="role-panel">
-          <span class="role-pill role-pill-player">${escapeHtml(copy.playerBadge)}</span>
-          <h3>${escapeHtml(copy.playerTitle)}</h3>
-          <p>${escapeHtml(copy.playerDesc)}</p>
-          <ul class="role-links">
-            ${copy.playerLinks.map((l) => `<li><a href="${l.href}"><span>${escapeHtml(l.label)}</span><span class="meta">${escapeHtml(l.meta)}</span></a></li>`).join('')}
-          </ul>
-        </div>
-        <div class="role-panel role-admin">
-          <span class="role-pill role-pill-admin">${escapeHtml(copy.adminBadge)}</span>
-          <h3>${escapeHtml(copy.adminTitle)}</h3>
-          <p>${escapeHtml(copy.adminDesc)}</p>
-          <ul class="role-links">
-            ${copy.adminLinks.map((l) => `<li><a href="${l.href}"><span>${escapeHtml(l.label)}</span><span class="meta">${escapeHtml(l.meta)}</span></a></li>`).join('')}
-          </ul>
-        </div>
-      </div>
-    </section>
+    <hr class="x-divider">
 
-    <section class="section">
-      <h2 class="section-heading">${escapeHtml(copy.galleryTitle)}</h2>
-      <p class="section-sub">${escapeHtml(copy.gallerySub)}</p>
-      <div class="gallery-grid">
-        ${galleryHtml}
+    <section class="x-section reveal" id="${startId}">
+      <div class="wrap">
+        <div class="x-head">
+          <span class="x-eyebrow">${isFr ? 'Comment s’organiser' : 'How it works for groups'}</span>
+          <h2 class="x-title">${isFr ? 'Un seul admin suffit <span class="grad">pour tout le groupe.</span>' : 'One admin is enough <span class="grad">for everyone.</span>'}</h2>
+          <p class="x-sub">${isFr
+            ? 'Pas besoin d’être informaticien : une seule personne suit le guide d’installation une fois pour toutes. Tous les autres se contentent de jouer.'
+            : 'No IT background required: one person follows the setup guide once and for all. Everyone else just plays.'}</p>
+        </div>
+
+        <div class="roles-grid">
+          <div class="role-panel">
+            <span class="role-kicker">${isFr ? 'Tous les autres joueurs' : 'All other players'}</span>
+            <h3>${isFr ? 'Joueurs & hôtes' : 'Players & hosts'}</h3>
+            <p>${isFr
+              ? 'Rien à installer côté serveur ni aucune commande à taper. Vous importez le fichier <code>.kore</code> reçu de l’admin, vous jouez — et vous pouvez lancer la partie quand vous voulez.'
+              : 'Nothing to configure on the server and zero commands to run. Import the <code>.kore</code> file your admin sends, play — and host a session whenever you like.'}</p>
+            <ul class="role-links">
+              <li><a href="${dlUrl}"><span>${isFr ? 'Télécharger (Launcher & Java 21)' : 'Download (Launcher & Java 21)'}</span><span aria-hidden="true">→</span></a></li>
+              <li><a href="${docsBase}${isFr ? 'installation-utilisateur.html' : 'user-installation.html'}"><span>${isFr ? 'Guide d’installation joueur' : 'Player Installation Guide'}</span><span aria-hidden="true">→</span></a></li>
+              <li><a href="${docsBase}troubleshooting.html"><span>${isFr ? 'Dépannage rapide' : 'Quick Troubleshooting'}</span><span aria-hidden="true">→</span></a></li>
+            </ul>
+          </div>
+          <div class="role-panel role-admin">
+            <span class="role-kicker">${isFr ? '1 personne dans le groupe (sans expérience requise)' : '1 person in the group (no experience required)'}</span>
+            <h3>${isFr ? 'L’administrateur' : 'The administrator'}</h3>
+            <p>${isFr
+              ? 'Son rôle est très simple et guidé clic par clic : installer une seule fois le stockage (gratuit sur Oracle ou sur un serveur déjà chez vous), partager le fichier <code>.kore</code>, ajouter les mods et restaurer une sauvegarde si besoin.'
+              : 'Their job is simple and click-by-click: set up the storage once (free on Oracle or on a server you already own), share the <code>.kore</code> file, add mods, and restore a save if needed.'}</p>
+            <ul class="role-links">
+              <li><a href="${docsBase}${isFr ? 'installation-administrateur.html' : 'admin-installation.html'}"><span>${isFr ? 'Guide admin' : 'Admin Guide'}</span><span aria-hidden="true">→</span></a></li>
+              <li><a href="${docsBase}${isFr ? 'panel-administrateur.html' : 'admin-panel.html'}"><span>${isFr ? 'Découvrir le Panel Administrateur' : 'Explore the Admin Panel'}</span><span aria-hidden="true">→</span></a></li>
+              <li><a href="${docsBase}${isFr ? 'arborescence-stockage.html' : 'storage-structure.html'}"><span>${isFr ? 'Organisation du stockage' : 'How storage is organized'}</span><span aria-hidden="true">→</span></a></li>
+            </ul>
+          </div>
+        </div>
       </div>
     </section>
   </main>
-
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <div class="footer-brand">
-        <a class="brand" href="${p}${isFr ? 'index.html' : 'en/index.html'}">
-          <span class="brand-mark" aria-hidden="true"><span class="brand-k">K</span></span>
-          <span class="brand-label">KORE Launcher</span>
-        </a>
-        <p>${escapeHtml(copy.footerDesc)}</p>
-        <div class="stack-list">
-          <span class="stack-chip">Electron 45</span>
-          <span class="stack-chip">ssh2-sftp-client</span>
-          <span class="stack-chip">Hyperswarm</span>
-          <span class="stack-chip">Docker amd64/arm64</span>
-          <span class="stack-chip">TailwindCSS</span>
-        </div>
-      </div>
-      <div class="footer-col">
-        <h4>${escapeHtml(copy.footerDocs)}</h4>
-        <ul>
-          ${copy.footerLinks.map((l) => `<li><a href="${l.href}">${escapeHtml(l.label)}</a></li>`).join('')}
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>${escapeHtml(copy.footerProject)}</h4>
-        <ul>
-          ${copy.footerProjectLinks.map((l) => `<li><a href="${l.href}" target="_blank" rel="noopener noreferrer">${escapeHtml(l.label)}</a></li>`).join('')}
-        </ul>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <span>${escapeHtml(copy.footerLegal)}</span>
-      <span><a href="${p}index.html">FR</a> · <a href="${p}en/index.html">EN</a></span>
-    </div>
-  </footer>`;
+  ${renderFooter(lang, outFile, altOut)}`;
 
   return renderShell({
     lang,
-    title: copy.title,
-    description: copy.desc,
+    title: isFr ? 'KORE Launcher — Votre monde Minecraft, gratuit et sans hôte fixe.' : 'KORE Launcher — Your Minecraft world, free and anyone can host.',
+    description: isFr
+      ? "Jouez à Minecraft moddé entre amis sans jamais payer de serveur : contrairement à Essential, n'importe qui peut lancer la partie à tour de rôle grâce à un petit stockage gratuit (Oracle ou votre propre serveur)."
+      : 'Play modded Minecraft with friends without ever paying for a server: unlike Essential, anyone can host in turns using tiny free storage (Oracle Always Free or your own server).',
     outFile,
     altOut,
     activeNav: 'home',
     showMenuBtn: false,
+    isDocs: false,
     bodyContent,
     is404: false
   });
@@ -1154,13 +1358,14 @@ function renderLanding(lang) {
 function render404() {
   const bodyContent = `
   <main class="notfound">
-    <div class="notfound-code">404</div>
+    <div class="notfound-code">ERREUR 404</div>
     <h1>Page introuvable / Page not found</h1>
     <p>Cette page n’existe pas ou a été déplacée. Revenez à l’accueil ou utilisez la recherche (Ctrl+K).</p>
     <div class="notfound-actions">
       <a class="btn btn-primary" href="/index.html">Accueil (FR)</a>
-      <a class="btn btn-secondary" href="/en/index.html">Home (EN)</a>
-      <a class="btn btn-secondary" href="/docs/index.html">Wiki</a>
+      <a class="btn btn-ghost" href="/en/index.html">Home (EN)</a>
+      <a class="btn btn-ghost" href="/download.html">Télécharger</a>
+      <a class="btn btn-ghost" href="/docs/index.html">Wiki</a>
     </div>
   </main>`;
 
@@ -1172,6 +1377,7 @@ function render404() {
     altOut: 'en/index.html',
     activeNav: '',
     showMenuBtn: false,
+    isDocs: true,
     bodyContent,
     is404: true
   });
@@ -1186,13 +1392,31 @@ function writeFile(relPath, content) {
 }
 
 function build() {
-  const searchIndex = [];
+  const searchIndex = [
+    {
+      lang: 'fr',
+      isPage: true,
+      title: 'Télécharger',
+      section: 'Launcher & Java 21 Oracle',
+      category: 'Démarrer',
+      url: 'download.html',
+      snippet: 'Télécharger KORE Launcher (.exe) pour Windows 10/11 sur GitHub Releases et Java 21 sur Oracle. 100 % gratuit et open source.'
+    },
+    {
+      lang: 'en',
+      isPage: true,
+      title: 'Download',
+      section: 'Launcher & Oracle Java 21',
+      category: 'Getting started',
+      url: 'en/download.html',
+      snippet: 'Download KORE Launcher (.exe) for Windows 10/11 on GitHub Releases and Oracle Java 21. 100% free and open source.'
+    }
+  ];
 
   for (const page of DOC_PAGES) {
     const raw = fs.readFileSync(path.join(ROOT, page.src), 'utf8');
     const parsed = parseMarkdown(raw, page);
-    const html = renderDocPage(page, parsed);
-    writeFile(page.out, html);
+    writeFile(page.out, renderDocPage(page, parsed));
 
     const groupObj = GROUPS[page.lang].find((g) => g.id === page.group);
     const category = groupObj ? groupObj.title : '';
@@ -1209,7 +1433,6 @@ function build() {
 
     for (const sec of parsed.sections) {
       if (!sec.id || !sec.title) continue;
-      const snippet = sec.textParts.join(' ').slice(0, 220);
       searchIndex.push({
         lang: page.lang,
         isPage: false,
@@ -1217,20 +1440,19 @@ function build() {
         section: sec.title,
         category,
         url: `${page.out}#${sec.id}`,
-        snippet: snippet || page.description
+        snippet: sec.textParts.join(' ').slice(0, 220) || page.description
       });
     }
   }
 
   writeFile('index.html', renderLanding('fr'));
   writeFile('en/index.html', renderLanding('en'));
+  writeFile('download.html', renderDownload('fr'));
+  writeFile('en/download.html', renderDownload('en'));
   writeFile('404.html', render404());
-  writeFile(
-    'assets/search-index.js',
-    `window.KORE_SEARCH_INDEX = ${JSON.stringify(searchIndex)};\n`
-  );
+  writeFile('assets/search-index.js', `window.KORE_SEARCH_INDEX = ${JSON.stringify(searchIndex)};\n`);
 
-  console.log(`Built ${DOC_PAGES.length + 3} HTML pages and ${searchIndex.length} search entries.`);
+  console.log(`Built ${DOC_PAGES.length + 5} HTML pages and ${searchIndex.length} search entries.`);
 }
 
 build();

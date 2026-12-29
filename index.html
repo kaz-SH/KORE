@@ -3,28 +3,24 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>KORE Launcher — Minecraft moddé entre amis, sans serveur payant</title>
-  <meta name="description" content="Launcher Minecraft moddé Host Anywhere : hébergez à tour de rôle sur votre PC, synchronisez mods et sauvegardes en différentiel sur un stockage gratuit Oracle Cloud Always Free.">
+  <title>KORE Launcher — Votre monde Minecraft, gratuit et sans hôte fixe.</title>
+  <meta name="description" content="Jouez à Minecraft moddé entre amis sans jamais payer de serveur : contrairement à Essential, n'importe qui peut lancer la partie à tour de rôle grâce à un petit stockage gratuit (Oracle ou votre propre serveur).">
   <link rel="icon" href="favicon.ico">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/styles.css">
 </head>
 <body data-base="">
   <header class="topbar">
     <div class="topbar-inner">
       <div class="topbar-left">
-        
         <a class="brand" href="index.html">
           <span class="brand-mark" aria-hidden="true"><span class="brand-k">K</span></span>
-          <span class="brand-label">KORE<span class="brand-suffix"> Launcher</span></span>
+          <span class="brand-label">KORE<span class="brand-suffix">.</span></span>
         </a>
+        <span class="brand-pill">Open source</span>
         <nav class="top-nav" aria-label="Navigation principale">
-          <a href="index.html" aria-current="page">Accueil</a>
           <a href="docs/index.html">Documentation</a>
           <a href="docs/installation-utilisateur.html">Guide joueur</a>
-          <a href="docs/installation-administrateur.html">Installation admin</a>
+          <a href="docs/installation-administrateur.html">Guide admin</a>
           <a href="docs/troubleshooting.html">Dépannage</a>
         </nav>
       </div>
@@ -36,150 +32,409 @@
         </button>
         <div class="lang-switch" role="group" aria-label="Language">
           <a href="#" class="active" hreflang="fr">FR</a>
-          <a href="en/index.html" class="" hreflang="en">EN</a>
+          <a href="en/index.html" hreflang="en">EN</a>
         </div>
-        <a class="icon-btn" href="https://github.com/kaz-SH/KORE_launcher" target="_blank" rel="noopener noreferrer" title="Dépôt GitHub KORE Launcher" aria-label="Dépôt GitHub KORE Launcher">
+        <a class="nav-cta" href="download.html" aria-label="Télécharger">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span class="nav-cta-label">Télécharger</span>
+        </a>
+        <a class="icon-btn" href="https://github.com/kaz-SH/KORE_launcher" target="_blank" rel="noopener noreferrer" title="Code source sur GitHub" aria-label="Code source sur GitHub">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.36.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.79-.01 3.17 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
         </a>
       </div>
     </div>
   </header>
 
-  
-  <main class="landing-main">
-    <section class="hero">
-      <div class="hero-copy">
-        <h1>Jouez à Minecraft moddé entre amis, sans louer de serveur.</h1>
-        <p class="hero-lead">N’importe quel joueur du groupe peut héberger la session sur son PC à tour de rôle. Les mods, versions et sauvegardes se synchronisent automatiquement en différentiel sur une VM gratuite Oracle Cloud Always Free (~10 Mo de RAM).</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="docs/installation-utilisateur.html">Guide joueur</a>
-          <a class="btn btn-secondary" href="docs/installation-administrateur.html">Installer le serveur (0 €)</a>
+  <main>
+    <!-- CENTERED MINIMALIST HERO -->
+    <section class="hero-x">
+      <div class="wrap">
+        <div class="hero-x-center">
+          <div class="pill-row">
+            <span class="mono-pill accent">0 €/mois · Gratuit</span>
+            <span class="mono-pill indigo">Sans hôte fixe</span>
+            <span class="mono-pill">Open source</span>
+          </div>
+          <h1 class="hx-title">Votre monde,<span class="grad">gratuit et sans hôte fixe.</span></h1>
+          <p class="hx-lead">
+            Le but est simple : <strong>ne jamais payer de serveur Minecraft</strong>. Contrairement à <strong>Essential</strong> où le créateur doit toujours rester connecté, ici <strong>n’importe quel ami peut lancer la partie à tour de rôle</strong>. Utilisez un hébergement gratuit chez Oracle — ou directement votre propre petit serveur si vous en avez déjà un.
+          </p>
+          <div class="hx-actions">
+            <a class="btn btn-primary btn-lg" href="#architecture">Comment ça marche</a>
+            <a class="btn btn-ghost btn-lg" href="#apercu">Tester la démo</a>
+          </div>
+          <div class="hx-meta">
+            <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>0 € à vie</span>
+            <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>N’importe qui peut héberger</span>
+            <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Tout se fait dans l’interface</span>
+          </div>
         </div>
-        <p class="hero-note">Transparence : l’intégralité du code de KORE Launcher a été générée par IA. Des bugs ou imperfections peuvent subsister — les retours et contributions sont les bienvenus sur <a href="https://github.com/kaz-SH/KORE_launcher" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
       </div>
-      <div class="hero-media">
-        <button type="button" class="frame-btn" data-lightbox aria-label="Écran principal de KORE Launcher (sélection de modpack, statut session et lancement)">
-          <img src="assets/images/accueil-launcher.png" alt="Écran principal de KORE Launcher (sélection de modpack, statut session et lancement)">
-        </button>
+      <a class="hero-scroll-cue" href="#architecture">
+        <span>Défiler</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </a>
+    </section>
+
+    <hr class="x-divider">
+
+    <!-- INTERACTIVE GRAPH WITH 3-STEP SLIDER + FIREWALL RELAY SIMULATION -->
+    <section class="x-section reveal" id="architecture">
+      <div class="wrap">
+        <div class="x-head">
+          <span class="x-eyebrow">Comment ça marche</span>
+          <h2 class="x-title">Tout le groupe joue, <span class="grad">zéro abonnement.</span></h2>
+          <p class="x-sub">Déplacez le curseur ci-dessous pour voir comment la partie passe d’un ami à l’autre — et testez le bouton pare-feu pour voir le relais SSH prendre automatiquement le relais.</p>
+        </div>
+
+        <div class="arch-graph-panel" id="arch-graph-panel" data-phase="0" data-firewall="off">
+          <div class="arch-graph-head">
+            <h3>Le cycle d’une partie</h3>
+            <div class="graph-legend">
+              <span class="graph-legend-item"><span class="legend-swatch emerald"></span>Partie en direct</span>
+              <span class="graph-legend-item"><span class="legend-swatch indigo"></span>Sauvegarde des modifs</span>
+              <span class="graph-legend-item"><span class="legend-swatch cyan"></span>Relais SSH (0 réglage box)</span>
+              <span class="graph-legend-item"><span class="legend-swatch rose"></span>Bloqué par pare-feu</span>
+            </div>
+          </div>
+
+          <svg class="arch-graph-svg" viewBox="0 0 960 310" fill="none" role="img" aria-label="Graphe interactif montrant le passage de relais entre Alex et Léa et le basculement automatique sur le relais SSH en cas de blocage pare-feu">
+            <defs>
+              <filter id="ag-glow" x="-40%" y="-40%" width="180%" height="180%">
+                <feGaussianBlur stdDeviation="3" result="b"/>
+                <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+
+            <!-- Edge: Alex <-> Friends (Direct, can be blocked by firewall) -->
+            <g class="ag-edge" data-edge="alex-play">
+              <path id="ag-alex-play" class="ag-direct-base" d="M 260 80 L 368 80" stroke="rgba(52,211,153,0.45)" stroke-width="2.4"/>
+              <path d="M 260 80 L 368 80" stroke="#34d399" stroke-width="2.4" class="graph-edge-flow"/>
+              <circle class="ag-direct-dot" r="4.5" fill="#34d399" filter="url(#ag-glow)">
+                <animateMotion dur="1.8s" repeatCount="indefinite"><mpath href="#ag-alex-play"/></animateMotion>
+              </circle>
+              <g class="ag-live-pill">
+                <rect x="272" y="42" width="84" height="22" rx="11" fill="#0d121f" stroke="rgba(52,211,153,0.4)"/>
+                <text x="314" y="57" text-anchor="middle" fill="#6ee7b7" font-family="Geist Mono, monospace" font-size="10.5">En direct</text>
+              </g>
+              <g class="ag-blocked-badge">
+                <circle cx="314" cy="80" r="12" fill="#2a0f14" stroke="#f87171" stroke-width="1.8"/>
+                <path d="M 309 75 L 319 85 M 319 75 L 309 85" stroke="#fca5a5" stroke-width="2" stroke-linecap="round"/>
+                <rect x="274" y="42" width="80" height="22" rx="11" fill="#2a0f14" stroke="rgba(248,113,113,0.65)"/>
+                <text x="314" y="57" text-anchor="middle" fill="#fca5a5" font-family="Geist Mono, monospace" font-size="10.5">Bloqué</text>
+              </g>
+            </g>
+
+            <!-- Edge: Lea <-> Friends (Direct, can be blocked by firewall) -->
+            <g class="ag-edge" data-edge="lea-play">
+              <path id="ag-lea-play" class="ag-direct-base" d="M 700 80 L 592 80" stroke="rgba(52,211,153,0.45)" stroke-width="2.4"/>
+              <path d="M 700 80 L 592 80" stroke="#34d399" stroke-width="2.4" class="graph-edge-flow"/>
+              <circle class="ag-direct-dot" r="4.5" fill="#34d399" filter="url(#ag-glow)">
+                <animateMotion dur="1.8s" repeatCount="indefinite"><mpath href="#ag-lea-play"/></animateMotion>
+              </circle>
+              <g class="ag-live-pill">
+                <rect x="604" y="42" width="84" height="22" rx="11" fill="#0d121f" stroke="rgba(52,211,153,0.4)"/>
+                <text x="646" y="57" text-anchor="middle" fill="#6ee7b7" font-family="Geist Mono, monospace" font-size="10.5">En direct</text>
+              </g>
+              <g class="ag-blocked-badge">
+                <circle cx="646" cy="80" r="12" fill="#2a0f14" stroke="#f87171" stroke-width="1.8"/>
+                <path d="M 641 75 L 651 85 M 651 75 L 641 85" stroke="#fca5a5" stroke-width="2" stroke-linecap="round"/>
+                <rect x="606" y="42" width="80" height="22" rx="11" fill="#2a0f14" stroke="rgba(248,113,113,0.65)"/>
+                <text x="646" y="57" text-anchor="middle" fill="#fca5a5" font-family="Geist Mono, monospace" font-size="10.5">Bloqué</text>
+              </g>
+            </g>
+
+            <!-- Edge: Alex -> Storage (Auto save) -->
+            <g class="ag-edge" data-edge="alex-save">
+              <path id="ag-alex-save" d="M 148 126 Q 168 236 348 236" stroke="rgba(129,140,248,0.45)" stroke-width="2.2"/>
+              <path d="M 148 126 Q 168 236 348 236" stroke="#818cf8" stroke-width="2.2" class="graph-edge-flow slow"/>
+              <circle r="4.5" fill="#818cf8" filter="url(#ag-glow)">
+                <animateMotion dur="2.5s" repeatCount="indefinite"><mpath href="#ag-alex-save"/></animateMotion>
+              </circle>
+              <rect x="122" y="188" width="142" height="24" rx="12" fill="#0d121f" stroke="rgba(129,140,248,0.42)"/>
+              <text x="193" y="204" text-anchor="middle" fill="#c7d2fe" font-family="Geist Mono, monospace" font-size="10.5">Sauvegarde auto</text>
+            </g>
+
+            <!-- Edge: Storage -> Lea (Sync world) -->
+            <g class="ag-edge" data-edge="storage-lea">
+              <path id="ag-storage-lea" d="M 612 236 Q 792 236 812 126" stroke="rgba(129,140,248,0.45)" stroke-width="2.2"/>
+              <path d="M 612 236 Q 792 236 812 126" stroke="#818cf8" stroke-width="2.2" class="graph-edge-flow slow"/>
+              <circle r="4.5" fill="#c7d2fe" filter="url(#ag-glow)">
+                <animateMotion dur="2.5s" repeatCount="indefinite"><mpath href="#ag-storage-lea"/></animateMotion>
+              </circle>
+              <rect x="698" y="188" width="136" height="24" rx="12" fill="#0d121f" stroke="rgba(129,140,248,0.42)"/>
+              <text x="766" y="204" text-anchor="middle" fill="#c7d2fe" font-family="Geist Mono, monospace" font-size="10.5">Monde à jour</text>
+            </g>
+
+            <!-- Firewall Detour Edge: Alex -> Storage (SSH Relay) -->
+            <g class="ag-edge" data-edge="fw-alex-relay">
+              <path id="ag-fw-alex-relay" d="M 196 126 Q 230 212 348 212" stroke="rgba(56,189,248,0.34)" stroke-width="2.4"/>
+              <path d="M 196 126 Q 230 212 348 212" stroke="#38bdf8" stroke-width="2.6" class="graph-edge-flow"/>
+              <circle r="4.5" fill="#38bdf8" filter="url(#ag-glow)">
+                <animateMotion dur="1.6s" repeatCount="indefinite"><mpath href="#ag-fw-alex-relay"/></animateMotion>
+              </circle>
+              <rect x="198" y="164" width="118" height="22" rx="11" fill="#0b1524" stroke="rgba(56,189,248,0.65)"/>
+              <text x="257" y="179" text-anchor="middle" fill="#7dd3fc" font-family="Geist Mono, monospace" font-size="10.5">Via relais SSH</text>
+            </g>
+
+            <!-- Firewall Detour Edge: Lea -> Storage (SSH Relay) -->
+            <g class="ag-edge" data-edge="fw-lea-relay">
+              <path id="ag-fw-lea-relay" d="M 764 126 Q 730 212 612 212" stroke="rgba(56,189,248,0.34)" stroke-width="2.4"/>
+              <path d="M 764 126 Q 730 212 612 212" stroke="#38bdf8" stroke-width="2.6" class="graph-edge-flow"/>
+              <circle r="4.5" fill="#38bdf8" filter="url(#ag-glow)">
+                <animateMotion dur="1.6s" repeatCount="indefinite"><mpath href="#ag-fw-lea-relay"/></animateMotion>
+              </circle>
+              <rect x="644" y="164" width="118" height="22" rx="11" fill="#0b1524" stroke="rgba(56,189,248,0.65)"/>
+              <text x="703" y="179" text-anchor="middle" fill="#7dd3fc" font-family="Geist Mono, monospace" font-size="10.5">Via relais SSH</text>
+            </g>
+
+            <!-- Edge: Relay fallback (Storage -> Friends) -->
+            <g class="ag-edge" data-edge="relay-fallback">
+              <path id="ag-relay-a" d="M 480 194 L 480 126" stroke="rgba(56,189,248,0.38)" stroke-width="2" stroke-dasharray="5 5"/>
+              <path d="M 480 194 L 480 126" stroke="#38bdf8" stroke-width="2.6" class="graph-edge-flow ag-relay-active-line"/>
+              <circle r="4" fill="#38bdf8" filter="url(#ag-glow)">
+                <animateMotion dur="1.5s" repeatCount="indefinite"><mpath href="#ag-relay-a"/></animateMotion>
+              </circle>
+              <rect x="418" y="149" width="124" height="22" rx="11" fill="#0d121f" stroke="rgba(56,189,248,0.45)"/>
+              <text id="ag-relay-label" x="480" y="164" text-anchor="middle" fill="#7dd3fc" font-family="Geist Mono, monospace" font-size="10.5">Relais auto</text>
+            </g>
+
+            <!-- Node: PC d'Alex -->
+            <g class="ag-node" data-node="alex">
+              <rect class="node-box" x="36" y="34" width="224" height="92" rx="16" fill="#121724" stroke="rgba(52,211,153,0.55)" stroke-width="1.4"/>
+              <circle class="graph-live-dot" cx="58" cy="60" r="4.5" fill="#34d399"/>
+              <text x="72" y="64" fill="#f4f6f8" font-family="Geist, sans-serif" font-size="15" font-weight="600">PC d’Alex</text>
+              <text id="ag-alex-sub" x="54" y="88" fill="#6ee7b7" font-family="Geist Mono, monospace" font-size="11">Hôte ce soir</text>
+              <text id="ag-alex-desc" x="54" y="108" fill="#a2abb8" font-family="Geist, sans-serif" font-size="11.5">Fait tourner la partie</text>
+            </g>
+
+            <!-- Node: Friends -->
+            <g class="ag-node" data-node="friends">
+              <rect class="node-box" x="368" y="34" width="224" height="92" rx="16" fill="#121724" stroke="rgba(56,189,248,0.45)" stroke-width="1.4"/>
+              <circle cx="390" cy="60" r="4.5" fill="#38bdf8"/>
+              <text x="404" y="64" fill="#f4f6f8" font-family="Geist, sans-serif" font-size="15" font-weight="600">Les autres joueurs</text>
+              <text id="ag-friends-sub" x="386" y="88" fill="#7dd3fc" font-family="Geist Mono, monospace" font-size="11">Rejoignent Alex</text>
+              <text x="386" y="108" fill="#a2abb8" font-family="Geist, sans-serif" font-size="11.5">Aucun port box à ouvrir</text>
+            </g>
+
+            <!-- Node: PC de Léa -->
+            <g class="ag-node" data-node="lea">
+              <rect class="node-box" x="700" y="34" width="224" height="92" rx="16" fill="#121724" stroke="rgba(129,140,248,0.4)" stroke-width="1.4"/>
+              <circle cx="722" cy="60" r="4.5" fill="#818cf8"/>
+              <text x="736" y="64" fill="#f4f6f8" font-family="Geist, sans-serif" font-size="15" font-weight="600">PC de Léa</text>
+              <text id="ag-lea-sub" x="718" y="88" fill="#c7d2fe" font-family="Geist Mono, monospace" font-size="11">En attente</text>
+              <text id="ag-lea-desc" x="718" y="108" fill="#a2abb8" font-family="Geist, sans-serif" font-size="11.5">Pas besoin d’elle ce soir</text>
+            </g>
+
+            <!-- Node: Shared Storage -->
+            <g class="ag-node" data-node="storage">
+              <rect class="node-box" x="348" y="194" width="264" height="94" rx="18" fill="#151b2e" stroke="rgba(129,140,248,0.65)" stroke-width="1.6"/>
+              <text x="480" y="224" text-anchor="middle" fill="#f4f6f8" font-family="Geist, sans-serif" font-size="15.5" font-weight="600">Stockage partagé (0 €)</text>
+              <text x="480" y="246" text-anchor="middle" fill="#6ee7b7" font-family="Geist Mono, monospace" font-size="11">Oracle gratuit · ou votre serveur</text>
+              <text id="ag-storage-sub" x="480" y="268" text-anchor="middle" fill="#a2abb8" font-family="Geist, sans-serif" font-size="11.5">En veille · Prêt</text>
+            </g>
+          </svg>
+
+          <!-- Interactive 3-Step Timeline Slider + Firewall Block Toggle -->
+          <div class="arch-slider-box">
+            <input type="range" id="arch-phase-slider" class="arch-slider" min="0" max="2" step="1" value="0" aria-label="Étapes d’une session KORE">
+            <div class="arch-slider-steps" role="group" aria-label="Choisir une étape">
+              <button type="button" class="arch-step-btn active" data-arch-step="0" aria-pressed="true">1. Alex héberge ce soir</button>
+              <button type="button" class="arch-step-btn" data-arch-step="1" aria-pressed="false">2. Sauvegarde auto</button>
+              <button type="button" class="arch-step-btn" data-arch-step="2" aria-pressed="false">3. Léa reprend demain</button>
+            </div>
+            <div class="arch-slider-footer">
+              <button type="button" id="arch-fw-toggle" class="arch-fw-toggle" aria-pressed="false">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="9" y1="9" x2="15" y2="15"/><line x1="15" y1="9" x2="9" y2="15"/></svg>
+                <span id="arch-fw-label">Simuler un blocage pare-feu</span>
+              </button>
+              <span id="arch-fw-pill" class="arch-fw-pill" hidden></span>
+            </div>
+            <p class="arch-graph-note" id="arch-phase-desc"><strong>Ce soir :</strong> Alex clique sur « Héberger ». Son PC fait tourner Minecraft et les autres amis rejoignent en un clic — zéro port à ouvrir sur la box.</p>
+          </div>
+        </div>
+
+        <div class="mini-grid-3">
+          <div class="mini-card">
+            <span class="mini-card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+            <h3>Un seul fichier d’invitation</h3>
+            <p>Votre admin vous envoie un petit fichier <code>.kore</code> à importer au premier lancement. Aucun mot de passe serveur à retenir et vos accès restent protégés automatiquement.</p>
+          </div>
+          <div class="mini-card">
+            <span class="mini-card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <h3>Sauvegardes automatiques</h3>
+            <p>À la fin de chaque session, vos progrès sont envoyés tout seuls et l’historique est conservé. Si un souci arrive, l’admin restaure une ancienne sauvegarde en un clic.</p>
+          </div>
+          <div class="mini-card">
+            <span class="mini-card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/></svg></span>
+            <h3>Tout se fait dans l’interface</h3>
+            <p>Pas besoin de toucher à un terminal ni de taper des commandes : ajout de mods, réglages du serveur, mises à jour du launcher et console en direct sont intégrés dans l’app.</p>
+          </div>
+        </div>
+
+        <!-- Realistic Specs + Zero Cost / Existing Server Choice -->
+        <div class="specs-panel">
+          <div class="specs-head">
+            <h3>Gratuit à vie — ou sur votre propre machine</h3>
+            <p>Le but est de <strong>ne rien payer</strong>. Si vous avez déjà un petit serveur, un <strong>Raspberry Pi</strong> ou un mini-PC chez vous, posez-y simplement le stockage : vous évitez ainsi l’installation un peu longue d’<strong>Oracle gratuit</strong>.</p>
+          </div>
+          <div class="specs-grid">
+            <div class="spec-item">
+              <span class="spec-label">Coût</span>
+              <span class="spec-val accent">0 €/mois</span>
+              <p class="spec-desc">Oracle gratuit à vie, ou votre propre machine déjà dispo à la maison.</p>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">Processeur</span>
+              <span class="spec-val">1 cœur</span>
+              <p class="spec-desc">Le jeu ne tourne pas dessus : sert juste à garder vos fichiers.</p>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">Mémoire RAM</span>
+              <span class="spec-val">512 Mo – 1 Go</span>
+              <p class="spec-desc">Réaliste pour faire tourner le système et garder des transferts fluides.</p>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">Espace disque</span>
+              <span class="spec-val">20 – 150 Go</span>
+              <p class="spec-desc">Selon vos mondes. Les anciennes sauvegardes ne doublent pas la place.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="opensource-banner">
+          <div class="opensource-copy">
+            <div class="opensource-badge">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              100 % open source
+            </div>
+            <h3>Tout le projet est ouvert et transparent.</h3>
+            <p>Le launcher, l’image serveur <code>ghcr.io/kaz-sh/kore-server:latest</code> et cette documentation sont entièrement <strong>open source</strong>. L’intégralité du code a été générée par IA : les retours, corrections et contributions sont accueillis avec grand plaisir.</p>
+          </div>
+          <a class="btn btn-ghost" href="https://github.com/kaz-SH/KORE_launcher" target="_blank" rel="noopener noreferrer">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.36.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.79-.01 3.17 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+            Voir le dépôt GitHub
+          </a>
+        </div>
       </div>
     </section>
 
-    <section class="section">
-      <h2 class="section-heading">Pourquoi KORE Launcher ?</h2>
-      <p class="section-sub">Quatre choix techniques pour éviter les serveurs payants, les .zip partagés à la main et les ports de box ouverts.</p>
-      <div class="pillars-grid">
-        
-      <div class="pillar">
-        <div class="pillar-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
-        <h3>Host Anywhere (0 €/mois)</h3>
-        <p>La puissance de calcul vient du PC de l’hôte. Le stockage centralisé tourne sur un petit NAS ou une VM gratuite <strong>Oracle Cloud Always Free</strong> avec Docker.</p>
-      </div>
-      <div class="pillar">
-        <div class="pillar-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg></div>
-        <h3>Synchronisation différentielle</h3>
-        <p>Seul le premier transfert est long. Ensuite, le cache MD5 local et les liens physiques SFTP (<code>hardlink@openssh.com</code>) n’envoient que les fichiers modifiés, avec verrouillage <code>start.txt</code>.</p>
-      </div>
-      <div class="pillar">
-        <div class="pillar-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg></div>
-        <h3>Zéro terminal pour les joueurs</h3>
-        <p>Installez le launcher, importez l’unique fichier <code>.kore</code> fourni par votre admin, connectez votre compte Microsoft puis cliquez sur Rejoindre et Lancer. P2P Hyperswarm et relais Reverse SSH sont automatiques.</p>
-      </div>
-      <div class="pillar">
-        <div class="pillar-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
-        <h3>Sécurité par défaut</h3>
-        <p>Authentification SSH par clé <strong>Ed25519</strong> dans un fichier scellé AES-256-GCM (<code>.kore</code>), coffre local <strong>Windows DPAPI</strong> et moteur SFTP 100 % en mémoire sans WinSCP.</p>
-      </div>
+    <hr class="x-divider">
+
+    <!-- LIVE INTERACTIVE LAUNCHER DEMO (EXACT REAL UI) -->
+    <section class="x-section reveal" id="apercu">
+      <div class="wrap">
+        <div class="x-head">
+          <span class="x-eyebrow">Interface</span>
+          <h2 class="x-title">Testez le vrai launcher <span class="grad">directement ici.</span></h2>
+          <p class="x-sub">Cliquez librement dans une réplique fidèle de l’application : lancez un modpack, simulez une session hôte ou ouvrez le Panel Admin avec le compte fictif.</p>
+        </div>
+
+        <div class="demo-shell">
+          <div class="demo-toolbar">
+            <div class="demo-toolbar-left">
+              <div class="demo-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <span class="demo-badge">Démo interactive</span>
+            </div>
+            <div class="demo-pills" role="group" aria-label="Vues de la démo">
+              <button type="button" class="demo-pill active" data-demo-jump="play">Jouer</button>
+              <button type="button" class="demo-pill" data-demo-jump="host">Serveur hôte</button>
+              <button type="button" class="demo-pill" data-demo-jump="admin">Panel Admin</button>
+              <button type="button" class="demo-pill" data-demo-jump="settings">Réglages</button>
+            </div>
+          </div>
+          <iframe id="kore-demo-iframe" class="demo-iframe" src="demo/launcher.html" title="Démo interactive KORE Launcher"></iframe>
+        </div>
+        <p class="demo-hint">Compte fictif : <code>Alex</code> · Mot de passe admin : <code>admin</code> · Simulation 100 % locale · <a href="demo/launcher.html" target="_blank" rel="noopener noreferrer">Ouvrir en plein écran</a></p>
       </div>
     </section>
 
-    <section class="section">
-      <h2 class="section-heading">Par où commencer ?</h2>
-      <p class="section-sub">Choisissez le parcours correspondant à votre rôle dans le groupe.</p>
-      <div class="roles-grid">
-        <div class="role-panel">
-          <span class="role-pill role-pill-player">Joueurs &amp; hôtes</span>
-          <h3>Rejoindre ou héberger une partie</h3>
-          <p>Aucune configuration serveur ni ligne de commande. Suivez le guide pas à pas pour être prêt en quelques minutes.</p>
-          <ul class="role-links">
-            <li><a href="docs/installation-utilisateur.html"><span>Guide d’installation joueur</span><span class="meta">Java, .kore, jouer</span></a></li><li><a href="docs/troubleshooting.html"><span>Dépannage rapide</span><span class="meta">Java, SSH, crash</span></a></li>
-          </ul>
-        </div>
-        <div class="role-panel role-admin">
-          <span class="role-pill role-pill-admin">Administrateur</span>
-          <h3>Déployer le stockage et gérer les modpacks</h3>
-          <p>Installez le conteneur Docker sur Oracle Cloud Always Free (0 €/mois) puis administrez tout depuis le launcher.</p>
-          <ul class="role-links">
-            <li><a href="docs/installation-administrateur.html"><span>Installation Oracle Cloud + Docker</span><span class="meta">16 captures incluses</span></a></li><li><a href="docs/panel-administrateur.html"><span>Panel Administrateur</span><span class="meta">7 onglets</span></a></li><li><a href="docs/arborescence-stockage.html"><span>Architecture /serveur</span><span class="meta">Fichiers &amp; volumes</span></a></li>
-          </ul>
-        </div>
-      </div>
-    </section>
+    <hr class="x-divider">
 
-    <section class="section">
-      <h2 class="section-heading">Aperçu de l’interface</h2>
-      <p class="section-sub">Cliquez sur une capture pour l’agrandir.</p>
-      <div class="gallery-grid">
-        
-      <figure class="gallery-card">
-        <button type="button" data-lightbox aria-label="Écran principal — sélection du modpack et lancement">
-          <img src="assets/images/accueil-launcher.png" alt="Écran principal — sélection du modpack et lancement" loading="lazy">
-        </button>
-        <figcaption>Écran principal — sélection du modpack et lancement</figcaption>
-      </figure>
-      <figure class="gallery-card">
-        <button type="button" data-lightbox aria-label="Onglet Serveur hôte — démarrer, arrêter et synchroniser">
-          <img src="assets/images/hebergement-serveur.png" alt="Onglet Serveur hôte — démarrer, arrêter et synchroniser" loading="lazy">
-        </button>
-        <figcaption>Onglet Serveur hôte — démarrer, arrêter et synchroniser</figcaption>
-      </figure>
-      <figure class="gallery-card">
-        <button type="button" data-lightbox aria-label="Panel Admin — gestion des mods client et serveur">
-          <img src="assets/images/admin-mods.png" alt="Panel Admin — gestion des mods client et serveur" loading="lazy">
-        </button>
-        <figcaption>Panel Admin — gestion des mods client et serveur</figcaption>
-      </figure>
-      <figure class="gallery-card">
-        <button type="button" data-lightbox aria-label="Panel Admin — console temps réel et stockage VM">
-          <img src="assets/images/admin-console.png" alt="Panel Admin — console temps réel et stockage VM" loading="lazy">
-        </button>
-        <figcaption>Panel Admin — console temps réel et stockage VM</figcaption>
-      </figure>
+    <!-- ROLE START — CLEAR & REASSURING -->
+    <section class="x-section reveal" id="demarrer">
+      <div class="wrap">
+        <div class="x-head">
+          <span class="x-eyebrow">Comment s’organiser</span>
+          <h2 class="x-title">Un seul admin suffit <span class="grad">pour tout le groupe.</span></h2>
+          <p class="x-sub">Pas besoin d’être informaticien : une seule personne suit le guide d’installation une fois pour toutes. Tous les autres se contentent de jouer.</p>
+        </div>
+
+        <div class="roles-grid">
+          <div class="role-panel">
+            <span class="role-kicker">Tous les autres joueurs</span>
+            <h3>Joueurs &amp; hôtes</h3>
+            <p>Rien à installer côté serveur ni aucune commande à taper. Vous importez le fichier <code>.kore</code> reçu de l’admin, vous jouez — et vous pouvez lancer la partie quand vous voulez.</p>
+            <ul class="role-links">
+              <li><a href="download.html"><span>Télécharger (Launcher &amp; Java 21)</span><span aria-hidden="true">→</span></a></li>
+              <li><a href="docs/installation-utilisateur.html"><span>Guide d’installation joueur</span><span aria-hidden="true">→</span></a></li>
+              <li><a href="docs/troubleshooting.html"><span>Dépannage rapide</span><span aria-hidden="true">→</span></a></li>
+            </ul>
+          </div>
+          <div class="role-panel role-admin">
+            <span class="role-kicker">1 personne dans le groupe (sans expérience requise)</span>
+            <h3>L’administrateur</h3>
+            <p>Son rôle est très simple et guidé clic par clic : installer une seule fois le stockage (gratuit sur Oracle ou sur un serveur déjà chez vous), partager le fichier <code>.kore</code>, ajouter les mods et restaurer une sauvegarde si besoin.</p>
+            <ul class="role-links">
+              <li><a href="docs/installation-administrateur.html"><span>Guide admin</span><span aria-hidden="true">→</span></a></li>
+              <li><a href="docs/panel-administrateur.html"><span>Découvrir le Panel Administrateur</span><span aria-hidden="true">→</span></a></li>
+              <li><a href="docs/arborescence-stockage.html"><span>Organisation du stockage</span><span aria-hidden="true">→</span></a></li>
+            </ul>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="footer-inner">
-      <div class="footer-brand">
-        <a class="brand" href="index.html">
-          <span class="brand-mark" aria-hidden="true"><span class="brand-k">K</span></span>
-          <span class="brand-label">KORE Launcher</span>
-        </a>
-        <p>Launcher Minecraft moddé open source pensé pour jouer entre amis sans hébergement payant 24/7.</p>
-        <div class="stack-list">
-          <span class="stack-chip">Electron 45</span>
-          <span class="stack-chip">ssh2-sftp-client</span>
-          <span class="stack-chip">Hyperswarm</span>
-          <span class="stack-chip">Docker amd64/arm64</span>
-          <span class="stack-chip">TailwindCSS</span>
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="index.html">
+            <span class="brand-mark" aria-hidden="true"><span class="brand-k">K</span></span>
+            <span class="brand-label">KORE.</span>
+          </a>
+          <p class="footer-sig">Gratuit, et sans hôte fixe.</p>
+          <div class="footer-tag">0 €/mois · Oracle gratuit ou votre serveur · Open source</div>
+          <p class="footer-desc">Un launcher Minecraft moddé pensé pour jouer entre amis sans jamais payer d’abonnement ni bloquer le PC d’un seul joueur.</p>
+        </div>
+        <div class="footer-cols">
+          <div class="footer-col">
+            <h4>Démarrer</h4>
+            <ul>
+              <li><a href="download.html">Télécharger</a></li>
+              <li><a href="docs/index.html">Sommaire du wiki</a></li>
+              <li><a href="docs/installation-utilisateur.html">Guide joueur</a></li>
+              <li><a href="docs/troubleshooting.html">Dépannage</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Administration</h4>
+            <ul>
+              <li><a href="docs/installation-administrateur.html">Guide admin</a></li>
+              <li><a href="docs/panel-administrateur.html">Panel Administrateur</a></li>
+              <li><a href="docs/arborescence-stockage.html">Organisation du stockage</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Projet</h4>
+            <ul>
+              <li><a href="https://github.com/kaz-SH/KORE_launcher" target="_blank" rel="noopener noreferrer">Dépôt GitHub</a></li>
+              <li><a href="https://github.com/kaz-SH/KORE_launcher/releases/latest" target="_blank" rel="noopener noreferrer">Releases</a></li>
+              <li><a href="https://www.oracle.com/java/technologies/downloads/#java21" target="_blank" rel="noopener noreferrer">Oracle Java 21</a></li>
+              <li><a href="https://github.com/kaz-SH/KORE_launcher/issues" target="_blank" rel="noopener noreferrer">Contribuer / Bugs</a></li>
+            </ul>
+          </div>
         </div>
       </div>
-      <div class="footer-col">
-        <h4>Documentation</h4>
-        <ul>
-          <li><a href="docs/index.html">Sommaire du wiki</a></li><li><a href="docs/installation-utilisateur.html">Guide joueur</a></li><li><a href="docs/installation-administrateur.html">Oracle Cloud + Docker</a></li><li><a href="docs/panel-administrateur.html">Panel Administrateur</a></li><li><a href="docs/arborescence-stockage.html">Arborescence /serveur</a></li><li><a href="docs/troubleshooting.html">Dépannage</a></li>
-        </ul>
+      <div class="footer-bottom">
+        <span>KORE Launcher · 100 % open source · Code généré par IA</span>
+        <div class="footer-checks">
+          <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>0 €/mois sans serveur loué</span>
+          <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Tout se fait dans l’interface</span>
+          <span><a href="index.html">FR</a> · <a href="en/index.html">EN</a></span>
+        </div>
       </div>
-      <div class="footer-col">
-        <h4>Projet</h4>
-        <ul>
-          <li><a href="https://github.com/kaz-SH/KORE_launcher" target="_blank" rel="noopener noreferrer">Code source sur GitHub</a></li><li><a href="https://github.com/kaz-SH/KORE_launcher/releases" target="_blank" rel="noopener noreferrer">Releases</a></li><li><a href="https://github.com/kaz-SH/KORE_launcher/issues" target="_blank" rel="noopener noreferrer">Signaler un bug / Contribuer</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <span>Code généré par IA · Documentation synchronisée depuis KORE_launcher.</span>
-      <span><a href="index.html">FR</a> · <a href="en/index.html">EN</a></span>
     </div>
   </footer>
 
