@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Télécharger — KORE Launcher</title>
-  <meta name="description" content="Téléchargez KORE Launcher pour Windows 10/11 et Java 21 LTS (Oracle). 100 % gratuit et open source.">
+  <meta name="description" content="Téléchargez directement le dernier installateur .exe de KORE Launcher pour Windows 10/11 et Java 21 LTS (Oracle). 100 % gratuit et open source.">
   <link rel="icon" href="favicon.ico">
   <link rel="stylesheet" href="assets/styles.css">
 </head>
@@ -53,7 +53,7 @@
           <span class="mono-pill accent">100 % open source</span>
         </div>
         <h1>Télécharger <span class="grad">KORE Launcher.</span></h1>
-        <p>Installez Java 21 LTS puis le dernier exécutable officiel du launcher. Aucun compte payant, aucune dépendance cachée.</p>
+        <p>Installez Java 21 LTS puis lancez le téléchargement direct du dernier fichier <code>.exe</code> officiel — mis à jour automatiquement à chaque nouvelle release GitHub.</p>
       </section>
 
       <section class="download-grid">
@@ -65,19 +65,20 @@
             <span class="mono-pill indigo">Recommandé</span>
           </div>
           <h2>KORE Launcher</h2>
-          <p>Installateur Windows officiel (<code>KORE-Setup-X.X.X.exe</code>) distribué directement via GitHub Releases.</p>
+          <p>Installateur Windows officiel (<code>KORE-Setup-X.X.X.exe</code>) résolu automatiquement depuis la dernière release GitHub pour un téléchargement direct, sans stocker de gros binaire dans le dépôt du site.</p>
           <ul>
             <li><strong>Compatible Windows 10 et 11</strong> (64 bits).</li>
-            <li><strong>Mises à jour automatiques</strong> proposées dans le launcher dès qu’une nouvelle version est publiée.</li>
+            <li><strong>Toujours à jour</strong> : le lien pointe vers le dernier <code>.exe</code> publié dès qu’une release sort.</li>
             <li><strong>Sécurisé par défaut</strong> : coffre Windows DPAPI et connexion SSH par clé Ed25519.</li>
           </ul>
           <div class="download-card-actions">
-            <a class="btn btn-primary" href="https://github.com/kaz-SH/KORE_launcher/releases/latest" target="_blank" rel="noopener noreferrer">
+            <a class="btn btn-primary" data-latest-release-dl href="https://github.com/kaz-SH/KORE_launcher/releases/latest" target="_blank" rel="noopener noreferrer">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              Télécharger la dernière release
+              Télécharger le launcher (.exe)
             </a>
             <a class="btn btn-ghost" href="docs/installation-utilisateur.html">Guide joueur</a>
           </div>
+          <p class="dl-meta" id="latest-dl-meta" hidden></p>
         </div>
 
         <div class="download-card oracle">
@@ -112,7 +113,7 @@
         <div class="step-mini">
           <div class="step-mini-num">ÉTAPE 02</div>
           <h3>Installer KORE Launcher</h3>
-          <p>Exécutez le fichier <code>KORE-Setup-X.X.X.exe</code> fourni par votre administrateur ou depuis les <a href="https://github.com/kaz-SH/KORE_launcher/releases/latest" target="_blank" rel="noopener noreferrer">Releases GitHub</a>.</p>
+          <p>Exécutez le fichier <code>KORE-Setup-X.X.X.exe</code> téléchargé ci-dessus (ou fourni par votre administrateur) — le lien se met à jour tout seul via <a href="https://github.com/kaz-SH/KORE_launcher/releases/latest" target="_blank" rel="noopener noreferrer">GitHub Releases</a>.</p>
         </div>
         <div class="step-mini">
           <div class="step-mini-num">ÉTAPE 03</div>
@@ -146,9 +147,9 @@
             <span class="brand-mark" aria-hidden="true"><span class="brand-k">K</span></span>
             <span class="brand-label">KORE.</span>
           </a>
-          <p class="footer-sig">Votre PC, le serveur.</p>
-          <div class="footer-tag">Host Anywhere · 0 €/mois · Open source</div>
-          <p class="footer-desc">Un launcher Minecraft moddé pensé pour jouer entre amis, sans location de serveur 24/7 ni configuration complexe.</p>
+          <p class="footer-sig">Votre monde, sans hôte fixe.</p>
+          <div class="footer-tag">Host Anywhere · Raspberry Pi / VPS / Oracle · Open source</div>
+          <p class="footer-desc">Un launcher Minecraft moddé pensé pour jouer entre amis, sans location de serveur 24/7 ni hôte obligé de rester en ligne.</p>
         </div>
         <div class="footer-cols">
           <div class="footer-col">
@@ -205,7 +206,7 @@
   </div>
 
   <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true">
-    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Fermer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Fermer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
     <img id="lightbox-img" src="" alt="">
     <div class="lightbox-caption" id="lightbox-caption"></div>
   </div>
