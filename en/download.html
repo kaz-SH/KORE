@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Download — KORE Launcher</title>
-  <meta name="description" content="Download KORE Launcher for Windows 10/11 and Oracle Java 21 LTS. 100% free and open source.">
+  <meta name="description" content="Directly download the latest official KORE Launcher .exe installer for Windows 10/11 and Oracle Java 21 LTS. 100% free and open source.">
   <link rel="icon" href="../favicon.ico">
   <link rel="stylesheet" href="../assets/styles.css">
 </head>
@@ -53,7 +53,7 @@
           <span class="mono-pill accent">100% open source</span>
         </div>
         <h1>Download <span class="grad">KORE Launcher.</span></h1>
-        <p>Install Java 21 LTS, then grab the latest official launcher installer. No paid account, no hidden dependencies.</p>
+        <p>Install Java 21 LTS, then start a direct download of the latest official <code>.exe</code> — automatically updated on every new GitHub Release.</p>
       </section>
 
       <section class="download-grid">
@@ -65,19 +65,20 @@
             <span class="mono-pill indigo">Recommended</span>
           </div>
           <h2>KORE Launcher</h2>
-          <p>Official Windows installer (<code>KORE-Setup-X.X.X.exe</code>) distributed directly via GitHub Releases.</p>
+          <p>Official Windows installer (<code>KORE-Setup-X.X.X.exe</code>) resolved automatically from the latest GitHub Release for instant direct download without bloating the website repo with large binaries.</p>
           <ul>
             <li><strong>Supports Windows 10 and 11</strong> (64-bit).</li>
-            <li><strong>Automatic updates</strong> prompted inside the launcher whenever a new release ships.</li>
+            <li><strong>Always up to date</strong>: automatically points to the latest published <code>.exe</code>.</li>
             <li><strong>Secure by default</strong>: Windows DPAPI vault and Ed25519 SSH-key authentication.</li>
           </ul>
           <div class="download-card-actions">
-            <a class="btn btn-primary" href="https://github.com/kaz-SH/KORE_launcher/releases/latest" target="_blank" rel="noopener noreferrer">
+            <a class="btn btn-primary" data-latest-release-dl href="https://github.com/kaz-SH/KORE_launcher/releases/latest" target="_blank" rel="noopener noreferrer">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              Download latest release
+              Download launcher (.exe)
             </a>
             <a class="btn btn-ghost" href="docs/user-installation.html">Player Guide</a>
           </div>
+          <p class="dl-meta" id="latest-dl-meta" hidden></p>
         </div>
 
         <div class="download-card oracle">
@@ -112,7 +113,7 @@
         <div class="step-mini">
           <div class="step-mini-num">STEP 02</div>
           <h3>Install KORE Launcher</h3>
-          <p>Run <code>KORE-Setup-X.X.X.exe</code> provided by your administrator or from <a href="https://github.com/kaz-SH/KORE_launcher/releases/latest" target="_blank" rel="noopener noreferrer">GitHub Releases</a>.</p>
+          <p>Run <code>KORE-Setup-X.X.X.exe</code> downloaded above (or provided by your admin) — the link updates automatically from <a href="https://github.com/kaz-SH/KORE_launcher/releases/latest" target="_blank" rel="noopener noreferrer">GitHub Releases</a>.</p>
         </div>
         <div class="step-mini">
           <div class="step-mini-num">STEP 03</div>
@@ -146,9 +147,9 @@
             <span class="brand-mark" aria-hidden="true"><span class="brand-k">K</span></span>
             <span class="brand-label">KORE.</span>
           </a>
-          <p class="footer-sig">Your PC, the server.</p>
-          <div class="footer-tag">Host Anywhere · €0/month · Open source</div>
-          <p class="footer-desc">A modded Minecraft launcher built for playing with friends without renting a 24/7 server or dealing with complex setup.</p>
+          <p class="footer-sig">Your world, anyone can host.</p>
+          <div class="footer-tag">Host Anywhere · Raspberry Pi / VPS / Oracle · Open source</div>
+          <p class="footer-desc">A modded Minecraft launcher built for playing with friends without renting a 24/7 server or keeping one host locked online.</p>
         </div>
         <div class="footer-cols">
           <div class="footer-col">
@@ -205,7 +206,7 @@
   </div>
 
   <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true">
-    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
     <img id="lightbox-img" src="" alt="">
     <div class="lightbox-caption" id="lightbox-caption"></div>
   </div>
