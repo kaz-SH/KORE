@@ -97,19 +97,20 @@
 
     <hr class="x-divider">
 
-    <!-- AUTO-LOOPING 4-STEP GRAPH + FIREWALL RELAY SIMULATION -->
+    <!-- AUTO-LOOPING 6-STEP SESSION GRAPH + 3-STEP MODS SYNC GRAPH -->
     <section class="x-section reveal" id="architecture">
       <div class="wrap">
         <div class="x-head">
           <span class="x-eyebrow">Comment ça marche</span>
           <h2 class="x-title">Tout le groupe joue, <span class="grad">zéro abonnement.</span></h2>
-          <p class="x-sub">Regardez comment la partie passe automatiquement d’un ami à l’autre — et testez le bouton pare-feu pour voir le relais SSH prendre la relève.</p>
+          <p class="x-sub">Regardez le cycle complet d’une partie — du téléchargement du monde à la sauvegarde — puis comment les mods se synchronisent tout seuls chez tout le monde.</p>
         </div>
 
         <div class="arch-graph-panel" id="arch-graph-panel" data-phase="0" data-firewall="off">
           <div class="arch-graph-head">
             <h3>Le cycle d’une partie</h3>
             <div class="graph-legend">
+              <span class="graph-legend-item"><span class="legend-swatch amber"></span>Téléchargement du monde</span>
               <span class="graph-legend-item"><span class="legend-swatch emerald"></span>Partie en direct</span>
               <span class="graph-legend-item"><span class="legend-swatch indigo"></span>Sauvegarde des modifs</span>
               <span class="graph-legend-item"><span class="legend-swatch cyan"></span>Relais SSH (0 réglage box)</span>
@@ -117,7 +118,7 @@
             </div>
           </div>
 
-          <svg class="arch-graph-svg" viewBox="0 0 960 310" fill="none" role="img" aria-label="Graphe animé en boucle fermée en 4 étapes montrant le passage de relais entre Alex et Léa et le basculement automatique sur le relais SSH en cas de blocage pare-feu">
+          <svg class="arch-graph-svg" viewBox="0 0 960 310" fill="none" role="img" aria-label="Graphe animé en boucle fermée en 6 étapes montrant le téléchargement du monde, l’hébergement, la sauvegarde et le relais SSH en cas de blocage pare-feu">
             <defs>
               <filter id="ag-glow" x="-40%" y="-40%" width="180%" height="180%">
                 <feGaussianBlur stdDeviation="3" result="b"/>
@@ -174,26 +175,26 @@
               <text x="193" y="204" text-anchor="middle" fill="#c7d2fe" font-family="Geist Mono, monospace" font-size="10.5">Sauvegarde auto</text>
             </g>
 
-            <!-- Edge: Storage -> Alex (Sync world) -->
+            <!-- Edge: Storage -> Alex (World download) -->
             <g class="ag-edge" data-edge="storage-alex">
-              <path id="ag-storage-alex" d="M 348 236 Q 168 236 148 126" stroke="rgba(129,140,248,0.45)" stroke-width="2.2"/>
-              <path d="M 348 236 Q 168 236 148 126" stroke="#818cf8" stroke-width="2.2" class="graph-edge-flow slow"/>
-              <circle r="4.5" fill="#c7d2fe" filter="url(#ag-glow)">
-                <animateMotion dur="2.5s" repeatCount="indefinite"><mpath href="#ag-storage-alex"/></animateMotion>
+              <path id="ag-storage-alex" d="M 348 236 Q 168 236 148 126" stroke="rgba(251,191,36,0.5)" stroke-width="2.4"/>
+              <path d="M 348 236 Q 168 236 148 126" stroke="#fbbf24" stroke-width="2.4" class="graph-edge-flow slow"/>
+              <circle r="4.5" fill="#fde68a" filter="url(#ag-glow)">
+                <animateMotion dur="2.2s" repeatCount="indefinite"><mpath href="#ag-storage-alex"/></animateMotion>
               </circle>
-              <rect x="122" y="188" width="136" height="24" rx="12" fill="#0d121f" stroke="rgba(129,140,248,0.42)"/>
-              <text x="190" y="204" text-anchor="middle" fill="#c7d2fe" font-family="Geist Mono, monospace" font-size="10.5">Monde à jour</text>
+              <rect x="116" y="188" width="146" height="24" rx="12" fill="#231a09" stroke="rgba(251,191,36,0.55)"/>
+              <text x="189" y="204" text-anchor="middle" fill="#fde68a" font-family="Geist Mono, monospace" font-size="10.5">Télécharge le monde</text>
             </g>
 
-            <!-- Edge: Storage -> Lea (Sync world) -->
+            <!-- Edge: Storage -> Lea (World download) -->
             <g class="ag-edge" data-edge="storage-lea">
-              <path id="ag-storage-lea" d="M 612 236 Q 792 236 812 126" stroke="rgba(129,140,248,0.45)" stroke-width="2.2"/>
-              <path d="M 612 236 Q 792 236 812 126" stroke="#818cf8" stroke-width="2.2" class="graph-edge-flow slow"/>
-              <circle r="4.5" fill="#c7d2fe" filter="url(#ag-glow)">
-                <animateMotion dur="2.5s" repeatCount="indefinite"><mpath href="#ag-storage-lea"/></animateMotion>
+              <path id="ag-storage-lea" d="M 612 236 Q 792 236 812 126" stroke="rgba(251,191,36,0.5)" stroke-width="2.4"/>
+              <path d="M 612 236 Q 792 236 812 126" stroke="#fbbf24" stroke-width="2.4" class="graph-edge-flow slow"/>
+              <circle r="4.5" fill="#fde68a" filter="url(#ag-glow)">
+                <animateMotion dur="2.2s" repeatCount="indefinite"><mpath href="#ag-storage-lea"/></animateMotion>
               </circle>
-              <rect x="698" y="188" width="136" height="24" rx="12" fill="#0d121f" stroke="rgba(129,140,248,0.42)"/>
-              <text x="766" y="204" text-anchor="middle" fill="#c7d2fe" font-family="Geist Mono, monospace" font-size="10.5">Monde à jour</text>
+              <rect x="698" y="188" width="146" height="24" rx="12" fill="#231a09" stroke="rgba(251,191,36,0.55)"/>
+              <text x="771" y="204" text-anchor="middle" fill="#fde68a" font-family="Geist Mono, monospace" font-size="10.5">Télécharge le monde</text>
             </g>
 
             <!-- Edge: Lea -> Storage (Auto save, closes the loop) -->
@@ -242,11 +243,11 @@
 
             <!-- Node: PC d'Alex -->
             <g class="ag-node" data-node="alex">
-              <rect class="node-box" x="36" y="34" width="224" height="92" rx="16" fill="#121724" stroke="rgba(52,211,153,0.55)" stroke-width="1.4"/>
+              <rect class="node-box" x="36" y="34" width="224" height="92" rx="16" fill="#121724" stroke="rgba(251,191,36,0.65)" stroke-width="1.4"/>
               <circle class="graph-live-dot" cx="58" cy="60" r="4.5" fill="#34d399"/>
               <text x="72" y="64" fill="#f4f6f8" font-family="Geist, sans-serif" font-size="15" font-weight="600">PC d’Alex</text>
-              <text id="ag-alex-sub" x="54" y="88" fill="#6ee7b7" font-family="Geist Mono, monospace" font-size="11">Hôte ce soir</text>
-              <text id="ag-alex-desc" x="54" y="108" fill="#a2abb8" font-family="Geist, sans-serif" font-size="11.5">Fait tourner la partie</text>
+              <text id="ag-alex-sub" x="54" y="88" fill="#fde68a" font-family="Geist Mono, monospace" font-size="11">Télécharge le monde</text>
+              <text id="ag-alex-desc" x="54" y="108" fill="#a2abb8" font-family="Geist, sans-serif" font-size="11.5">Seuls les fichiers modifiés</text>
             </g>
 
             <!-- Node: Friends -->
@@ -254,7 +255,7 @@
               <rect class="node-box" x="368" y="34" width="224" height="92" rx="16" fill="#121724" stroke="rgba(56,189,248,0.45)" stroke-width="1.4"/>
               <circle cx="390" cy="60" r="4.5" fill="#38bdf8"/>
               <text x="404" y="64" fill="#f4f6f8" font-family="Geist, sans-serif" font-size="15" font-weight="600">Les autres joueurs</text>
-              <text id="ag-friends-sub" x="386" y="88" fill="#7dd3fc" font-family="Geist Mono, monospace" font-size="11">Rejoignent Alex</text>
+              <text id="ag-friends-sub" x="386" y="88" fill="#7dd3fc" font-family="Geist Mono, monospace" font-size="11">En attente</text>
               <text x="386" y="108" fill="#a2abb8" font-family="Geist, sans-serif" font-size="11.5">Aucun port box à ouvrir</text>
             </g>
 
@@ -269,20 +270,22 @@
 
             <!-- Node: Shared Storage -->
             <g class="ag-node" data-node="storage">
-              <rect class="node-box" x="348" y="194" width="264" height="94" rx="18" fill="#151b2e" stroke="rgba(129,140,248,0.65)" stroke-width="1.6"/>
+              <rect class="node-box" x="348" y="194" width="264" height="94" rx="18" fill="#151b2e" stroke="rgba(251,191,36,0.65)" stroke-width="1.6"/>
               <text x="480" y="224" text-anchor="middle" fill="#f4f6f8" font-family="Geist, sans-serif" font-size="15.5" font-weight="600">Stockage partagé (0 €)</text>
               <text x="480" y="246" text-anchor="middle" fill="#6ee7b7" font-family="Geist Mono, monospace" font-size="11">Oracle gratuit · ou votre serveur</text>
-              <text id="ag-storage-sub" x="480" y="268" text-anchor="middle" fill="#a2abb8" font-family="Geist, sans-serif" font-size="11.5">Monde sync · Prêt</text>
+              <text id="ag-storage-sub" x="480" y="268" text-anchor="middle" fill="#a2abb8" font-family="Geist, sans-serif" font-size="11.5">Envoi vers Alex…</text>
             </g>
           </svg>
 
-          <!-- Auto-looping 4-Step Indicator + Manual Pause/Play + Firewall Block Toggle -->
+          <!-- Auto-looping 6-Step Indicator (2x3 grid) + Manual Pause/Play + Firewall Block Toggle -->
           <div class="arch-slider-box">
             <div class="arch-slider-steps" role="group" aria-label="Étapes d’une session KORE">
-              <button type="button" class="arch-step-btn active" data-arch-step="0" aria-pressed="true">1. Alex héberge</button>
-              <button type="button" class="arch-step-btn" data-arch-step="1" aria-pressed="false">2. Alex sauvegarde</button>
-              <button type="button" class="arch-step-btn" data-arch-step="2" aria-pressed="false">3. Léa héberge</button>
-              <button type="button" class="arch-step-btn" data-arch-step="3" aria-pressed="false">4. Léa sauvegarde</button>
+              <button type="button" class="arch-step-btn active" data-arch-step="0" aria-pressed="true">1. Alex télécharge</button>
+              <button type="button" class="arch-step-btn" data-arch-step="1" aria-pressed="false">2. Alex héberge</button>
+              <button type="button" class="arch-step-btn" data-arch-step="2" aria-pressed="false">3. Alex sauvegarde</button>
+              <button type="button" class="arch-step-btn" data-arch-step="3" aria-pressed="false">4. Léa télécharge</button>
+              <button type="button" class="arch-step-btn" data-arch-step="4" aria-pressed="false">5. Léa héberge</button>
+              <button type="button" class="arch-step-btn" data-arch-step="5" aria-pressed="false">6. Léa sauvegarde</button>
             </div>
             <div class="arch-slider-footer">
               <button type="button" id="arch-loop-toggle" class="arch-loop-toggle" aria-pressed="false">
@@ -295,7 +298,151 @@
               </button>
               <span id="arch-fw-pill" class="arch-fw-pill" hidden></span>
             </div>
-            <p class="arch-graph-note" id="arch-phase-desc"><strong>Étape 1 — Alex héberge :</strong> Alex récupère la dernière sauvegarde et lance la partie. Les autres joueurs rejoignent en un clic — zéro port à ouvrir sur la box.</p>
+            <p class="arch-graph-note" id="arch-phase-desc"><strong>Étape 1 — Alex télécharge le monde :</strong> avant de démarrer, KORE récupère automatiquement la dernière sauvegarde depuis le stockage partagé. Seuls les fichiers modifiés sont téléchargés.</p>
+          </div>
+        </div>
+
+        <!-- SECOND AUTO-LOOPING GRAPH: AUTOMATIC MODS SYNCHRONIZATION -->
+        <div class="arch-graph-panel mods-graph-panel" id="mods-graph-panel" data-mods-phase="0">
+          <div class="arch-graph-head">
+            <h3>Synchronisation automatique des mods</h3>
+            <div class="graph-legend">
+              <span class="graph-legend-item"><span class="legend-swatch indigo"></span>Envoi unique (Admin)</span>
+              <span class="graph-legend-item"><span class="legend-swatch emerald"></span>Synchro auto (Joueurs)</span>
+              <span class="graph-legend-item"><span class="legend-swatch cyan"></span>Versions identiques</span>
+            </div>
+          </div>
+
+          <svg class="arch-graph-svg" viewBox="0 0 960 320" fill="none" role="img" aria-label="Graphe animé montrant l’envoi unique des mods par l’administrateur et leur synchronisation automatique sur les PC d’Alex, Léa et Sam">
+            <defs>
+              <filter id="mg-glow" x="-40%" y="-40%" width="180%" height="180%">
+                <feGaussianBlur stdDeviation="3" result="b"/>
+                <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+
+            <!-- Edge: Admin -> Storage (Single upload) -->
+            <g class="mg-edge" data-mg-edge="admin-upload">
+              <path id="mg-admin-upload" d="M 260 64 L 352 64" stroke="rgba(129,140,248,0.48)" stroke-width="2.4"/>
+              <path d="M 260 64 L 352 64" stroke="#818cf8" stroke-width="2.6" class="graph-edge-flow"/>
+              <circle r="4.5" fill="#c7d2fe" filter="url(#mg-glow)">
+                <animateMotion dur="1.7s" repeatCount="indefinite"><mpath href="#mg-admin-upload"/></animateMotion>
+              </circle>
+              <rect x="266" y="28" width="80" height="22" rx="11" fill="#0d121f" stroke="rgba(129,140,248,0.48)"/>
+              <text x="306" y="43" text-anchor="middle" fill="#c7d2fe" font-family="Geist Mono, monospace" font-size="10.5">1 envoi</text>
+            </g>
+
+            <!-- Edge: Storage -> Alex -->
+            <g class="mg-edge" data-mg-edge="sync-p1">
+              <path id="mg-sync-p1" d="M 412 106 Q 270 144 168 202" stroke="rgba(52,211,153,0.45)" stroke-width="2.3"/>
+              <path d="M 412 106 Q 270 144 168 202" stroke="#34d399" stroke-width="2.5" class="graph-edge-flow"/>
+              <circle r="4.5" fill="#6ee7b7" filter="url(#mg-glow)">
+                <animateMotion dur="2s" repeatCount="indefinite"><mpath href="#mg-sync-p1"/></animateMotion>
+              </circle>
+              <rect x="200" y="138" width="98" height="22" rx="11" fill="#0d121f" stroke="rgba(52,211,153,0.42)"/>
+              <text x="249" y="153" text-anchor="middle" fill="#6ee7b7" font-family="Geist Mono, monospace" font-size="10">Synchro auto</text>
+            </g>
+
+            <!-- Edge: Storage -> Lea -->
+            <g class="mg-edge" data-mg-edge="sync-p2">
+              <path id="mg-sync-p2" d="M 480 106 L 480 202" stroke="rgba(52,211,153,0.45)" stroke-width="2.3"/>
+              <path d="M 480 106 L 480 202" stroke="#34d399" stroke-width="2.5" class="graph-edge-flow"/>
+              <circle r="4.5" fill="#6ee7b7" filter="url(#mg-glow)">
+                <animateMotion dur="1.7s" repeatCount="indefinite"><mpath href="#mg-sync-p2"/></animateMotion>
+              </circle>
+              <rect x="431" y="143" width="98" height="22" rx="11" fill="#0d121f" stroke="rgba(52,211,153,0.42)"/>
+              <text x="480" y="158" text-anchor="middle" fill="#6ee7b7" font-family="Geist Mono, monospace" font-size="10">Synchro auto</text>
+            </g>
+
+            <!-- Edge: Storage -> Sam -->
+            <g class="mg-edge" data-mg-edge="sync-p3">
+              <path id="mg-sync-p3" d="M 548 106 Q 690 144 792 202" stroke="rgba(52,211,153,0.45)" stroke-width="2.3"/>
+              <path d="M 548 106 Q 690 144 792 202" stroke="#34d399" stroke-width="2.5" class="graph-edge-flow"/>
+              <circle r="4.5" fill="#6ee7b7" filter="url(#mg-glow)">
+                <animateMotion dur="2s" repeatCount="indefinite"><mpath href="#mg-sync-p3"/></animateMotion>
+              </circle>
+              <rect x="662" y="138" width="98" height="22" rx="11" fill="#0d121f" stroke="rgba(52,211,153,0.42)"/>
+              <text x="711" y="153" text-anchor="middle" fill="#6ee7b7" font-family="Geist Mono, monospace" font-size="10">Synchro auto</text>
+            </g>
+
+            <!-- Node: Admin Panel -->
+            <g class="mg-node" data-mg-node="admin">
+              <rect class="node-box" x="36" y="22" width="224" height="84" rx="16" fill="#121724" stroke="rgba(129,140,248,0.68)" stroke-width="1.5"/>
+              <circle class="graph-live-dot" cx="58" cy="48" r="4.5" fill="#818cf8"/>
+              <text x="72" y="52" fill="#f4f6f8" font-family="Geist, sans-serif" font-size="15" font-weight="600">Panel Admin</text>
+              <text id="mg-admin-sub" x="54" y="74" fill="#c7d2fe" font-family="Geist Mono, monospace" font-size="11">Envoi unique</text>
+              <text id="mg-admin-desc" x="54" y="93" fill="#a2abb8" font-family="Geist, sans-serif" font-size="11.2">Ajoute / met à jour un mod</text>
+            </g>
+
+            <!-- Node: Shared Storage (Reference) -->
+            <g class="mg-node" data-mg-node="storage">
+              <rect class="node-box" x="352" y="22" width="256" height="84" rx="16" fill="#151b2e" stroke="rgba(129,140,248,0.68)" stroke-width="1.6"/>
+              <text x="480" y="50" text-anchor="middle" fill="#f4f6f8" font-family="Geist, sans-serif" font-size="15.5" font-weight="600">Stockage partagé</text>
+              <text id="mg-storage-sub" x="480" y="72" text-anchor="middle" fill="#6ee7b7" font-family="Geist Mono, monospace" font-size="11">Réception modpack v1.5</text>
+              <text id="mg-storage-desc" x="480" y="92" text-anchor="middle" fill="#a2abb8" font-family="Geist, sans-serif" font-size="11.2">1 seul envoi pour tout le monde</text>
+            </g>
+
+            <!-- Node: Client 1 (Alex) -->
+            <g class="mg-node" data-mg-node="p1">
+              <rect class="node-box" x="48" y="202" width="240" height="96" rx="16" fill="#121724" stroke="rgba(255,255,255,0.16)" stroke-width="1.4"/>
+              <text x="68" y="232" fill="#f4f6f8" font-family="Geist, sans-serif" font-size="15" font-weight="600">PC d’Alex</text>
+              <rect id="mg-p1-ver-bg" x="200" y="216" width="74" height="22" rx="11" fill="#261e0d" stroke="rgba(251,191,36,0.55)"/>
+              <text id="mg-p1-ver" x="237" y="231" text-anchor="middle" fill="#fde68a" font-family="Geist Mono, monospace" font-size="10.5">v1.4</text>
+              <text id="mg-p1-sub" x="68" y="260" fill="#a2abb8" font-family="Geist, sans-serif" font-size="12">Ancienne version locale</text>
+              <text x="68" y="281" fill="#8a94a2" font-family="Geist Mono, monospace" font-size="10.5">Client Minecraft</text>
+            </g>
+
+            <!-- Node: Client 2 (Lea) -->
+            <g class="mg-node" data-mg-node="p2">
+              <rect class="node-box" x="360" y="202" width="240" height="96" rx="16" fill="#121724" stroke="rgba(255,255,255,0.16)" stroke-width="1.4"/>
+              <text x="380" y="232" fill="#f4f6f8" font-family="Geist, sans-serif" font-size="15" font-weight="600">PC de Léa</text>
+              <rect id="mg-p2-ver-bg" x="512" y="216" width="74" height="22" rx="11" fill="#261e0d" stroke="rgba(251,191,36,0.55)"/>
+              <text id="mg-p2-ver" x="549" y="231" text-anchor="middle" fill="#fde68a" font-family="Geist Mono, monospace" font-size="10.5">v1.4</text>
+              <text id="mg-p2-sub" x="380" y="260" fill="#a2abb8" font-family="Geist, sans-serif" font-size="12">Ancienne version locale</text>
+              <text x="380" y="281" fill="#8a94a2" font-family="Geist Mono, monospace" font-size="10.5">Client Minecraft</text>
+            </g>
+
+            <!-- Node: Client 3 (Sam) -->
+            <g class="mg-node" data-mg-node="p3">
+              <rect class="node-box" x="672" y="202" width="240" height="96" rx="16" fill="#121724" stroke="rgba(255,255,255,0.16)" stroke-width="1.4"/>
+              <text x="692" y="232" fill="#f4f6f8" font-family="Geist, sans-serif" font-size="15" font-weight="600">PC de Sam</text>
+              <rect id="mg-p3-ver-bg" x="824" y="216" width="74" height="22" rx="11" fill="#261e0d" stroke="rgba(251,191,36,0.55)"/>
+              <text id="mg-p3-ver" x="861" y="231" text-anchor="middle" fill="#fde68a" font-family="Geist Mono, monospace" font-size="10.5">v1.4</text>
+              <text id="mg-p3-sub" x="692" y="260" fill="#a2abb8" font-family="Geist, sans-serif" font-size="12">Ancienne version locale</text>
+              <text x="692" y="281" fill="#8a94a2" font-family="Geist Mono, monospace" font-size="10.5">Client Minecraft</text>
+            </g>
+          </svg>
+
+          <div class="arch-slider-box">
+            <div class="mods-slider-steps" role="group" aria-label="Étapes de synchronisation des mods">
+              <button type="button" class="arch-step-btn active" data-mods-step="0" aria-pressed="true">1. L’admin envoie 1 fois</button>
+              <button type="button" class="arch-step-btn" data-mods-step="1" aria-pressed="false">2. Synchro auto au lancement</button>
+              <button type="button" class="arch-step-btn" data-mods-step="2" aria-pressed="false">3. Tous sur la même version</button>
+            </div>
+            <div class="arch-slider-footer">
+              <button type="button" id="mods-loop-toggle" class="arch-loop-toggle" aria-pressed="false">
+                <svg id="mods-loop-icon" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+                <span id="mods-loop-label">Pause</span>
+              </button>
+            </div>
+            <p class="arch-graph-note" id="mods-phase-desc"><strong>Étape 1 — L’admin envoie 1 seule fois :</strong> depuis le Panel Admin, il dépose un nouveau mod ou met à jour un fichier. Pas besoin de l’envoyer sur Discord ni à chaque joueur individuellement.</p>
+          </div>
+
+          <div class="mods-benefits">
+            <div class="mods-benefit-card indigo">
+              <span class="mods-benefit-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></span>
+              <div>
+                <h4>Un seul envoi pour l’administrateur</h4>
+                <p>Il suffit de glisser le mod une seule fois dans le Panel Admin. Plus de fichiers ZIP à renvoyer sur Discord à chaque mise à jour.</p>
+              </div>
+            </div>
+            <div class="mods-benefit-card">
+              <span class="mods-benefit-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <div>
+                <h4>Même version garantie chez tous les joueurs</h4>
+                <p>Chaque client vérifie et aligne ses mods au lancement : fini les crashs « mod manquant » ou les erreurs de version incompatible.</p>
+              </div>
+            </div>
           </div>
         </div>
 
