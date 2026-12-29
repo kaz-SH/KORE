@@ -3,7 +3,7 @@
  * KORE Launcher — Zero-dependency static site generator for GitHub Pages.
  * Minimalist obsidian design inspired by h1ve.online with centered hero,
  * interactive 3-step architecture graph + SSH relay firewall simulation,
- * punchy micro-interactions, real KORE UI live demo, and direct .exe download resolver.
+ * punchy micro-interactions, real KORE UI live demo, and GitHub Releases download page.
  * Reads Markdown sources from ./content/ and emits HTML into ./, ./docs/, ./en/, ./en/docs/,
  * plus ./assets/search-index.js.
  */
@@ -899,7 +899,7 @@ function renderDownload(lang) {
           <span class="mono-pill accent">${isFr ? '100 % gratuit & open source' : '100% free & open source'}</span>
         </div>
         <h1>${isFr ? 'Télécharger' : 'Download'} <span class="grad">KORE Launcher.</span></h1>
-        <p>${isFr ? 'Installez Java 21 puis récupérez directement le fichier <code>.exe</code> du launcher ici — mis à jour automatiquement dès qu’une nouvelle version sort, sans passer par une page GitHub.' : 'Install Java 21, then grab the launcher <code>.exe</code> directly right here — automatically updated on every new release without sending you to a GitHub page.'}</p>
+        <p>${isFr ? 'Installez Java 21 puis récupérez la dernière version Windows (<code>.exe</code>) sur la page officielle des releases GitHub.' : 'Install Java 21, then grab the latest Windows installer (<code>.exe</code>) from the official GitHub Releases page.'}</p>
       </section>
 
       <section class="download-grid">
@@ -909,17 +909,16 @@ function renderDownload(lang) {
             <span class="mono-pill indigo">${isFr ? 'Recommandé' : 'Recommended'}</span>
           </div>
           <h2>KORE Launcher</h2>
-          <p>${isFr ? 'Installateur Windows officiel (<code>KORE-Setup-X.X.X.exe</code>). Ce bouton lance directement le téléchargement du dernier fichier publié sans vous rediriger ailleurs.' : 'Official Windows installer (<code>KORE-Setup-X.X.X.exe</code>). This button starts a direct download of the latest release file without redirecting you elsewhere.'}</p>
+          <p>${isFr ? 'Installateur Windows officiel (<code>KORE-Setup-X.X.X.exe</code>) publié sur la page des releases GitHub du projet.' : 'Official Windows installer (<code>KORE-Setup-X.X.X.exe</code>) published on the project’s GitHub Releases page.'}</p>
           <ul>
             <li>${isFr ? '<strong>Compatible Windows 10 et 11</strong> (64 bits).' : '<strong>Supports Windows 10 and 11</strong> (64-bit).'}</li>
-            <li>${isFr ? '<strong>Toujours à jour</strong> : le fichier pointé est synchronisé automatiquement à chaque nouvelle version.' : '<strong>Always up to date</strong>: automatically stays synced with the latest published installer.'}</li>
+            <li>${isFr ? '<strong>Toujours à jour</strong> : redirige directement vers la dernière version publiée sur GitHub.' : '<strong>Always up to date</strong>: points straight to the latest release published on GitHub.'}</li>
             <li>${isFr ? '<strong>Simple à utiliser</strong> : glissez le fichier d’invitation <code>.kore</code> reçu de votre admin et jouez.' : '<strong>Simple to use</strong>: load the <code>.kore</code> invite file from your admin and play.'}</li>
           </ul>
           <div class="download-card-actions">
-            <a class="btn btn-primary" data-latest-release-dl href="#download-exe">${DOWNLOAD_ICON}${isFr ? 'Télécharger le launcher (.exe)' : 'Download launcher (.exe)'}</a>
+            <a class="btn btn-primary" href="${RELEASES_URL}" target="_blank" rel="noopener noreferrer">${DOWNLOAD_ICON}${isFr ? 'Télécharger sur GitHub Releases' : 'Download on GitHub Releases'}</a>
             <a class="btn btn-ghost" href="${docsBase}${isFr ? 'installation-utilisateur.html' : 'user-installation.html'}">${isFr ? 'Guide joueur' : 'Player Guide'}</a>
           </div>
-          <p class="dl-meta" id="latest-dl-meta" hidden></p>
         </div>
 
         <div class="download-card oracle">
@@ -949,7 +948,7 @@ function renderDownload(lang) {
         <div class="step-mini">
           <div class="step-mini-num">${isFr ? 'ÉTAPE 02' : 'STEP 02'}</div>
           <h3>${isFr ? 'Installer KORE Launcher' : 'Install KORE Launcher'}</h3>
-          <p>${isFr ? 'Ouvrez le fichier <code>.exe</code> téléchargé ci-dessus (ou celui transmis par votre administrateur) et suivez l’installation classique.' : 'Open the <code>.exe</code> downloaded above (or sent by your admin) and follow the standard setup wizard.'}</p>
+          <p>${isFr ? 'Ouvrez le fichier <code>.exe</code> récupéré sur GitHub Releases (ou transmis par votre administrateur) et suivez l’installation classique.' : 'Open the <code>.exe</code> downloaded from GitHub Releases (or sent by your admin) and follow the standard setup wizard.'}</p>
         </div>
         <div class="step-mini">
           <div class="step-mini-num">${isFr ? 'ÉTAPE 03' : 'STEP 03'}</div>
@@ -974,8 +973,8 @@ function renderDownload(lang) {
     lang,
     title: isFr ? 'Télécharger — KORE Launcher' : 'Download — KORE Launcher',
     description: isFr
-      ? 'Téléchargez directement le fichier .exe de KORE Launcher pour Windows 10/11 et Java 21 (Oracle). 100 % gratuit et open source.'
-      : 'Directly download the KORE Launcher .exe installer for Windows 10/11 and Oracle Java 21. 100% free and open source.',
+      ? 'Téléchargez KORE Launcher (.exe) pour Windows 10/11 depuis les releases GitHub officielles et installez Java 21 (Oracle). 100 % gratuit et open source.'
+      : 'Download KORE Launcher (.exe) for Windows 10/11 from the official GitHub Releases page and install Oracle Java 21. 100% free and open source.',
     outFile,
     altOut,
     activeNav: 'download',
@@ -1401,7 +1400,7 @@ function build() {
       section: 'Launcher & Java 21 Oracle',
       category: 'Démarrer',
       url: 'download.html',
-      snippet: 'Télécharger directement KORE Launcher (.exe) pour Windows 10/11 et Java 21 sur Oracle. 100 % gratuit et open source.'
+      snippet: 'Télécharger KORE Launcher (.exe) pour Windows 10/11 sur GitHub Releases et Java 21 sur Oracle. 100 % gratuit et open source.'
     },
     {
       lang: 'en',
@@ -1410,7 +1409,7 @@ function build() {
       section: 'Launcher & Oracle Java 21',
       category: 'Getting started',
       url: 'en/download.html',
-      snippet: 'Directly download KORE Launcher (.exe) for Windows 10/11 and Oracle Java 21. 100% free and open source.'
+      snippet: 'Download KORE Launcher (.exe) for Windows 10/11 on GitHub Releases and Oracle Java 21. 100% free and open source.'
     }
   ];
 
