@@ -46,10 +46,11 @@
   </header>
 
   <main>
-    <!-- CENTERED MINIMALIST HERO WITH AMBIENT ANIMATIONS -->
+    <!-- CENTERED MINIMALIST HERO WITH AMBIENT & MOUSE-REACTIVE FX -->
     <section class="hero-x">
       <div class="hero-fx" aria-hidden="true">
         <div class="hero-grid-bg"></div>
+        <div class="hero-cursor-glow"></div>
         <div class="hero-orb hero-orb-1"></div>
         <div class="hero-orb hero-orb-2"></div>
         <div class="hero-orbit"></div>
@@ -60,6 +61,14 @@
       </div>
       <div class="wrap">
         <div class="hero-x-center">
+          <div class="hero-logo-stage" id="hero-logo-stage">
+            <div class="hero-logo-aura" aria-hidden="true"></div>
+            <div class="hero-logo-ring" aria-hidden="true"></div>
+            <div class="hero-logo-ring ring-2" aria-hidden="true"></div>
+            <button type="button" class="hero-logo-card" id="hero-logo-card" aria-label="Animate KORE Launcher logo" title="Click to pulse">
+              <span class="hero-logo-k" aria-hidden="true">K</span>
+            </button>
+          </div>
           <div class="pill-row">
             <span class="mono-pill accent"><span class="pill-live-dot" aria-hidden="true"></span>€0/month · Free</span>
             <span class="mono-pill indigo">Anyone can host</span>
@@ -88,7 +97,7 @@
 
     <hr class="x-divider">
 
-    <!-- AUTO-LOOPING GRAPH + FIREWALL RELAY SIMULATION -->
+    <!-- AUTO-LOOPING 4-STEP GRAPH + FIREWALL RELAY SIMULATION -->
     <section class="x-section reveal" id="architecture">
       <div class="wrap">
         <div class="x-head">
@@ -108,7 +117,7 @@
             </div>
           </div>
 
-          <svg class="arch-graph-svg" viewBox="0 0 960 310" fill="none" role="img" aria-label="Looping animated graph showing Alex and Lea taking turns hosting and automatic SSH relay fallback when blocked by a firewall">
+          <svg class="arch-graph-svg" viewBox="0 0 960 310" fill="none" role="img" aria-label="Closed 4-step looping animated graph showing Alex and Lea taking turns hosting and automatic SSH relay fallback when blocked by a firewall">
             <defs>
               <filter id="ag-glow" x="-40%" y="-40%" width="180%" height="180%">
                 <feGaussianBlur stdDeviation="3" result="b"/>
@@ -165,6 +174,17 @@
               <text x="193" y="204" text-anchor="middle" fill="#c7d2fe" font-family="Geist Mono, monospace" font-size="10.5">Auto save</text>
             </g>
 
+            <!-- Edge: Storage -> Alex (Sync world) -->
+            <g class="ag-edge" data-edge="storage-alex">
+              <path id="ag-storage-alex" d="M 348 236 Q 168 236 148 126" stroke="rgba(129,140,248,0.45)" stroke-width="2.2"/>
+              <path d="M 348 236 Q 168 236 148 126" stroke="#818cf8" stroke-width="2.2" class="graph-edge-flow slow"/>
+              <circle r="4.5" fill="#c7d2fe" filter="url(#ag-glow)">
+                <animateMotion dur="2.5s" repeatCount="indefinite"><mpath href="#ag-storage-alex"/></animateMotion>
+              </circle>
+              <rect x="122" y="188" width="136" height="24" rx="12" fill="#0d121f" stroke="rgba(129,140,248,0.42)"/>
+              <text x="190" y="204" text-anchor="middle" fill="#c7d2fe" font-family="Geist Mono, monospace" font-size="10.5">World synced</text>
+            </g>
+
             <!-- Edge: Storage -> Lea (Sync world) -->
             <g class="ag-edge" data-edge="storage-lea">
               <path id="ag-storage-lea" d="M 612 236 Q 792 236 812 126" stroke="rgba(129,140,248,0.45)" stroke-width="2.2"/>
@@ -174,6 +194,17 @@
               </circle>
               <rect x="698" y="188" width="136" height="24" rx="12" fill="#0d121f" stroke="rgba(129,140,248,0.42)"/>
               <text x="766" y="204" text-anchor="middle" fill="#c7d2fe" font-family="Geist Mono, monospace" font-size="10.5">World synced</text>
+            </g>
+
+            <!-- Edge: Lea -> Storage (Auto save, closes the loop) -->
+            <g class="ag-edge" data-edge="lea-save">
+              <path id="ag-lea-save" d="M 812 126 Q 792 236 612 236" stroke="rgba(129,140,248,0.45)" stroke-width="2.2"/>
+              <path d="M 812 126 Q 792 236 612 236" stroke="#818cf8" stroke-width="2.2" class="graph-edge-flow slow"/>
+              <circle r="4.5" fill="#818cf8" filter="url(#ag-glow)">
+                <animateMotion dur="2.5s" repeatCount="indefinite"><mpath href="#ag-lea-save"/></animateMotion>
+              </circle>
+              <rect x="692" y="188" width="142" height="24" rx="12" fill="#0d121f" stroke="rgba(129,140,248,0.42)"/>
+              <text x="763" y="204" text-anchor="middle" fill="#c7d2fe" font-family="Geist Mono, monospace" font-size="10.5">Auto save</text>
             </g>
 
             <!-- Firewall Detour Edge: Alex -> Storage (SSH Relay) -->
@@ -241,25 +272,30 @@
               <rect class="node-box" x="348" y="194" width="264" height="94" rx="18" fill="#151b2e" stroke="rgba(129,140,248,0.65)" stroke-width="1.6"/>
               <text x="480" y="224" text-anchor="middle" fill="#f4f6f8" font-family="Geist, sans-serif" font-size="15.5" font-weight="600">Shared storage (€0)</text>
               <text x="480" y="246" text-anchor="middle" fill="#6ee7b7" font-family="Geist Mono, monospace" font-size="11">Free Oracle · or your own server</text>
-              <text id="ag-storage-sub" x="480" y="268" text-anchor="middle" fill="#a2abb8" font-family="Geist, sans-serif" font-size="11.5">Idle · Ready</text>
+              <text id="ag-storage-sub" x="480" y="268" text-anchor="middle" fill="#a2abb8" font-family="Geist, sans-serif" font-size="11.5">World synced · Ready</text>
             </g>
           </svg>
 
-          <!-- Auto-looping 3-Step Indicator + Firewall Block Toggle -->
+          <!-- Auto-looping 4-Step Indicator + Manual Pause/Play + Firewall Block Toggle -->
           <div class="arch-slider-box">
             <div class="arch-slider-steps" role="group" aria-label="KORE session steps">
-              <button type="button" class="arch-step-btn active" data-arch-step="0" aria-pressed="true">1. Alex hosts tonight</button>
-              <button type="button" class="arch-step-btn" data-arch-step="1" aria-pressed="false">2. Auto save</button>
-              <button type="button" class="arch-step-btn" data-arch-step="2" aria-pressed="false">3. Lea hosts tomorrow</button>
+              <button type="button" class="arch-step-btn active" data-arch-step="0" aria-pressed="true">1. Alex hosts</button>
+              <button type="button" class="arch-step-btn" data-arch-step="1" aria-pressed="false">2. Alex saves</button>
+              <button type="button" class="arch-step-btn" data-arch-step="2" aria-pressed="false">3. Lea hosts</button>
+              <button type="button" class="arch-step-btn" data-arch-step="3" aria-pressed="false">4. Lea saves</button>
             </div>
             <div class="arch-slider-footer">
+              <button type="button" id="arch-loop-toggle" class="arch-loop-toggle" aria-pressed="false">
+                <svg id="arch-loop-icon" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+                <span id="arch-loop-label">Pause</span>
+              </button>
               <button type="button" id="arch-fw-toggle" class="arch-fw-toggle" aria-pressed="false">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="9" y1="9" x2="15" y2="15"/><line x1="15" y1="9" x2="9" y2="15"/></svg>
                 <span id="arch-fw-label">Simulate firewall block</span>
               </button>
               <span id="arch-fw-pill" class="arch-fw-pill" hidden></span>
             </div>
-            <p class="arch-graph-note" id="arch-phase-desc"><strong>Tonight:</strong> Alex clicks “Host session”. Their PC runs Minecraft and friends join in one click — zero router ports to open.</p>
+            <p class="arch-graph-note" id="arch-phase-desc"><strong>Step 1 — Alex hosts:</strong> Alex grabs the latest save and starts the session. Friends join in one click — zero router ports to open.</p>
           </div>
         </div>
 
