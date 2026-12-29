@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /**
  * KORE Launcher — Zero-dependency static site generator for GitHub Pages.
- * Minimalist obsidian design inspired by h1ve.online with centered hero,
- * interactive 3-step architecture graph + SSH relay firewall simulation,
+ * Minimalist obsidian design inspired by h1ve.online with animated hero backdrop,
+ * auto-looping 3-step architecture graph + SSH relay firewall simulation,
  * punchy micro-interactions, real KORE UI live demo, and GitHub Releases download page.
  * Reads Markdown sources from ./content/ and emits HTML into ./, ./docs/, ./en/, ./en/docs/,
  * plus ./assets/search-index.js.
@@ -1000,7 +1000,7 @@ function renderArchGraph(isFr) {
             </div>
           </div>
 
-          <svg class="arch-graph-svg" viewBox="0 0 960 310" fill="none" role="img" aria-label="${isFr ? 'Graphe interactif montrant le passage de relais entre Alex et Léa et le basculement automatique sur le relais SSH en cas de blocage pare-feu' : 'Interactive graph showing Alex and Lea taking turns hosting and automatic SSH relay fallback when blocked by a firewall'}">
+          <svg class="arch-graph-svg" viewBox="0 0 960 310" fill="none" role="img" aria-label="${isFr ? 'Graphe animé en boucle montrant le passage de relais entre Alex et Léa et le basculement automatique sur le relais SSH en cas de blocage pare-feu' : 'Looping animated graph showing Alex and Lea taking turns hosting and automatic SSH relay fallback when blocked by a firewall'}">
             <defs>
               <filter id="ag-glow" x="-40%" y="-40%" width="180%" height="180%">
                 <feGaussianBlur stdDeviation="3" result="b"/>
@@ -1127,8 +1127,7 @@ function renderArchGraph(isFr) {
           </svg>
 
           <div class="arch-slider-box">
-            <input type="range" id="arch-phase-slider" class="arch-slider" min="0" max="2" step="1" value="0" aria-label="${isFr ? 'Étapes d’une session KORE' : 'KORE session steps'}">
-            <div class="arch-slider-steps" role="group" aria-label="${isFr ? 'Choisir une étape' : 'Choose a step'}">
+            <div class="arch-slider-steps" role="group" aria-label="${isFr ? 'Étapes d’une session KORE' : 'KORE session steps'}">
               <button type="button" class="arch-step-btn active" data-arch-step="0" aria-pressed="true">${isFr ? '1. Alex héberge ce soir' : '1. Alex hosts tonight'}</button>
               <button type="button" class="arch-step-btn" data-arch-step="1" aria-pressed="false">${isFr ? '2. Sauvegarde auto' : '2. Auto save'}</button>
               <button type="button" class="arch-step-btn" data-arch-step="2" aria-pressed="false">${isFr ? '3. Léa reprend demain' : '3. Lea hosts tomorrow'}</button>
@@ -1159,10 +1158,20 @@ function renderLanding(lang) {
   const bodyContent = `
   <main>
     <section class="hero-x">
+      <div class="hero-fx" aria-hidden="true">
+        <div class="hero-grid-bg"></div>
+        <div class="hero-orb hero-orb-1"></div>
+        <div class="hero-orb hero-orb-2"></div>
+        <div class="hero-orbit"></div>
+        <span class="hero-spark s1"></span>
+        <span class="hero-spark s2"></span>
+        <span class="hero-spark s3"></span>
+        <span class="hero-spark s4"></span>
+      </div>
       <div class="wrap">
         <div class="hero-x-center">
           <div class="pill-row">
-            <span class="mono-pill accent">${isFr ? '0 €/mois · Gratuit' : '€0/month · Free'}</span>
+            <span class="mono-pill accent"><span class="pill-live-dot" aria-hidden="true"></span>${isFr ? '0 €/mois · Gratuit' : '€0/month · Free'}</span>
             <span class="mono-pill indigo">${isFr ? 'Sans hôte fixe' : 'Anyone can host'}</span>
             <span class="mono-pill">Open source</span>
           </div>
@@ -1195,8 +1204,8 @@ function renderLanding(lang) {
           <span class="x-eyebrow">${isFr ? 'Comment ça marche' : 'How it works'}</span>
           <h2 class="x-title">${isFr ? 'Tout le groupe joue, <span class="grad">zéro abonnement.</span>' : 'Everyone plays, <span class="grad">zero monthly bill.</span>'}</h2>
           <p class="x-sub">${isFr
-            ? 'Déplacez le curseur ci-dessous pour voir comment la partie passe d’un ami à l’autre — et testez le bouton pare-feu pour voir le relais SSH prendre automatiquement le relais.'
-            : 'Move the slider below to see how hosting rotates between friends — and try the firewall button to watch the SSH relay take over automatically.'}</p>
+            ? 'Regardez comment la partie passe automatiquement d’un ami à l’autre — et testez le bouton pare-feu pour voir le relais SSH prendre la relève.'
+            : 'Watch hosting rotate automatically between friends — and try the firewall button to see the SSH relay take over.'}</p>
         </div>
 
         ${renderArchGraph(isFr)}
