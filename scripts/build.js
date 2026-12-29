@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 /**
  * KORE Launcher — Zero-dependency static site generator for GitHub Pages.
- * Minimalist obsidian design inspired by h1ve.online with centered hero,
- * interactive 3-step architecture graph + SSH relay firewall simulation,
+ * Minimalist obsidian design inspired by h1ve.online with interactive 3D hero logo,
+ * mouse-reactive ambient FX, autonomous closed 6-step session cycle graph + SSH relay
+ * firewall simulation, autonomous 3-step automatic mods synchronization graph,
  * punchy micro-interactions, real KORE UI live demo, and GitHub Releases download page.
  * Reads Markdown sources from ./content/ and emits HTML into ./, ./docs/, ./en/, ./en/docs/,
  * plus ./assets/search-index.js.
@@ -227,6 +228,14 @@ const EXTERNAL_ICON =
   '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>';
 const SHIELD_ICON =
   '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="9" y1="9" x2="15" y2="15"/><line x1="15" y1="9" x2="9" y2="15"/></svg>';
+const PAUSE_ICON =
+  '<svg id="arch-loop-icon" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>';
+const MODS_PAUSE_ICON =
+  '<svg id="mods-loop-icon" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>';
+const UPLOAD_ICON =
+  '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>';
+const CHECK_MOD_ICON =
+  '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
 
 /* ==================== HELPERS ==================== */
 
@@ -985,7 +994,7 @@ function renderDownload(lang) {
   });
 }
 
-/* ==================== LANDING PAGE RENDERER ==================== */
+/* ==================== LANDING PAGE RENDERERS ==================== */
 
 function renderArchGraph(isFr) {
   return `
@@ -993,6 +1002,7 @@ function renderArchGraph(isFr) {
           <div class="arch-graph-head">
             <h3>${isFr ? 'Le cycle d’une partie' : 'Life of a session'}</h3>
             <div class="graph-legend">
+              <span class="graph-legend-item"><span class="legend-swatch amber"></span>${isFr ? 'Téléchargement du monde' : 'World download'}</span>
               <span class="graph-legend-item"><span class="legend-swatch emerald"></span>${isFr ? 'Partie en direct' : 'Live game'}</span>
               <span class="graph-legend-item"><span class="legend-swatch indigo"></span>${isFr ? 'Sauvegarde des modifs' : 'Changed files only'}</span>
               <span class="graph-legend-item"><span class="legend-swatch cyan"></span>${isFr ? 'Relais SSH (0 réglage box)' : 'SSH relay (no router setup)'}</span>
@@ -1000,7 +1010,7 @@ function renderArchGraph(isFr) {
             </div>
           </div>
 
-          <svg class="arch-graph-svg" viewBox="0 0 960 310" fill="none" role="img" aria-label="${isFr ? 'Graphe interactif montrant le passage de relais entre Alex et Léa et le basculement automatique sur le relais SSH en cas de blocage pare-feu' : 'Interactive graph showing Alex and Lea taking turns hosting and automatic SSH relay fallback when blocked by a firewall'}">
+          <svg class="arch-graph-svg" viewBox="0 0 960 310" fill="none" role="img" aria-label="${isFr ? 'Graphe animé en boucle fermée en 6 étapes montrant le téléchargement du monde, l’hébergement, la sauvegarde et le relais SSH en cas de blocage pare-feu' : 'Closed 6-step looping animated graph showing world download, hosting, auto-save, and SSH relay fallback when blocked by a firewall'}">
             <defs>
               <filter id="ag-glow" x="-40%" y="-40%" width="180%" height="180%">
                 <feGaussianBlur stdDeviation="3" result="b"/>
@@ -1054,14 +1064,34 @@ function renderArchGraph(isFr) {
               <text x="193" y="204" text-anchor="middle" fill="#c7d2fe" font-family="Geist Mono, monospace" font-size="10.5">${isFr ? 'Sauvegarde auto' : 'Auto save'}</text>
             </g>
 
-            <g class="ag-edge" data-edge="storage-lea">
-              <path id="ag-storage-lea" d="M 612 236 Q 792 236 812 126" stroke="rgba(129,140,248,0.45)" stroke-width="2.2"/>
-              <path d="M 612 236 Q 792 236 812 126" stroke="#818cf8" stroke-width="2.2" class="graph-edge-flow slow"/>
-              <circle r="4.5" fill="#c7d2fe" filter="url(#ag-glow)">
-                <animateMotion dur="2.5s" repeatCount="indefinite"><mpath href="#ag-storage-lea"/></animateMotion>
+            <g class="ag-edge" data-edge="storage-alex">
+              <path id="ag-storage-alex" d="M 348 236 Q 168 236 148 126" stroke="rgba(251,191,36,0.5)" stroke-width="2.4"/>
+              <path d="M 348 236 Q 168 236 148 126" stroke="#fbbf24" stroke-width="2.4" class="graph-edge-flow slow"/>
+              <circle r="4.5" fill="#fde68a" filter="url(#ag-glow)">
+                <animateMotion dur="2.2s" repeatCount="indefinite"><mpath href="#ag-storage-alex"/></animateMotion>
               </circle>
-              <rect x="698" y="188" width="136" height="24" rx="12" fill="#0d121f" stroke="rgba(129,140,248,0.42)"/>
-              <text x="766" y="204" text-anchor="middle" fill="#c7d2fe" font-family="Geist Mono, monospace" font-size="10.5">${isFr ? 'Monde à jour' : 'World synced'}</text>
+              <rect x="116" y="188" width="146" height="24" rx="12" fill="#231a09" stroke="rgba(251,191,36,0.55)"/>
+              <text x="189" y="204" text-anchor="middle" fill="#fde68a" font-family="Geist Mono, monospace" font-size="10.5">${isFr ? 'Télécharge le monde' : 'Downloads world'}</text>
+            </g>
+
+            <g class="ag-edge" data-edge="storage-lea">
+              <path id="ag-storage-lea" d="M 612 236 Q 792 236 812 126" stroke="rgba(251,191,36,0.5)" stroke-width="2.4"/>
+              <path d="M 612 236 Q 792 236 812 126" stroke="#fbbf24" stroke-width="2.4" class="graph-edge-flow slow"/>
+              <circle r="4.5" fill="#fde68a" filter="url(#ag-glow)">
+                <animateMotion dur="2.2s" repeatCount="indefinite"><mpath href="#ag-storage-lea"/></animateMotion>
+              </circle>
+              <rect x="698" y="188" width="146" height="24" rx="12" fill="#231a09" stroke="rgba(251,191,36,0.55)"/>
+              <text x="771" y="204" text-anchor="middle" fill="#fde68a" font-family="Geist Mono, monospace" font-size="10.5">${isFr ? 'Télécharge le monde' : 'Downloads world'}</text>
+            </g>
+
+            <g class="ag-edge" data-edge="lea-save">
+              <path id="ag-lea-save" d="M 812 126 Q 792 236 612 236" stroke="rgba(129,140,248,0.45)" stroke-width="2.2"/>
+              <path d="M 812 126 Q 792 236 612 236" stroke="#818cf8" stroke-width="2.2" class="graph-edge-flow slow"/>
+              <circle r="4.5" fill="#818cf8" filter="url(#ag-glow)">
+                <animateMotion dur="2.5s" repeatCount="indefinite"><mpath href="#ag-lea-save"/></animateMotion>
+              </circle>
+              <rect x="692" y="188" width="142" height="24" rx="12" fill="#0d121f" stroke="rgba(129,140,248,0.42)"/>
+              <text x="763" y="204" text-anchor="middle" fill="#c7d2fe" font-family="Geist Mono, monospace" font-size="10.5">${isFr ? 'Sauvegarde auto' : 'Auto save'}</text>
             </g>
 
             <g class="ag-edge" data-edge="fw-alex-relay">
@@ -1095,18 +1125,18 @@ function renderArchGraph(isFr) {
             </g>
 
             <g class="ag-node" data-node="alex">
-              <rect class="node-box" x="36" y="34" width="224" height="92" rx="16" fill="#121724" stroke="rgba(52,211,153,0.55)" stroke-width="1.4"/>
+              <rect class="node-box" x="36" y="34" width="224" height="92" rx="16" fill="#121724" stroke="rgba(251,191,36,0.65)" stroke-width="1.4"/>
               <circle class="graph-live-dot" cx="58" cy="60" r="4.5" fill="#34d399"/>
               <text x="72" y="64" fill="#f4f6f8" font-family="Geist, sans-serif" font-size="15" font-weight="600">${isFr ? 'PC d’Alex' : 'Alex’s PC'}</text>
-              <text id="ag-alex-sub" x="54" y="88" fill="#6ee7b7" font-family="Geist Mono, monospace" font-size="11">${isFr ? 'Hôte ce soir' : 'Hosts tonight'}</text>
-              <text id="ag-alex-desc" x="54" y="108" fill="#a2abb8" font-family="Geist, sans-serif" font-size="11.5">${isFr ? 'Fait tourner la partie' : 'Runs the game session'}</text>
+              <text id="ag-alex-sub" x="54" y="88" fill="#fde68a" font-family="Geist Mono, monospace" font-size="11">${isFr ? 'Télécharge le monde' : 'Downloads world'}</text>
+              <text id="ag-alex-desc" x="54" y="108" fill="#a2abb8" font-family="Geist, sans-serif" font-size="11.5">${isFr ? 'Seuls les fichiers modifiés' : 'Changed files only'}</text>
             </g>
 
             <g class="ag-node" data-node="friends">
               <rect class="node-box" x="368" y="34" width="224" height="92" rx="16" fill="#121724" stroke="rgba(56,189,248,0.45)" stroke-width="1.4"/>
               <circle cx="390" cy="60" r="4.5" fill="#38bdf8"/>
               <text x="404" y="64" fill="#f4f6f8" font-family="Geist, sans-serif" font-size="15" font-weight="600">${isFr ? 'Les autres joueurs' : 'All other players'}</text>
-              <text id="ag-friends-sub" x="386" y="88" fill="#7dd3fc" font-family="Geist Mono, monospace" font-size="11">${isFr ? 'Rejoignent Alex' : 'Join Alex'}</text>
+              <text id="ag-friends-sub" x="386" y="88" fill="#7dd3fc" font-family="Geist Mono, monospace" font-size="11">${isFr ? 'En attente' : 'Standby'}</text>
               <text x="386" y="108" fill="#a2abb8" font-family="Geist, sans-serif" font-size="11.5">${isFr ? 'Aucun port box à ouvrir' : 'Zero router ports to open'}</text>
             </g>
 
@@ -1119,28 +1149,171 @@ function renderArchGraph(isFr) {
             </g>
 
             <g class="ag-node" data-node="storage">
-              <rect class="node-box" x="348" y="194" width="264" height="94" rx="18" fill="#151b2e" stroke="rgba(129,140,248,0.65)" stroke-width="1.6"/>
+              <rect class="node-box" x="348" y="194" width="264" height="94" rx="18" fill="#151b2e" stroke="rgba(251,191,36,0.65)" stroke-width="1.6"/>
               <text x="480" y="224" text-anchor="middle" fill="#f4f6f8" font-family="Geist, sans-serif" font-size="15.5" font-weight="600">${isFr ? 'Stockage partagé (0 €)' : 'Shared storage (€0)'}</text>
               <text x="480" y="246" text-anchor="middle" fill="#6ee7b7" font-family="Geist Mono, monospace" font-size="11">${isFr ? 'Oracle gratuit · ou votre serveur' : 'Free Oracle · or your own server'}</text>
-              <text id="ag-storage-sub" x="480" y="268" text-anchor="middle" fill="#a2abb8" font-family="Geist, sans-serif" font-size="11.5">${isFr ? 'En veille · Prêt' : 'Idle · Ready'}</text>
+              <text id="ag-storage-sub" x="480" y="268" text-anchor="middle" fill="#a2abb8" font-family="Geist, sans-serif" font-size="11.5">${isFr ? 'Envoi vers Alex…' : 'Sending to Alex…'}</text>
             </g>
           </svg>
 
           <div class="arch-slider-box">
-            <input type="range" id="arch-phase-slider" class="arch-slider" min="0" max="2" step="1" value="0" aria-label="${isFr ? 'Étapes d’une session KORE' : 'KORE session steps'}">
-            <div class="arch-slider-steps" role="group" aria-label="${isFr ? 'Choisir une étape' : 'Choose a step'}">
-              <button type="button" class="arch-step-btn active" data-arch-step="0" aria-pressed="true">${isFr ? '1. Alex héberge ce soir' : '1. Alex hosts tonight'}</button>
-              <button type="button" class="arch-step-btn" data-arch-step="1" aria-pressed="false">${isFr ? '2. Sauvegarde auto' : '2. Auto save'}</button>
-              <button type="button" class="arch-step-btn" data-arch-step="2" aria-pressed="false">${isFr ? '3. Léa reprend demain' : '3. Lea hosts tomorrow'}</button>
+            <div class="arch-slider-steps" role="group" aria-label="${isFr ? 'Étapes d’une session KORE' : 'KORE session steps'}">
+              <button type="button" class="arch-step-btn active" data-arch-step="0" aria-pressed="true">${isFr ? '1. Alex télécharge' : '1. Alex downloads'}</button>
+              <button type="button" class="arch-step-btn" data-arch-step="1" aria-pressed="false">${isFr ? '2. Alex héberge' : '2. Alex hosts'}</button>
+              <button type="button" class="arch-step-btn" data-arch-step="2" aria-pressed="false">${isFr ? '3. Alex sauvegarde' : '3. Alex saves'}</button>
+              <button type="button" class="arch-step-btn" data-arch-step="3" aria-pressed="false">${isFr ? '4. Léa télécharge' : '4. Lea downloads'}</button>
+              <button type="button" class="arch-step-btn" data-arch-step="4" aria-pressed="false">${isFr ? '5. Léa héberge' : '5. Lea hosts'}</button>
+              <button type="button" class="arch-step-btn" data-arch-step="5" aria-pressed="false">${isFr ? '6. Léa sauvegarde' : '6. Lea saves'}</button>
             </div>
             <div class="arch-slider-footer">
+              <button type="button" id="arch-loop-toggle" class="arch-loop-toggle" aria-pressed="false">
+                ${PAUSE_ICON}
+                <span id="arch-loop-label">Pause</span>
+              </button>
               <button type="button" id="arch-fw-toggle" class="arch-fw-toggle" aria-pressed="false">
                 ${SHIELD_ICON}
                 <span id="arch-fw-label">${isFr ? 'Simuler un blocage pare-feu' : 'Simulate firewall block'}</span>
               </button>
               <span id="arch-fw-pill" class="arch-fw-pill" hidden></span>
             </div>
-            <p class="arch-graph-note" id="arch-phase-desc">${isFr ? '<strong>Ce soir :</strong> Alex clique sur « Héberger ». Son PC fait tourner Minecraft et les autres amis rejoignent en un clic — zéro port à ouvrir sur la box.' : '<strong>Tonight:</strong> Alex clicks “Host session”. Their PC runs Minecraft and friends join in one click — zero router ports to open.'}</p>
+            <p class="arch-graph-note" id="arch-phase-desc">${isFr ? '<strong>Étape 1 — Alex télécharge le monde :</strong> avant de démarrer, KORE récupère automatiquement la dernière sauvegarde depuis le stockage partagé. Seuls les fichiers modifiés sont téléchargés.' : '<strong>Step 1 — Alex downloads the world:</strong> before starting, KORE automatically pulls the latest save from shared storage. Only changed files are downloaded.'}</p>
+          </div>
+        </div>`;
+}
+
+function renderModsGraph(isFr) {
+  return `
+        <div class="arch-graph-panel mods-graph-panel" id="mods-graph-panel" data-mods-phase="0">
+          <div class="arch-graph-head">
+            <h3>${isFr ? 'Synchronisation automatique des mods' : 'Automatic mod synchronization'}</h3>
+            <div class="graph-legend">
+              <span class="graph-legend-item"><span class="legend-swatch indigo"></span>${isFr ? 'Envoi unique (Admin)' : 'Single upload (Admin)'}</span>
+              <span class="graph-legend-item"><span class="legend-swatch emerald"></span>${isFr ? 'Synchro auto (Joueurs)' : 'Auto-sync (Players)'}</span>
+              <span class="graph-legend-item"><span class="legend-swatch cyan"></span>${isFr ? 'Versions identiques' : 'Matching versions'}</span>
+            </div>
+          </div>
+
+          <svg class="arch-graph-svg" viewBox="0 0 960 320" fill="none" role="img" aria-label="${isFr ? 'Graphe animé montrant l’envoi unique des mods par l’administrateur et leur synchronisation automatique sur les PC d’Alex, Léa et Sam' : 'Animated graph showing a single admin mod upload and automatic synchronization to Alex, Lea, and Sam’s PCs'}">
+            <defs>
+              <filter id="mg-glow" x="-40%" y="-40%" width="180%" height="180%">
+                <feGaussianBlur stdDeviation="3" result="b"/>
+                <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+
+            <g class="mg-edge" data-mg-edge="admin-upload">
+              <path id="mg-admin-upload" d="M 260 64 L 352 64" stroke="rgba(129,140,248,0.48)" stroke-width="2.4"/>
+              <path d="M 260 64 L 352 64" stroke="#818cf8" stroke-width="2.6" class="graph-edge-flow"/>
+              <circle r="4.5" fill="#c7d2fe" filter="url(#mg-glow)">
+                <animateMotion dur="1.7s" repeatCount="indefinite"><mpath href="#mg-admin-upload"/></animateMotion>
+              </circle>
+              <rect x="266" y="28" width="80" height="22" rx="11" fill="#0d121f" stroke="rgba(129,140,248,0.48)"/>
+              <text x="306" y="43" text-anchor="middle" fill="#c7d2fe" font-family="Geist Mono, monospace" font-size="10.5">${isFr ? '1 envoi' : '1 upload'}</text>
+            </g>
+
+            <g class="mg-edge" data-mg-edge="sync-p1">
+              <path id="mg-sync-p1" d="M 412 106 Q 270 144 168 202" stroke="rgba(52,211,153,0.45)" stroke-width="2.3"/>
+              <path d="M 412 106 Q 270 144 168 202" stroke="#34d399" stroke-width="2.5" class="graph-edge-flow"/>
+              <circle r="4.5" fill="#6ee7b7" filter="url(#mg-glow)">
+                <animateMotion dur="2s" repeatCount="indefinite"><mpath href="#mg-sync-p1"/></animateMotion>
+              </circle>
+              <rect x="200" y="138" width="98" height="22" rx="11" fill="#0d121f" stroke="rgba(52,211,153,0.42)"/>
+              <text x="249" y="153" text-anchor="middle" fill="#6ee7b7" font-family="Geist Mono, monospace" font-size="10">${isFr ? 'Synchro auto' : 'Auto-sync'}</text>
+            </g>
+
+            <g class="mg-edge" data-mg-edge="sync-p2">
+              <path id="mg-sync-p2" d="M 480 106 L 480 202" stroke="rgba(52,211,153,0.45)" stroke-width="2.3"/>
+              <path d="M 480 106 L 480 202" stroke="#34d399" stroke-width="2.5" class="graph-edge-flow"/>
+              <circle r="4.5" fill="#6ee7b7" filter="url(#mg-glow)">
+                <animateMotion dur="1.7s" repeatCount="indefinite"><mpath href="#mg-sync-p2"/></animateMotion>
+              </circle>
+              <rect x="431" y="143" width="98" height="22" rx="11" fill="#0d121f" stroke="rgba(52,211,153,0.42)"/>
+              <text x="480" y="158" text-anchor="middle" fill="#6ee7b7" font-family="Geist Mono, monospace" font-size="10">${isFr ? 'Synchro auto' : 'Auto-sync'}</text>
+            </g>
+
+            <g class="mg-edge" data-mg-edge="sync-p3">
+              <path id="mg-sync-p3" d="M 548 106 Q 690 144 792 202" stroke="rgba(52,211,153,0.45)" stroke-width="2.3"/>
+              <path d="M 548 106 Q 690 144 792 202" stroke="#34d399" stroke-width="2.5" class="graph-edge-flow"/>
+              <circle r="4.5" fill="#6ee7b7" filter="url(#mg-glow)">
+                <animateMotion dur="2s" repeatCount="indefinite"><mpath href="#mg-sync-p3"/></animateMotion>
+              </circle>
+              <rect x="662" y="138" width="98" height="22" rx="11" fill="#0d121f" stroke="rgba(52,211,153,0.42)"/>
+              <text x="711" y="153" text-anchor="middle" fill="#6ee7b7" font-family="Geist Mono, monospace" font-size="10">${isFr ? 'Synchro auto' : 'Auto-sync'}</text>
+            </g>
+
+            <g class="mg-node" data-mg-node="admin">
+              <rect class="node-box" x="36" y="22" width="224" height="84" rx="16" fill="#121724" stroke="rgba(129,140,248,0.68)" stroke-width="1.5"/>
+              <circle class="graph-live-dot" cx="58" cy="48" r="4.5" fill="#818cf8"/>
+              <text x="72" y="52" fill="#f4f6f8" font-family="Geist, sans-serif" font-size="15" font-weight="600">${isFr ? 'Panel Admin' : 'Admin Panel'}</text>
+              <text id="mg-admin-sub" x="54" y="74" fill="#c7d2fe" font-family="Geist Mono, monospace" font-size="11">${isFr ? 'Envoi unique' : 'Single upload'}</text>
+              <text id="mg-admin-desc" x="54" y="93" fill="#a2abb8" font-family="Geist, sans-serif" font-size="11.2">${isFr ? 'Ajoute / met à jour un mod' : 'Adds / updates a mod'}</text>
+            </g>
+
+            <g class="mg-node" data-mg-node="storage">
+              <rect class="node-box" x="352" y="22" width="256" height="84" rx="16" fill="#151b2e" stroke="rgba(129,140,248,0.68)" stroke-width="1.6"/>
+              <text x="480" y="50" text-anchor="middle" fill="#f4f6f8" font-family="Geist, sans-serif" font-size="15.5" font-weight="600">${isFr ? 'Stockage partagé' : 'Shared storage'}</text>
+              <text id="mg-storage-sub" x="480" y="72" text-anchor="middle" fill="#6ee7b7" font-family="Geist Mono, monospace" font-size="11">${isFr ? 'Réception modpack v1.5' : 'Receiving modpack v1.5'}</text>
+              <text id="mg-storage-desc" x="480" y="92" text-anchor="middle" fill="#a2abb8" font-family="Geist, sans-serif" font-size="11.2">${isFr ? '1 seul envoi pour tout le monde' : '1 upload serves everyone'}</text>
+            </g>
+
+            <g class="mg-node" data-mg-node="p1">
+              <rect class="node-box" x="48" y="202" width="240" height="96" rx="16" fill="#121724" stroke="rgba(255,255,255,0.16)" stroke-width="1.4"/>
+              <text x="68" y="232" fill="#f4f6f8" font-family="Geist, sans-serif" font-size="15" font-weight="600">${isFr ? 'PC d’Alex' : 'Alex’s PC'}</text>
+              <rect id="mg-p1-ver-bg" x="200" y="216" width="74" height="22" rx="11" fill="#261e0d" stroke="rgba(251,191,36,0.55)"/>
+              <text id="mg-p1-ver" x="237" y="231" text-anchor="middle" fill="#fde68a" font-family="Geist Mono, monospace" font-size="10.5">v1.4</text>
+              <text id="mg-p1-sub" x="68" y="260" fill="#a2abb8" font-family="Geist, sans-serif" font-size="12">${isFr ? 'Ancienne version locale' : 'Older local version'}</text>
+              <text x="68" y="281" fill="#8a94a2" font-family="Geist Mono, monospace" font-size="10.5">${isFr ? 'Client Minecraft' : 'Minecraft client'}</text>
+            </g>
+
+            <g class="mg-node" data-mg-node="p2">
+              <rect class="node-box" x="360" y="202" width="240" height="96" rx="16" fill="#121724" stroke="rgba(255,255,255,0.16)" stroke-width="1.4"/>
+              <text x="380" y="232" fill="#f4f6f8" font-family="Geist, sans-serif" font-size="15" font-weight="600">${isFr ? 'PC de Léa' : 'Lea’s PC'}</text>
+              <rect id="mg-p2-ver-bg" x="512" y="216" width="74" height="22" rx="11" fill="#261e0d" stroke="rgba(251,191,36,0.55)"/>
+              <text id="mg-p2-ver" x="549" y="231" text-anchor="middle" fill="#fde68a" font-family="Geist Mono, monospace" font-size="10.5">v1.4</text>
+              <text id="mg-p2-sub" x="380" y="260" fill="#a2abb8" font-family="Geist, sans-serif" font-size="12">${isFr ? 'Ancienne version locale' : 'Older local version'}</text>
+              <text x="380" y="281" fill="#8a94a2" font-family="Geist Mono, monospace" font-size="10.5">${isFr ? 'Client Minecraft' : 'Minecraft client'}</text>
+            </g>
+
+            <g class="mg-node" data-mg-node="p3">
+              <rect class="node-box" x="672" y="202" width="240" height="96" rx="16" fill="#121724" stroke="rgba(255,255,255,0.16)" stroke-width="1.4"/>
+              <text x="692" y="232" fill="#f4f6f8" font-family="Geist, sans-serif" font-size="15" font-weight="600">${isFr ? 'PC de Sam' : 'Sam’s PC'}</text>
+              <rect id="mg-p3-ver-bg" x="824" y="216" width="74" height="22" rx="11" fill="#261e0d" stroke="rgba(251,191,36,0.55)"/>
+              <text id="mg-p3-ver" x="861" y="231" text-anchor="middle" fill="#fde68a" font-family="Geist Mono, monospace" font-size="10.5">v1.4</text>
+              <text id="mg-p3-sub" x="692" y="260" fill="#a2abb8" font-family="Geist, sans-serif" font-size="12">${isFr ? 'Ancienne version locale' : 'Older local version'}</text>
+              <text x="692" y="281" fill="#8a94a2" font-family="Geist Mono, monospace" font-size="10.5">${isFr ? 'Client Minecraft' : 'Minecraft client'}</text>
+            </g>
+          </svg>
+
+          <div class="arch-slider-box">
+            <div class="mods-slider-steps" role="group" aria-label="${isFr ? 'Étapes de synchronisation des mods' : 'Mod synchronization steps'}">
+              <button type="button" class="arch-step-btn active" data-mods-step="0" aria-pressed="true">${isFr ? '1. L’admin envoie 1 fois' : '1. Admin uploads once'}</button>
+              <button type="button" class="arch-step-btn" data-mods-step="1" aria-pressed="false">${isFr ? '2. Synchro auto au lancement' : '2. Auto-sync on launch'}</button>
+              <button type="button" class="arch-step-btn" data-mods-step="2" aria-pressed="false">${isFr ? '3. Tous sur la même version' : '3. Same version for all'}</button>
+            </div>
+            <div class="arch-slider-footer">
+              <button type="button" id="mods-loop-toggle" class="arch-loop-toggle" aria-pressed="false">
+                ${MODS_PAUSE_ICON}
+                <span id="mods-loop-label">Pause</span>
+              </button>
+            </div>
+            <p class="arch-graph-note" id="mods-phase-desc">${isFr ? '<strong>Étape 1 — L’admin envoie 1 seule fois :</strong> depuis le Panel Admin, il dépose un nouveau mod ou met à jour un fichier. Pas besoin de l’envoyer sur Discord ni à chaque joueur individuellement.' : '<strong>Step 1 — Admin uploads once:</strong> from the Admin Panel, they drop a new mod or update a file. No zipping mods on Discord or sending them to every friend individually.'}</p>
+          </div>
+
+          <div class="mods-benefits">
+            <div class="mods-benefit-card indigo">
+              <span class="mods-benefit-icon" aria-hidden="true">${UPLOAD_ICON}</span>
+              <div>
+                <h4>${isFr ? 'Un seul envoi pour l’administrateur' : 'One single upload for the admin'}</h4>
+                <p>${isFr ? 'Il suffit de glisser le mod une seule fois dans le Panel Admin. Plus de fichiers ZIP à renvoyer sur Discord à chaque mise à jour.' : 'Drop the updated mod once in the Admin Panel — no more ZIP files to repost on Discord after every tweak.'}</p>
+              </div>
+            </div>
+            <div class="mods-benefit-card">
+              <span class="mods-benefit-icon" aria-hidden="true">${CHECK_MOD_ICON}</span>
+              <div>
+                <h4>${isFr ? 'Même version garantie chez tous les joueurs' : 'Identical mod versions for everyone'}</h4>
+                <p>${isFr ? 'Chaque client vérifie et aligne ses mods au lancement : fini les crashs « mod manquant » ou les erreurs de version incompatible.' : 'Every player’s client checks and matches the exact mod files on launch — zero “missing mod” or version-mismatch crashes.'}</p>
+              </div>
+            </div>
           </div>
         </div>`;
 }
@@ -1159,10 +1332,29 @@ function renderLanding(lang) {
   const bodyContent = `
   <main>
     <section class="hero-x">
+      <div class="hero-fx" aria-hidden="true">
+        <div class="hero-grid-bg"></div>
+        <div class="hero-cursor-glow"></div>
+        <div class="hero-orb hero-orb-1"></div>
+        <div class="hero-orb hero-orb-2"></div>
+        <div class="hero-orbit"></div>
+        <span class="hero-spark s1"></span>
+        <span class="hero-spark s2"></span>
+        <span class="hero-spark s3"></span>
+        <span class="hero-spark s4"></span>
+      </div>
       <div class="wrap">
         <div class="hero-x-center">
+          <div class="hero-logo-stage" id="hero-logo-stage">
+            <div class="hero-logo-aura" aria-hidden="true"></div>
+            <div class="hero-logo-ring" aria-hidden="true"></div>
+            <div class="hero-logo-ring ring-2" aria-hidden="true"></div>
+            <button type="button" class="hero-logo-card" id="hero-logo-card" aria-label="${isFr ? 'Animer le logo KORE Launcher' : 'Animate KORE Launcher logo'}" title="${isFr ? 'Cliquer pour pulser' : 'Click to pulse'}">
+              <span class="hero-logo-k" aria-hidden="true">K</span>
+            </button>
+          </div>
           <div class="pill-row">
-            <span class="mono-pill accent">${isFr ? '0 €/mois · Gratuit' : '€0/month · Free'}</span>
+            <span class="mono-pill accent"><span class="pill-live-dot" aria-hidden="true"></span>${isFr ? '0 €/mois · Gratuit' : '€0/month · Free'}</span>
             <span class="mono-pill indigo">${isFr ? 'Sans hôte fixe' : 'Anyone can host'}</span>
             <span class="mono-pill">Open source</span>
           </div>
@@ -1195,11 +1387,13 @@ function renderLanding(lang) {
           <span class="x-eyebrow">${isFr ? 'Comment ça marche' : 'How it works'}</span>
           <h2 class="x-title">${isFr ? 'Tout le groupe joue, <span class="grad">zéro abonnement.</span>' : 'Everyone plays, <span class="grad">zero monthly bill.</span>'}</h2>
           <p class="x-sub">${isFr
-            ? 'Déplacez le curseur ci-dessous pour voir comment la partie passe d’un ami à l’autre — et testez le bouton pare-feu pour voir le relais SSH prendre automatiquement le relais.'
-            : 'Move the slider below to see how hosting rotates between friends — and try the firewall button to watch the SSH relay take over automatically.'}</p>
+            ? 'Regardez le cycle complet d’une partie — du téléchargement du monde à la sauvegarde — puis comment les mods se synchronisent tout seuls chez tout le monde.'
+            : 'Watch the full session cycle — from world download to auto-save — then see how mods sync automatically across every player’s PC.'}</p>
         </div>
 
         ${renderArchGraph(isFr)}
+
+        ${renderModsGraph(isFr)}
 
         <div class="mini-grid-3">
           <div class="mini-card">
