@@ -18,33 +18,48 @@
       dlLoading: 'Récupération du dernier fichier .exe…',
       dlStarted: (name) => `Téléchargement lancé : ${name}`,
       dlUnavailable: 'Aucun installateur .exe public n’est encore publié. Dès qu’une release publique sera disponible, ce bouton téléchargera directement le fichier .exe ici (sans passer par GitHub).',
+      fwBtnOff: 'Simuler un blocage pare-feu',
+      fwBtnOn: 'Blocage pare-feu actif — désactiver',
+      fwPillPlay: 'Données détournées via le relais SSH',
+      fwPillSave: 'Sauvegarde directe · actif en jeu (1 ou 3)',
+      relayIdle: 'Relais auto',
+      relayActive: 'Relais SSH actif',
       phases: [
         {
           alexSub: 'Hôte ce soir',
           alexDesc: 'Fait tourner la partie',
           friendsSub: 'Rejoignent Alex',
+          friendsFwSub: 'Rejoignent via relais',
           leaSub: 'En attente',
           leaDesc: 'Pas besoin d’elle ce soir',
           storageSub: 'En veille · Prêt',
-          desc: '<strong>Ce soir :</strong> Alex clique sur « Héberger ». Son PC fait tourner Minecraft et les autres amis rejoignent en un clic — zéro port à ouvrir sur la box.'
+          storageFwSub: 'Relais SSH actif · 0 €',
+          desc: '<strong>Ce soir :</strong> Alex clique sur « Héberger ». Son PC fait tourner Minecraft et les autres amis rejoignent en un clic — zéro port à ouvrir sur la box.',
+          descFw: '<strong>Pare-feu détecté :</strong> la box d’Alex bloque la connexion directe. KORE bascule automatiquement sur le <strong>relais SSH</strong> du stockage partagé : vos amis rejoignent sans rien configurer.'
         },
         {
           alexSub: 'Arrêt de la partie',
           alexDesc: 'Envoie les changements',
           friendsSub: 'Hors ligne',
+          friendsFwSub: 'Hors ligne',
           leaSub: 'En attente',
           leaDesc: 'Monde bientôt à jour',
           storageSub: 'Sauvegarde en cours…',
-          desc: '<strong>Fin de partie :</strong> Alex ferme le serveur. Seuls les fichiers qui ont vraiment changé partent vers le stockage partagé — <strong>seul le tout premier envoi est long.</strong>'
+          storageFwSub: 'Sauvegarde en cours…',
+          desc: '<strong>Fin de partie :</strong> Alex ferme le serveur. Seuls les fichiers qui ont vraiment changé partent vers le stockage partagé — <strong>seul le tout premier envoi est long.</strong>',
+          descFw: '<strong>Fin de partie (pare-feu simulé) :</strong> la sauvegarde passe directement vers le stockage partagé comme d’habitude. Revenez à l’étape <strong>1</strong> ou <strong>3</strong> pour voir le relais SSH en action.'
         },
         {
           alexSub: 'PC éteint',
           alexDesc: 'Alex n’a pas à être là !',
           friendsSub: 'Rejoignent Léa',
+          friendsFwSub: 'Rejoignent via relais',
           leaSub: 'Hôte aujourd’hui',
           leaDesc: 'Reprend le même monde',
           storageSub: 'Monde à jour · 0 €',
-          desc: '<strong>Le lendemain :</strong> Alex dort ou travaille ? Pas grave. Léa récupère le monde à jour et lance la partie à sa place — contrairement à Essential.'
+          storageFwSub: 'Relais SSH actif · 0 €',
+          desc: '<strong>Le lendemain :</strong> Alex dort ou travaille ? Pas grave. Léa récupère le monde à jour et lance la partie à sa place — contrairement à Essential.',
+          descFw: '<strong>Pare-feu détecté chez Léa :</strong> même si sa box bloque le direct, les données passent automatiquement par le <strong>relais SSH</strong> du stockage partagé — tout le monde continue de jouer sans ouvrir de port.'
         }
       ]
     },
@@ -58,33 +73,48 @@
       dlLoading: 'Looking up the latest .exe installer…',
       dlStarted: (name) => `Download started: ${name}`,
       dlUnavailable: 'No public .exe installer is published yet. As soon as a public release is available, this button will download the .exe directly right here (without redirecting to GitHub).',
+      fwBtnOff: 'Simulate firewall block',
+      fwBtnOn: 'Firewall blocked — disable',
+      fwPillPlay: 'Traffic routed via SSH relay',
+      fwPillSave: 'Direct save unaffected · active in play (1 or 3)',
+      relayIdle: 'Auto relay',
+      relayActive: 'SSH relay active',
       phases: [
         {
           alexSub: 'Hosts tonight',
           alexDesc: 'Runs the game session',
           friendsSub: 'Join Alex',
+          friendsFwSub: 'Join via relay',
           leaSub: 'Standby',
           leaDesc: 'Not needed tonight',
           storageSub: 'Idle · Ready',
-          desc: '<strong>Tonight:</strong> Alex clicks “Host session”. Their PC runs Minecraft and friends join in one click — zero router ports to open.'
+          storageFwSub: 'SSH relay active · €0',
+          desc: '<strong>Tonight:</strong> Alex clicks “Host session”. Their PC runs Minecraft and friends join in one click — zero router ports to open.',
+          descFw: '<strong>Firewall detected:</strong> Alex’s router blocks direct connections. KORE automatically falls back to the shared storage’s <strong>SSH relay</strong> — friends still join with zero setup.'
         },
         {
           alexSub: 'Stopping session',
           alexDesc: 'Uploads changed files',
           friendsSub: 'Offline',
+          friendsFwSub: 'Offline',
           leaSub: 'Standby',
           leaDesc: 'World updating soon',
           storageSub: 'Saving changes…',
-          desc: '<strong>End of session:</strong> Alex closes the server. Only files that actually changed upload to shared storage — <strong>only the very first transfer is slow.</strong>'
+          storageFwSub: 'Saving changes…',
+          desc: '<strong>End of session:</strong> Alex closes the server. Only files that actually changed upload to shared storage — <strong>only the very first transfer is slow.</strong>',
+          descFw: '<strong>End of session (firewall simulated):</strong> saving uploads directly to shared storage as usual. Switch back to step <strong>1</strong> or <strong>3</strong> to see the SSH relay detour.'
         },
         {
           alexSub: 'PC turned off',
           alexDesc: 'No problem!',
           friendsSub: 'Join Lea',
+          friendsFwSub: 'Join via relay',
           leaSub: 'Hosts today',
           leaDesc: 'Loads the same world',
           storageSub: 'Up to date · €0',
-          desc: '<strong>Tomorrow:</strong> Alex away or offline? No problem. Lea grabs the latest world and hosts instead — unlike Essential.'
+          storageFwSub: 'SSH relay active · €0',
+          desc: '<strong>Tomorrow:</strong> Alex away or offline? No problem. Lea grabs the latest world and hosts instead — unlike Essential.',
+          descFw: '<strong>Firewall detected for Lea:</strong> even if her router blocks direct play, traffic automatically detours through the shared storage’s <strong>SSH relay</strong> — everyone still plays without port forwarding.'
         }
       ]
     }
@@ -143,38 +173,71 @@
     }
   }
 
-  /* ---------- Interactive 3-step Architecture Graph Slider ---------- */
+  /* ---------- Interactive 3-step Architecture Graph Slider + Firewall Block Toggle ---------- */
   const archPanel = document.getElementById('arch-graph-panel');
   const archSlider = document.getElementById('arch-phase-slider');
   const archSteps = Array.from(document.querySelectorAll('[data-arch-step]'));
   const archDesc = document.getElementById('arch-phase-desc');
+  const fwBtn = document.getElementById('arch-fw-toggle');
+  const fwLabel = document.getElementById('arch-fw-label');
+  const fwPill = document.getElementById('arch-fw-pill');
+
   if (archPanel && archSlider) {
+    let fwOn = false;
+    let curIdx = Math.max(0, Math.min(2, Number(archSlider.value) || 0));
+
     const setText = (id, val) => {
       const el = document.getElementById(id);
       if (el) el.textContent = val;
     };
+
     const applyPhase = (rawIdx) => {
-      const idx = Math.max(0, Math.min(2, Number(rawIdx) || 0));
-      const p = i18n.phases[idx];
-      archPanel.dataset.phase = String(idx);
-      archSlider.value = String(idx);
-      archSlider.style.setProperty('--slider-pct', `${idx * 50}%`);
+      curIdx = Math.max(0, Math.min(2, Number(rawIdx) || 0));
+      const p = i18n.phases[curIdx];
+      const relayInUse = fwOn && (curIdx === 0 || curIdx === 2);
+
+      archPanel.dataset.phase = String(curIdx);
+      archPanel.dataset.firewall = fwOn ? 'on' : 'off';
+      archSlider.value = String(curIdx);
+      archSlider.style.setProperty('--slider-pct', `${curIdx * 50}%`);
+
       archSteps.forEach((btn) => {
-        const active = Number(btn.dataset.archStep) === idx;
+        const active = Number(btn.dataset.archStep) === curIdx;
         btn.classList.toggle('active', active);
         btn.setAttribute('aria-pressed', String(active));
       });
+
+      if (fwBtn) {
+        fwBtn.classList.toggle('active', fwOn);
+        fwBtn.setAttribute('aria-pressed', String(fwOn));
+      }
+      if (fwLabel) fwLabel.textContent = fwOn ? i18n.fwBtnOn : i18n.fwBtnOff;
+      if (fwPill) {
+        fwPill.hidden = !fwOn;
+        if (fwOn) fwPill.textContent = relayInUse ? i18n.fwPillPlay : i18n.fwPillSave;
+      }
+
       setText('ag-alex-sub', p.alexSub);
       setText('ag-alex-desc', p.alexDesc);
-      setText('ag-friends-sub', p.friendsSub);
+      setText('ag-friends-sub', relayInUse ? p.friendsFwSub : p.friendsSub);
       setText('ag-lea-sub', p.leaSub);
       setText('ag-lea-desc', p.leaDesc);
-      setText('ag-storage-sub', p.storageSub);
-      if (archDesc) archDesc.innerHTML = p.desc;
+      setText('ag-storage-sub', relayInUse ? p.storageFwSub : p.storageSub);
+      setText('ag-relay-label', relayInUse ? i18n.relayActive : i18n.relayIdle);
+      if (archDesc) archDesc.innerHTML = fwOn ? p.descFw : p.desc;
     };
+
     archSlider.addEventListener('input', () => applyPhase(archSlider.value));
     archSteps.forEach((btn) => btn.addEventListener('click', () => applyPhase(btn.dataset.archStep)));
-    applyPhase(archSlider.value);
+    if (fwBtn) {
+      fwBtn.addEventListener('click', () => {
+        fwOn = !fwOn;
+        // Jump straight to a live play phase if clicked during auto-save so the relay detour is immediately visible
+        if (fwOn && curIdx === 1) curIdx = 0;
+        applyPhase(curIdx);
+      });
+    }
+    applyPhase(curIdx);
   }
 
   /* ---------- Live Embedded Launcher Demo quick-jump pills ---------- */
