@@ -62,7 +62,7 @@
             </p>
             <div class="hx-actions">
               <a class="btn btn-primary btn-lg" href="#architecture">Comment ça marche</a>
-              <a class="btn btn-ghost btn-lg" href="#apercu">Voir l’interface</a>
+              <a class="btn btn-ghost btn-lg" href="#apercu">Tester la démo</a>
             </div>
             <div class="hx-meta">
               <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Aucun hôte bloqué</span>
@@ -230,114 +230,43 @@
 
     <hr class="x-divider">
 
-    <!-- AIRY ALTERNATING SHOWCASE -->
+    <!-- LIVE INTERACTIVE LAUNCHER DEMO -->
     <section class="x-section reveal" id="apercu">
       <div class="wrap">
         <div class="x-head">
           <span class="x-eyebrow">Interface</span>
-          <h2 class="x-title">Tout dans <span class="grad">le launcher.</span></h2>
-          <p class="x-sub">Chaque capture s’agrandit au clic. Du lancement client à l’administration complète, tout est clair et centralisé.</p>
+          <h2 class="x-title">Testez le launcher <span class="grad">directement ici.</span></h2>
+          <p class="x-sub">Naviguez dans une vraie réplique interactive de l’interface Electron : choisissez un modpack, simulez l’hébergement ou ouvrez le Panel Admin avec un compte fictif.</p>
         </div>
 
-        <div class="showcase-rows">
-          <div class="showcase-row">
-            <div class="showcase-row-copy">
-              <span class="showcase-kicker">Joueurs</span>
-              <h3>Rejoindre en un clic</h3>
-              <p>Choisissez votre modpack, voyez tout de suite si une session est en cours et lancez Minecraft : mods, version et modloader (Forge ou NeoForge) sont synchronisés automatiquement.</p>
+        <div class="demo-shell">
+          <div class="demo-toolbar">
+            <div class="demo-toolbar-left">
+              <div class="demo-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <span class="demo-badge">Démo interactive</span>
             </div>
-            <div class="showcase-row-media">
-              <button type="button" class="showcase-btn" data-lightbox aria-label="Accueil — sélection du modpack, statut session et lancement">
-                <img src="assets/images/accueil-launcher.png" alt="Accueil — sélection du modpack, statut session et lancement">
-              </button>
-            </div>
-          </div>
-
-          <div class="showcase-row reverse">
-            <div class="showcase-row-copy">
-              <span class="showcase-kicker">Hébergement</span>
-              <h3>Héberger à tour de rôle</h3>
-              <p>Le créateur du monde est absent ? N’importe quel ami clique sur <strong>Héberger la session</strong>. Le serveur verrouille le modpack (<code>start.txt</code>), télécharge la sauvegarde, ouvre le tunnel réseau puis renvoie uniquement les fichiers modifiés à l’arrêt.</p>
-            </div>
-            <div class="showcase-row-media">
-              <button type="button" class="showcase-btn" data-lightbox aria-label="Serveur hôte — verrouillage, lancement local et sauvegarde différentielle">
-                <img src="assets/images/hebergement-serveur.png" alt="Serveur hôte — verrouillage, lancement local et sauvegarde différentielle">
-              </button>
+            <div class="demo-pills" role="group" aria-label="Vues de la démo">
+              <button type="button" class="demo-pill active" data-demo-jump="play">Jouer</button>
+              <button type="button" class="demo-pill" data-demo-jump="host">Serveur hôte</button>
+              <button type="button" class="demo-pill" data-demo-jump="admin">Panel Admin</button>
+              <button type="button" class="demo-pill" data-demo-jump="settings">Réglages</button>
             </div>
           </div>
-
-          <div class="showcase-row">
-            <div class="showcase-row-copy">
-              <span class="showcase-kicker">Panel Admin</span>
-              <h3>Gérer les mods sans WinSCP</h3>
-              <p>Ajoutez ou supprimez des fichiers <code>.jar</code> côté client et côté serveur directement dans l’interface. Les empreintes de synchronisation se mettent à jour toutes seules.</p>
-            </div>
-            <div class="showcase-row-media">
-              <button type="button" class="showcase-btn" data-lightbox aria-label="Panel Admin — ajout et suppression de mods client et serveur">
-                <img src="assets/images/admin-mods.png" alt="Panel Admin — ajout et suppression de mods client et serveur">
-              </button>
-            </div>
-          </div>
-
-          <div class="showcase-row reverse">
-            <div class="showcase-row-copy">
-              <span class="showcase-kicker">Suivi en direct</span>
-              <h3>Console temps réel &amp; espace disque</h3>
-              <p>Suivez les logs du serveur même lorsque c’est un ami qui héberge, envoyez des commandes à distance et gardez un œil sur l’espace disque restant sur votre stockage.</p>
-            </div>
-            <div class="showcase-row-media">
-              <button type="button" class="showcase-btn" data-lightbox aria-label="Panel Admin — console temps réel et espace disque du stockage">
-                <img src="assets/images/admin-console.png" alt="Panel Admin — console temps réel et espace disque du stockage">
-              </button>
-            </div>
-          </div>
+          <iframe id="kore-demo-iframe" class="demo-iframe" src="demo/launcher.html" title="Démo interactive KORE Launcher"></iframe>
         </div>
-
-        <div class="showcase-extra-head">
-          <h3>Autres onglets du Panel Administrateur</h3>
-          <span>Cliquez sur une image pour l’agrandir</span>
-        </div>
-        <div class="showcase-extra-grid">
-          <figure class="showcase-mini">
-            <button type="button" data-lightbox aria-label="Sauvegardes versionnées et rollback en un clic">
-              <img src="assets/images/admin-sauvegardes.png" alt="Sauvegardes versionnées et rollback en un clic">
-            </button>
-            <figcaption>
-              <strong>Sauvegardes</strong>
-              <span>Historique versionné, import et rollback en un clic.</span>
-            </figcaption>
-          </figure>
-          <figure class="showcase-mini">
-            <button type="button" data-lightbox aria-label="Éditeur server.properties intégré">
-              <img src="assets/images/admin-config.png" alt="Éditeur server.properties intégré">
-            </button>
-            <figcaption>
-              <strong>Config serveur</strong>
-              <span>Réglages rapides ou fichier brut <code>server.properties</code>.</span>
-            </figcaption>
-          </figure>
-          <figure class="showcase-mini">
-            <button type="button" data-lightbox aria-label="Sécurité — mot de passe, export .kore, maintenance et relais SSH">
-              <img src="assets/images/admin-securite.png" alt="Sécurité — mot de passe, export .kore, maintenance et relais SSH">
-            </button>
-            <figcaption>
-              <strong>Sécurité</strong>
-              <span>Export <code>.kore</code>, mot de passe admin et relais SSH.</span>
-            </figcaption>
-          </figure>
-        </div>
+        <p class="demo-hint">Compte fictif : <code>Alex</code> · Mot de passe admin : <code>admin</code> · Simulation 100 % locale · <a href="demo/launcher.html" target="_blank" rel="noopener noreferrer">Ouvrir en plein écran</a></p>
       </div>
     </section>
 
     <hr class="x-divider">
 
     <!-- ROLE START — CLEAR & REASSURING -->
-    <section class="x-section reveal">
+    <section class="x-section reveal" id="demarrer">
       <div class="wrap">
         <div class="x-head">
           <span class="x-eyebrow">Comment s’organiser</span>
           <h2 class="x-title">Un seul admin suffit <span class="grad">pour tout le groupe.</span></h2>
-          <p class="x-sub">Pas besoin d’être développeur ou expert Linux : une seule personne suit le guide pas à pas avec captures d’écran, une fois pour toutes. Tous les autres se contentent de jouer.</p>
+          <p class="x-sub">Pas besoin d’être développeur ou expert Linux : une seule personne suit le guide d’installation une fois pour toutes. Tous les autres se contentent de jouer.</p>
         </div>
 
         <div class="roles-grid">
@@ -346,9 +275,9 @@
             <h3>Joueurs &amp; hôtes</h3>
             <p>Rien à installer côté serveur ni aucune commande à taper. Vous importez le fichier <code>.kore</code> reçu de l’admin, vous jouez — et vous pouvez héberger la session quand vous voulez.</p>
             <ul class="role-links">
-              <li><a href="download.html"><span>Télécharger (Launcher &amp; Java 21)</span><span class="meta">Windows x64</span></a></li>
-              <li><a href="docs/installation-utilisateur.html"><span>Guide d’installation joueur</span><span class="meta">Simple &amp; rapide</span></a></li>
-              <li><a href="docs/troubleshooting.html"><span>Dépannage rapide</span><span class="meta">Java, SSH, crash</span></a></li>
+              <li><a href="download.html"><span>Télécharger (Launcher &amp; Java 21)</span><span aria-hidden="true">→</span></a></li>
+              <li><a href="docs/installation-utilisateur.html"><span>Guide d’installation joueur</span><span aria-hidden="true">→</span></a></li>
+              <li><a href="docs/troubleshooting.html"><span>Dépannage rapide</span><span aria-hidden="true">→</span></a></li>
             </ul>
           </div>
           <div class="role-panel role-admin">
@@ -356,9 +285,9 @@
             <h3>L’administrateur</h3>
             <p>Son rôle est très simple et guidé clic par clic : installer une seule fois le stockage, partager le fichier <code>.kore</code> aux amis, ajouter les mods depuis le launcher et débloquer une session ou restaurer une sauvegarde en un clic si besoin.</p>
             <ul class="role-links">
-              <li><a href="docs/installation-administrateur.html"><span>Guide d’installation admin (0 €/mois)</span><span class="meta">16 captures</span></a></li>
-              <li><a href="docs/panel-administrateur.html"><span>Découvrir le Panel Administrateur</span><span class="meta">Sans terminal</span></a></li>
-              <li><a href="docs/arborescence-stockage.html"><span>Architecture /serveur</span><span class="meta">Pour les curieux</span></a></li>
+              <li><a href="docs/installation-administrateur.html"><span>Guide d’installation admin</span><span aria-hidden="true">→</span></a></li>
+              <li><a href="docs/panel-administrateur.html"><span>Découvrir le Panel Administrateur</span><span aria-hidden="true">→</span></a></li>
+              <li><a href="docs/arborescence-stockage.html"><span>Organisation du stockage</span><span aria-hidden="true">→</span></a></li>
             </ul>
           </div>
         </div>
