@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KORE Launcher — Interactive Demo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Geist:wght@400;500;600;700&family=Poppins:wght@900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #07090e;
+      --surface: #0d111a;
+      --card: #121724;
+      --card-2: #161c2c;
+      --line: rgba(255, 255, 255, 0.08);
+      --line-2: rgba(255, 255, 255, 0.14);
+      --text: #f4f6f8;
+      --muted: #94a3b8;
+      --faint: #64748b;
+      --accent: #6366f1;
+      --accent-2: #818cf8;
+      --cyan: #38bdf8;
+      --emerald: #34d399;
+      --amber: #fbbf24;
+      --rose: #f87171;
+      --font-sans: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'Geist Mono', ui-monospace, Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input, select, textarea { font-family: inherit; }
+    .app {
+      display: grid;
+      grid-template-columns: 212px 1fr;
+      height: 100%;
+      position: relative;
+    }
+    /* Sidebar */
+    .side {
+      background: var(--surface);
+      border-right: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      padding: 14px 12px;
+      gap: 10px;
+      min-height: 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 4px 6px 10px;
+    }
+    .k-box {
+      position: relative;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: #13192a;
+      border: 1px solid rgba(129, 140, 248, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .k-char {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 900;
+      font-size: 16px;
+      line-height: 1;
+      color: #fff;
+      clip-path: polygon(0% 0%, 100% 0%, 100% 44%, 0% 44%, 0% 56%, 100% 56%, 100% 100%, 0% 100%);
+    }
+    .k-box::after {
+      content: '';
+      position: absolute;
+      left: 3px;
+      right: 3px;
+      top: 50%;
+      height: 1.5px;
+      margin-top: -0.75px;
+      background: linear-gradient(90deg, transparent, var(--accent-2), #fff, var(--cyan), transparent);
+    }
+    .brand-title { font-weight: 700; font-size: 13.5px; letter-spacing: 0.04em; display: flex; align-items: center; gap: 6px; }
+    .ver {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .brand-sub { font-size: 10.5px; color: var(--faint); margin-top: 1px; }
+    .nav { display: flex; flex-direction: column; gap: 3px; }
+    .nav button {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 10px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: left;
+      transition: background 120ms, color 120ms, border-color 120ms;
+    }
+    .nav button:hover { background: rgba(255,255,255,0.04); color: var(--text); }
+    .nav button.active {
+      background: rgba(99, 102, 241, 0.14);
+      border-color: rgba(129, 140, 248, 0.3);
+      color: #fff;
+    }
+    .nav button.active svg { color: var(--accent-2); }
+    .side-spacer { flex: 1; }
+    .demo-tag {
+      padding: 7px 9px;
+      border-radius: 8px;
+      border: 1px dashed rgba(251, 191, 36, 0.35);
+      background: rgba(251, 191, 36, 0.07);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: #fde68a;
+      line-height: 1.45;
+    }
+    .profile-wrap { position: relative; }
+    .profile-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 9px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.025);
+      color: var(--text);
+      cursor: pointer;
+      text-align: left;
+    }
+    .profile-btn:hover { border-color: var(--line-2); }
+    .avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: linear-gradient(135deg, #6366f1, #38bdf8);
+      color: #fff;
+      font-weight: 700;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      flex-shrink: 0;
+    }
+    .avatar::after {
+      content: '';
+      position: absolute;
+      right: -2px;
+      bottom: -2px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+      border: 2px solid var(--surface);
+    }
+    .profile-meta { flex: 1; min-width: 0; }
+    .profile-name { font-size: 12.5px; font-weight: 600; line-height: 1.2; }
+    .profile-status { font-size: 10.5px; color: var(--emerald); }
+    .profile-menu {
+      position: absolute;
+      bottom: calc(100% + 6px);
+      left: 0;
+      right: 0;
+      background: #141926;
+      border: 1px solid var(--line-2);
+      border-radius: 10px;
+      padding: 4px;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.6);
+      z-index: 20;
+    }
+    .profile-menu[hidden] { display: none; }
+    .profile-menu button {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 7px;
+      border: 0;
+      background: transparent;
+      color: var(--text);
+      font-size: 12.5px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .profile-menu button:hover { background: rgba(99,102,241,0.16); }
+
+    /* Main content area */
+    .main {
+      display: flex;
+      flex-direction: column;
+      padding: 18px 20px;
+      gap: 14px;
+      overflow-y: auto;
+      min-height: 0;
+      background:
+        radial-gradient(600px 260px at 80% 0%, rgba(99,102,241,0.09), transparent 70%),
+        var(--bg);
+    }
+    .view { display: none; flex-direction: column; gap: 14px; flex: 1; min-height: 0; }
+    .view.active { display: flex; }
+
+    /* Play View */
+    .hero-card {
+      position: relative;
+      padding: 24px 26px;
+      border-radius: 16px;
+      border: 1px solid rgba(129, 140, 248, 0.2);
+      background:
+        radial-gradient(420px 220px at 90% 30%, rgba(99, 102, 241, 0.22), transparent 70%),
+        linear-gradient(135deg, #101627 0%, #0b0f19 100%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .chips { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+    .chip {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--line-2);
+      background: rgba(255,255,255,0.04);
+      color: var(--muted);
+    }
+    .chip.ok { color: var(--emerald); border-color: rgba(52,211,153,0.3); background: rgba(52,211,153,0.08); }
+    .chip.warn { color: var(--amber); border-color: rgba(251,191,36,0.3); background: rgba(251,191,36,0.08); }
+    .hero-card h1 { margin: 0 0 6px; font-size: 23px; font-weight: 700; letter-spacing: -0.02em; }
+    .hero-card p { margin: 0; color: var(--muted); font-size: 12.5px; max-width: 44ch; line-height: 1.5; }
+    .hero-logo-box {
+      width: 78px;
+      height: 78px;
+      border-radius: 18px;
+      background: #0d1220;
+      border: 1px solid rgba(129,140,248,0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+    }
+    .hero-logo-box .k-char { font-size: 44px; }
+
+    .card {
+      padding: 14px 16px;
+      border-radius: 13px;
+      border: 1px solid var(--line);
+      background: var(--card);
+    }
+    .row-between { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .card-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: rgba(99,102,241,0.14);
+      color: var(--accent-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .launch-bar {
+      margin-top: auto;
+      padding: 13px 16px;
+      border-radius: 13px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .select-dark {
+      background: #0b0f18;
+      border: 1px solid var(--line-2);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 120ms, border-color 120ms, opacity 120ms;
+      white-space: nowrap;
+    }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--accent-2); }
+    .btn-ghost { background: rgba(255,255,255,0.04); border-color: var(--line-2); color: var(--text); }
+    .btn-ghost:hover:not(:disabled) { background: rgba(255,255,255,0.08); }
+    .btn-danger { background: rgba(248,113,113,0.14); border-color: rgba(248,113,113,0.35); color: #fca5a5; }
+    .btn-danger:hover:not(:disabled) { background: rgba(248,113,113,0.22); }
+    .btn-sm { padding: 5px 10px; font-size: 11.5px; border-radius: 7px; }
+
+    .progress-wrap {
+      margin-top: 8px;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      overflow: hidden;
+    }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--cyan)); width: 0%; transition: width 220ms ease; }
+    .term {
+      flex: 1;
+      min-height: 180px;
+      background: #06080c;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      line-height: 1.55;
+      color: #cbd5e1;
+      overflow-y: auto;
+      white-space: pre-wrap;
+    }
+    .term .ok { color: var(--emerald); }
+    .term .warn { color: var(--amber); }
+    .term .err { color: var(--rose); }
+    .term .cmd { color: var(--cyan); }
+    .input-dark {
+      background: #090d16;
+      border: 1px solid var(--line-2);
+      border-radius: 8px;
+      padding: 7px 10px;
+      color: var(--text);
+      font-size: 12.5px;
+      outline: none;
+    }
+    .input-dark:focus { border-color: var(--accent-2); }
+    .field-row { display: flex; flex-direction: column; gap: 5px; }
+    .field-row label { font-size: 11px; color: var(--muted); font-weight: 500; }
+
+    /* Admin Modal Overlay inside demo */
+    .overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 40;
+      background: rgba(4, 6, 10, 0.82);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .overlay[hidden] { display: none; }
+    .admin-shell {
+      width: 100%;
+      height: 100%;
+      max-width: 960px;
+      max-height: 540px;
+      background: var(--surface);
+      border: 1px solid var(--line-2);
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.8);
+    }
+    .admin-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--line);
+      background: #0b0f18;
+    }
+    .admin-body {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 162px 1fr;
+      min-height: 0;
+    }
+    .admin-side {
+      border-right: 1px solid var(--line);
+      padding: 10px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      background: rgba(0,0,0,0.18);
+    }
+    .admin-side button {
+      padding: 7px 10px;
+      border-radius: 7px;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+    }
+    .admin-side button:hover { background: rgba(255,255,255,0.04); color: var(--text); }
+    .admin-side button.active { background: rgba(99,102,241,0.18); color: #fff; }
+    .disk-card {
+      margin-top: auto;
+      padding: 9px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.025);
+    }
+    .admin-pane {
+      padding: 14px 16px;
+      overflow-y: auto;
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 0;
+    }
+    .admin-pane.active { display: flex; }
+    .list-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.02);
+      font-size: 12px;
+    }
+    .list-item code { font-family: var(--font-mono); font-size: 11.5px; color: var(--text); }
+    .toast {
+      position: fixed;
+      bottom: 14px;
+      right: 14px;
+      z-index: 90;
+      padding: 9px 14px;
+      border-radius: 9px;
+      background: #142220;
+      border: 1px solid rgba(52,211,153,0.4);
+      color: #a7f3d0;
+      font-size: 12px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.6);
+    }
+    .toast[hidden] { display: none; }
+    .login-box {
+      width: 100%;
+      max-width: 340px;
+      padding: 22px;
+      border-radius: 14px;
+      border: 1px solid var(--line-2);
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    @media (max-width: 680px) {
+      .app { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+      .side { flex-direction: row; flex-wrap: wrap; align-items: center; padding: 8px 10px; border-right: 0; border-bottom: 1px solid var(--line); }
+      .side-spacer, .demo-tag, .brand-sub { display: none; }
+      .nav { flex-direction: row; }
+      .nav button { padding: 6px 8px; font-size: 12px; }
+      .admin-body { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+      .admin-side { flex-direction: row; overflow-x: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+      .disk-card { display: none; }
+      .hero-logo-box { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="side">
+      <div class="brand">
+        <div class="k-box"><span class="k-char">K</span></div>
+        <div>
+          <div class="brand-title">KORE <span class="ver">v10.6.5</span></div>
+          <div class="brand-sub" id="t-subtitle">Démo interactive</div>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button type="button" class="active" data-view="play">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          <span id="t-nav-play">Jouer</span>
+        </button>
+        <button type="button" data-view="host">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          <span id="t-nav-host">Serveur hôte</span>
+        </button>
+        <button type="button" id="btn-open-settings">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+          <span id="t-nav-settings">Réglages…</span>
+        </button>
+      </nav>
+
+      <div class="side-spacer"></div>
+      <div class="demo-tag" id="t-demo-note">
+        MODE DÉMO FICTIF<br>Compte : Alex · MDP Admin : <b>admin</b>
+      </div>
+
+      <div class="profile-wrap">
+        <div class="profile-menu" id="profile-menu" hidden>
+          <button type="button" id="btn-open-admin">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span id="t-menu-admin">Administration…</span>
+          </button>
+          <button type="button" id="btn-mock-logout">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            <span id="t-menu-logout">Changer de compte (fictif)</span>
+          </button>
+        </div>
+        <button type="button" class="profile-btn" id="profile-btn">
+          <div class="avatar">A</div>
+          <div class="profile-meta">
+            <div class="profile-name">Alex</div>
+            <div class="profile-status" id="t-connected">Connecté (fictif)</div>
+          </div>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m18 15-6-6-6 6"/></svg>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <!-- PLAY VIEW -->
+      <section class="view active" id="view-play">
+        <div class="hero-card">
+          <div>
+            <div class="chips">
+              <span class="chip" id="pack-ver-chip">MC 1.21.1 · NeoForge</span>
+              <span class="chip ok" id="session-chip">Serveur : Libre</span>
+            </div>
+            <h1 id="t-hero-h1">Prêt pour l'aventure ?</h1>
+            <p id="t-hero-p">Vos mods, configurations et mondes sont vérifiés automatiquement en différentiel avant chaque lancement.</p>
+          </div>
+          <div class="hero-logo-box"><div class="k-char">K</div></div>
+        </div>
+
+        <div class="card">
+          <div class="row-between">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div class="card-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+              </div>
+              <div>
+                <div style="font-weight:600;font-size:13px;" id="t-p2p-title">Session multijoueur P2P</div>
+                <div style="font-size:11.5px;color:var(--muted);" id="t-p2p-desc">Rejoignez l’hôte en un clic via Hyperswarm P2P ou relais Reverse SSH.</div>
+              </div>
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-join-session">Rejoindre la Session</button>
+          </div>
+        </div>
+
+        <div class="card" id="play-progress-card" hidden>
+          <div class="row-between" style="font-size:12px;">
+            <span id="play-progress-label">Préparation…</span>
+            <span id="play-progress-pct" style="font-family:var(--font-mono);color:var(--accent-2);">0%</span>
+          </div>
+          <div class="progress-wrap"><div class="progress-fill" id="play-progress-fill"></div></div>
+        </div>
+
+        <div class="launch-bar">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div>
+              <div style="font-size:10.5px;color:var(--faint);" id="t-active-pack">Modpack actif</div>
+              <select class="select-dark" id="pack-select"></select>
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-open-admin-shortcut" title="Administration">Admin</button>
+          </div>
+          <button type="button" class="btn btn-primary" id="btn-launch-game">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            <span id="t-launch-btn">Lancer le jeu</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- HOST VIEW -->
+      <section class="view" id="view-host">
+        <div class="card">
+          <div class="row-between">
+            <div>
+              <div style="font-weight:700;font-size:15px;" id="host-title">Serveur local prêt</div>
+              <div style="font-size:12px;color:var(--muted);" id="host-sub">Verrouille start.txt, récupère la sauvegarde et ouvre le tunnel réseau.</div>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button type="button" class="btn btn-primary" id="btn-host-toggle">Héberger la session</button>
+            </div>
+          </div>
+        </div>
+        <div class="term" id="host-term">[KORE] Prêt. Cliquez sur « Héberger la session » pour simuler un démarrage serveur complet.</div>
+        <div style="display:flex;gap:8px;">
+          <input class="input-dark" id="host-cmd" placeholder="Commande serveur (ex: list, time set day, say Salut)…" style="flex:1;">
+          <button type="button" class="btn btn-ghost" id="btn-host-send">Envoyer</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- SETTINGS MODAL -->
+    <div class="overlay" id="modal-settings" hidden>
+      <div class="login-box" style="max-width:440px;">
+        <div class="row-between">
+          <strong style="font-size:15px;" id="t-set-title">Réglages</strong>
+          <button type="button" class="btn btn-ghost btn-sm" data-close="modal-settings">Fermer</button>
+        </div>
+        <div class="list-item">
+          <span id="t-set-sec">Sécurité SSH</span>
+          <span class="chip ok">Clé SSH • Coffre DPAPI</span>
+        </div>
+        <div class="list-item">
+          <span>Java détecté</span>
+          <code>JDK 21 LTS</code>
+        </div>
+        <div class="field-row">
+          <label for="ram-slider">Mémoire allouée : <b id="ram-val">6 Go</b></label>
+          <input type="range" id="ram-slider" min="2" max="16" value="6" style="accent-color:#6366f1;">
+        </div>
+        <button type="button" class="btn btn-ghost" id="btn-mock-import">Importer un fichier .kore (fictif)</button>
+      </div>
+    </div>
+
+    <!-- ADMIN LOGIN MODAL -->
+    <div class="overlay" id="modal-admin-login" hidden>
+      <div class="login-box">
+        <div class="row-between">
+          <strong style="font-size:15px;" id="t-login-title">Accès Administration</strong>
+          <button type="button" class="btn btn-ghost btn-sm" data-close="modal-admin-login">Fermer</button>
+        </div>
+        <p style="margin:0;font-size:12px;color:var(--muted);" id="t-login-desc">Mot de passe fictif de la démo : <code style="color:#a5b4fc;">admin</code></p>
+        <input class="input-dark" id="admin-pwd-input" type="password" value="admin" placeholder="Mot de passe">
+        <div id="admin-login-err" style="font-size:11.5px;color:var(--rose);" hidden>Mot de passe incorrect (essayez « admin »).</div>
+        <button type="button" class="btn btn-primary" id="btn-admin-login-submit">Déverrouiller le panel</button>
+      </div>
+    </div>
+
+    <!-- ADMIN PANEL OVERLAY (7 TABS) -->
+    <div class="overlay" id="modal-admin" hidden>
+      <div class="admin-shell">
+        <div class="admin-top">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <strong style="font-size:13.5px;">Administration</strong>
+            <select class="select-dark" id="admin-pack-select" style="padding:4px 8px;font-size:12px;"></select>
+            <span class="chip ok" id="admin-lock-chip">Libre</span>
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm" data-close="modal-admin">Fermer</button>
+        </div>
+        <div class="admin-body">
+          <div class="admin-side">
+            <button type="button" class="active" data-atab="mods">Mods</button>
+            <button type="button" data-atab="saves">Sauvegardes</button>
+            <button type="button" data-atab="config">Config serveur</button>
+            <button type="button" data-atab="modpack">Modpack</button>
+            <button type="button" data-atab="security">Sécurité</button>
+            <button type="button" data-atab="updates">Mises à jour</button>
+            <button type="button" data-atab="console">Console</button>
+            <div class="disk-card">
+              <div class="row-between" style="font-size:10.5px;margin-bottom:5px;">
+                <span style="color:var(--muted);">Stockage VM</span>
+                <span style="color:var(--accent-2);font-family:var(--font-mono);">11%</span>
+              </div>
+              <div class="progress-wrap" style="margin:0 0 5px;"><div class="progress-fill" style="width:11%;"></div></div>
+              <div style="font-family:var(--font-mono);font-size:10px;color:var(--faint);">15.8 Go / 150.0 Go</div>
+            </div>
+          </div>
+
+          <!-- Mods -->
+          <div class="admin-pane active" id="atab-mods">
+            <div class="row-between">
+              <input class="input-dark" id="mod-filter" placeholder="Filtrer un mod…" style="flex:1;">
+              <button type="button" class="btn btn-primary btn-sm" id="btn-add-mod">+ Ajouter (fictif)</button>
+            </div>
+            <div id="mods-list" style="display:flex;flex-direction:column;gap:6px;"></div>
+          </div>
+
+          <!-- Saves -->
+          <div class="admin-pane" id="atab-saves">
+            <div style="font-size:12px;color:var(--muted);">Sauvegardes versionnées (liens physiques SFTP — zéro espace dupliqué).</div>
+            <div id="saves-list" style="display:flex;flex-direction:column;gap:6px;"></div>
+          </div>
+
+          <!-- Config -->
+          <div class="admin-pane" id="atab-config">
+            <div class="row-between">
+              <span style="font-weight:600;font-size:12.5px;">server.properties</span>
+              <button type="button" class="btn btn-primary btn-sm" id="btn-save-props">Enregistrer</button>
+            </div>
+            <textarea class="input-dark" id="props-editor" style="flex:1;min-height:240px;font-family:var(--font-mono);font-size:11.5px;line-height:1.6;">motd=Serveur Create-SMP (KORE Demo)
+difficulty=normal
+gamemode=survival
+max-players=10
+view-distance=10
+pvp=true
+allow-flight=true
+online-mode=true</textarea>
+          </div>
+
+          <!-- Modpack -->
+          <div class="admin-pane" id="atab-modpack">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+              <div class="field-row"><label>Minecraft</label><input class="input-dark" id="mp-mc" value="1.21.1"></div>
+              <div class="field-row"><label>Loader</label><select class="select-dark" id="mp-loader"><option>NeoForge</option><option>Forge</option></select></div>
+              <div class="field-row"><label>Version Loader</label><input class="input-dark" id="mp-lver" value="21.1.72"></div>
+              <div class="field-row"><label>Version pack</label><input class="input-dark" id="mp-pver" value="2.4"></div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;">
+              <button type="button" class="btn btn-primary btn-sm" id="btn-save-mp">Enregistrer les versions</button>
+              <button type="button" class="btn btn-danger btn-sm" id="btn-unlock-start">Supprimer start.txt</button>
+            </div>
+          </div>
+
+          <!-- Security -->
+          <div class="admin-pane" id="atab-security">
+            <div class="list-item">
+              <span>Exporter un fichier <code>.kore</code> (AES-256-GCM)</span>
+              <button type="button" class="btn btn-primary btn-sm" id="btn-export-kore">Exporter .kore</button>
+            </div>
+            <div class="list-item">
+              <span>Mode maintenance global</span>
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-toggle-maint">Désactivé</button>
+            </div>
+            <div class="list-item">
+              <span>Forcer le relais Reverse SSH (box/NAT stricts)</span>
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-toggle-relay">Auto (P2P d'abord)</button>
+            </div>
+          </div>
+
+          <!-- Updates -->
+          <div class="admin-pane" id="atab-updates">
+            <div class="list-item"><code>KORE-Setup-10.6.5.exe (48.2 Mo)</code><span class="chip ok">Active</span></div>
+            <div class="list-item"><code>KORE-Setup-10.6.4.exe (47.9 Mo)</code><span class="chip">Ancienne</span></div>
+          </div>
+
+          <!-- Console -->
+          <div class="admin-pane" id="atab-console">
+            <div class="term" id="admin-term">[19:42:01] [Server thread/INFO]: Starting minecraft server version 1.21.1
+[19:42:04] [Server thread/INFO]: Done (3.412s)! For help, type "help"
+[19:42:18] [Server thread/INFO]: Alex joined the game</div>
+            <div style="display:flex;gap:8px;">
+              <input class="input-dark" id="admin-cmd" placeholder="Ex: list, help, time set day, say Bonsoir…" style="flex:1;">
+              <button type="button" class="btn btn-primary btn-sm" id="btn-admin-send">Envoyer</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const isEn = params.get('lang') === 'en';
+      const packs = [
+        { name: 'Create-SMP', mc: '1.21.1', loader: 'NeoForge', lver: '21.1.72', pver: '2.4' },
+        { name: 'ATM9-Lite', mc: '1.20.1', loader: 'Forge', lver: '47.3.0', pver: '1.8' }
+      ];
+      const mods = [
+        'create-1.21.1-6.0.4.jar',
+        'jei-1.21.1-neoforge-19.21.0.jar',
+        'sodium-neoforge-0.6.5.jar',
+        'iris-neoforge-1.8.1.jar',
+        'journeymap-neoforge-1.21.1.jar',
+        'appleskin-neoforge-3.0.6.jar'
+      ];
+      let activeSave = 3;
+      const saves = [
+        { id: 3, size: '6.4 Go', files: 412, date: isEn ? 'Today, 19:30' : "Aujourd'hui, 19:30" },
+        { id: 2, size: '6.1 Go', files: 409, date: isEn ? 'Yesterday, 22:15' : 'Hier, 22:15' },
+        { id: 1, size: '5.8 Go', files: 398, date: '26/12/2026' }
+      ];
+      let hosting = false;
+      let maintOn = false;
+      let relayForced = false;
+      let toastTimer = null;
+
+      if (isEn) {
+        document.documentElement.lang = 'en';
+        const setTxt = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
+        setTxt('t-subtitle', 'Interactive demo');
+        setTxt('t-nav-play', 'Play');
+        setTxt('t-nav-host', 'Host server');
+        setTxt('t-nav-settings', 'Settings…');
+        setTxt('t-menu-admin', 'Admin Panel…');
+        setTxt('t-menu-logout', 'Switch account (mock)');
+        setTxt('t-connected', 'Signed in (mock)');
+        setTxt('t-hero-h1', 'Ready to play?');
+        setTxt('t-hero-p', 'Mods, configs, and worlds are verified differentially before every launch.');
+        setTxt('t-p2p-title', 'P2P Multiplayer Session');
+        setTxt('t-p2p-desc', 'Join the current host in one click via Hyperswarm P2P or Reverse SSH relay.');
+        setTxt('btn-join-session', 'Join Session');
+        setTxt('t-active-pack', 'Active modpack');
+        setTxt('t-launch-btn', 'Launch game');
+        setTxt('host-title', 'Local server ready');
+        setTxt('host-sub', 'Locks start.txt, downloads the latest save, and opens the network tunnel.');
+        setTxt('btn-host-toggle', 'Host session');
+        setTxt('btn-host-send', 'Send');
+        setTxt('t-set-title', 'Settings');
+        setTxt('t-login-title', 'Admin Panel Access');
+        setTxt('t-demo-note', 'MOCK DEMO MODE — Account: Alex · Admin pwd: admin');
+      }
+
+      const toastEl = document.getElementById('toast');
+      function toast(msg) {
+        toastEl.textContent = msg;
+        toastEl.hidden = false;
+        window.clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(() => { toastEl.hidden = true; }, 2600);
+      }
+
+      // Populate modpacks
+      const packSel = document.getElementById('pack-select');
+      const adminSel = document.getElementById('admin-pack-select');
+      packs.forEach((p, i) => {
+        packSel.add(new Option(p.name, i));
+        adminSel.add(new Option(p.name, i));
+      });
+      function syncPackUI(idx) {
+        const p = packs[idx];
+        packSel.value = idx;
+        adminSel.value = idx;
+        document.getElementById('pack-ver-chip').textContent = `MC ${p.mc} · ${p.loader}`;
+        document.getElementById('mp-mc').value = p.mc;
+        document.getElementById('mp-loader').value = p.loader;
+        document.getElementById('mp-lver').value = p.lver;
+        document.getElementById('mp-pver').value = p.pver;
+      }
+      packSel.addEventListener('change', () => syncPackUI(Number(packSel.value)));
+      adminSel.addEventListener('change', () => syncPackUI(Number(adminSel.value)));
+
+      // View switching
+      function showView(name) {
+        document.querySelectorAll('.nav button[data-view]').forEach((b) => b.classList.toggle('active', b.dataset.view === name));
+        document.querySelectorAll('.view').forEach((v) => v.classList.toggle('active', v.id === 'view-' + name));
+      }
+      document.querySelectorAll('.nav button[data-view]').forEach((b) => b.addEventListener('click', () => showView(b.dataset.view)));
+
+      // Profile dropdown & modals
+      const profileMenu = document.getElementById('profile-menu');
+      document.getElementById('profile-btn').addEventListener('click', () => { profileMenu.hidden = !profileMenu.hidden; });
+      document.getElementById('btn-open-settings').addEventListener('click', () => { document.getElementById('modal-settings').hidden = false; });
+      document.getElementById('btn-open-admin').addEventListener('click', () => { profileMenu.hidden = true; document.getElementById('modal-admin-login').hidden = false; });
+      document.getElementById('btn-open-admin-shortcut').addEventListener('click', () => { document.getElementById('modal-admin-login').hidden = false; });
+      document.getElementById('btn-mock-logout').addEventListener('click', () => { profileMenu.hidden = true; toast(isEn ? 'Demo account Alex stays active.' : 'Le compte fictif Alex reste actif en démo.'); });
+      document.getElementById('btn-mock-import').addEventListener('click', () => toast(isEn ? 'Simulated .kore config verified (DPAPI vault).' : 'Fichier .kore fictif vérifié (coffre DPAPI).'));
+      document.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => { document.getElementById(b.dataset.close).hidden = true; }));
+
+      document.getElementById('ram-slider').addEventListener('input', (e) => {
+        document.getElementById('ram-val').textContent = `${e.target.value} Go`;
+      });
+
+      // Play launch simulation
+      document.getElementById('btn-launch-game').addEventListener('click', () => {
+        const card = document.getElementById('play-progress-card');
+        const fill = document.getElementById('play-progress-fill');
+        const pct = document.getElementById('play-progress-pct');
+        const lbl = document.getElementById('play-progress-label');
+        card.hidden = false;
+        const steps = isEn
+          ? [[20, 'Checking Java 21…'], [55, 'Differential mod sync (MD5 cache)…'], [88, 'Starting Minecraft client…'], [100, 'Launched! (Demo simulation)']]
+          : [[20, 'Vérification de Java 21…'], [55, 'Synchro différentielle des mods (cache MD5)…'], [88, 'Lancement du client Minecraft…'], [100, 'Jeu lancé ! (simulation démo)']];
+        steps.forEach(([v, txt], i) => {
+          window.setTimeout(() => {
+            fill.style.width = v + '%';
+            pct.textContent = v + '%';
+            lbl.textContent = txt;
+            if (v === 100) toast(txt);
+          }, i * 520);
+        });
+      });
+
+      document.getElementById('btn-join-session').addEventListener('click', () => {
+        toast(isEn ? 'Tunnel ready: "Serveur KORE" added to Multiplayer!' : 'Tunnel prêt : « Serveur KORE » ajouté au Multijoueur !');
+      });
+
+      // Host server simulation
+      const hostTerm = document.getElementById('host-term');
+      const hostBtn = document.getElementById('btn-host-toggle');
+      const sessionChip = document.getElementById('session-chip');
+      const lockChip = document.getElementById('admin-lock-chip');
+      function logLine(el, cls, txt) {
+        const s = document.createElement('div');
+        if (cls) s.className = cls;
+        s.textContent = txt;
+        el.appendChild(s);
+        el.scrollTop = el.scrollHeight;
+      }
+      hostBtn.addEventListener('click', () => {
+        hosting = !hosting;
+        if (hosting) {
+          hostTerm.textContent = '';
+          hostBtn.textContent = isEn ? 'Stop & sync save' : 'Arrêter & sauvegarder';
+          hostBtn.className = 'btn btn-danger';
+          sessionChip.textContent = isEn ? 'Server: Hosting (Alex)' : 'Serveur : En ligne (Alex)';
+          lockChip.textContent = 'start.txt';
+          lockChip.className = 'chip warn';
+          logLine(hostTerm, 'ok', '[KORE] Verrou start.txt posé sur le stockage.');
+          logLine(hostTerm, '', '[KORE] Téléchargement différentiel (sauvegarde3) : 2 fichiers modifiés.');
+          logLine(hostTerm, 'ok', '[P2P] Tunnel Hyperswarm actif + relais Reverse SSH prêt.');
+          logLine(hostTerm, '', '[Server thread/INFO]: Starting minecraft server version 1.21.1');
+          logLine(hostTerm, 'ok', '[Server thread/INFO]: Done (2.98s)! For help, type "help"');
+        } else {
+          hostBtn.textContent = isEn ? 'Host session' : 'Héberger la session';
+          hostBtn.className = 'btn btn-primary';
+          sessionChip.textContent = isEn ? 'Server: Free' : 'Serveur : Libre';
+          lockChip.textContent = isEn ? 'Free' : 'Libre';
+          lockChip.className = 'chip ok';
+          logLine(hostTerm, 'warn', '[KORE] Arrêt propre du serveur…');
+          logLine(hostTerm, 'ok', '[KORE] Upload différentiel (hardlink@openssh.com) : 3.4 Mo envoyés.');
+          logLine(hostTerm, 'ok', '[KORE] Verrou start.txt libéré. Un ami peut prendre le relais.');
+        }
+      });
+
+      function handleCmd(inputEl, termEl) {
+        const c = inputEl.value.trim();
+        if (!c) return;
+        logLine(termEl, 'cmd', '> ' + c);
+        if (c === 'list') logLine(termEl, '', '[Server thread/INFO]: There are 2 of 10 players online: Alex, Sam');
+        else if (c === 'help') logLine(termEl, '', '[Server thread/INFO]: Available demo commands: list, time set day, say <msg>');
+        else if (c.startsWith('time')) logLine(termEl, 'ok', '[Server thread/INFO]: Set the time to 1000');
+        else if (c.startsWith('say ')) logLine(termEl, '', '[Server thread/INFO]: [Server] ' + c.slice(4));
+        else logLine(termEl, '', '[Server thread/INFO]: Executed: ' + c);
+        inputEl.value = '';
+      }
+      document.getElementById('btn-host-send').addEventListener('click', () => handleCmd(document.getElementById('host-cmd'), hostTerm));
+      document.getElementById('host-cmd').addEventListener('keydown', (e) => { if (e.key === 'Enter') handleCmd(e.target, hostTerm); });
+
+      // Admin Login
+      document.getElementById('btn-admin-login-submit').addEventListener('click', () => {
+        const val = document.getElementById('admin-pwd-input').value;
+        if (val === 'admin') {
+          document.getElementById('admin-login-err').hidden = true;
+          document.getElementById('modal-admin-login').hidden = true;
+          document.getElementById('modal-admin').hidden = false;
+        } else {
+          document.getElementById('admin-login-err').hidden = false;
+        }
+      });
+
+      // Admin Tabs
+      document.querySelectorAll('.admin-side button[data-atab]').forEach((b) => {
+        b.addEventListener('click', () => {
+          document.querySelectorAll('.admin-side button[data-atab]').forEach((x) => x.classList.toggle('active', x === b));
+          document.querySelectorAll('.admin-pane').forEach((p) => p.classList.toggle('active', p.id === 'atab-' + b.dataset.atab));
+        });
+      });
+
+      // Mods list
+      const modsList = document.getElementById('mods-list');
+      function renderMods(q) {
+        const f = (q || '').toLowerCase();
+        modsList.innerHTML = mods
+          .filter((m) => m.toLowerCase().includes(f))
+          .map((m) => `<div class="list-item"><code>${m}</code><button type="button" class="btn btn-danger btn-sm" data-del-mod="${m}">${isEn ? 'Remove' : 'Supprimer'}</button></div>`)
+          .join('');
+        modsList.querySelectorAll('[data-del-mod]').forEach((b) => {
+          b.addEventListener('click', () => {
+            const idx = mods.indexOf(b.dataset.delMod);
+            if (idx >= 0) mods.splice(idx, 1);
+            renderMods(document.getElementById('mod-filter').value);
+            toast(isEn ? 'Mod removed (demo).' : 'Mod retiré (démo).');
+          });
+        });
+      }
+      renderMods('');
+      document.getElementById('mod-filter').addEventListener('input', (e) => renderMods(e.target.value));
+      document.getElementById('btn-add-mod').addEventListener('click', () => {
+        const name = 'waystones-neoforge-' + (Math.floor(Math.random() * 9) + 1) + '.0.jar';
+        mods.unshift(name);
+        renderMods(document.getElementById('mod-filter').value);
+        toast(isEn ? `Added ${name} + checksums updated.` : `${name} ajouté + empreintes mises à jour.`);
+      });
+
+      // Saves list
+      const savesList = document.getElementById('saves-list');
+      function renderSaves() {
+        savesList.innerHTML = saves.map((s) => {
+          const isAct = s.id === activeSave;
+          return `<div class="list-item"><div><code>sauvegarde${s.id}</code> <span style="color:var(--faint);font-size:11px;margin-left:6px;">${s.size} · ${s.files} fichiers · ${s.date}</span></div>` +
+            (isAct ? `<span class="chip ok">${isEn ? 'Active' : 'Active'}</span>` : `<button type="button" class="btn btn-ghost btn-sm" data-rb="${s.id}">${isEn ? 'Rollback' : 'Activer'}</button>`) +
+            `</div>`;
+        }).join('');
+        savesList.querySelectorAll('[data-rb]').forEach((b) => {
+          b.addEventListener('click', () => {
+            activeSave = Number(b.dataset.rb);
+            renderSaves();
+            toast(isEn ? `Active save switched to sauvegarde${activeSave}.` : `version_manifest.json pointé sur sauvegarde${activeSave}.`);
+          });
+        });
+      }
+      renderSaves();
+
+      document.getElementById('btn-save-props').addEventListener('click', () => toast(isEn ? 'server.properties saved (demo).' : 'server.properties enregistré + checksum recalculé.'));
+      document.getElementById('btn-save-mp').addEventListener('click', () => toast(isEn ? 'Modpack versions saved (demo).' : 'Versions enregistrées (demo).'));
+      document.getElementById('btn-unlock-start').addEventListener('click', () => {
+        lockChip.textContent = isEn ? 'Free' : 'Libre';
+        lockChip.className = 'chip ok';
+        sessionChip.textContent = isEn ? 'Server: Free' : 'Serveur : Libre';
+        toast(isEn ? 'start.txt deleted — session unlocked.' : 'start.txt supprimé — session débloquée.');
+      });
+      document.getElementById('btn-export-kore').addEventListener('click', () => toast(isEn ? 'Sealed .kore file exported (AES-256-GCM).' : 'Fichier .kore scellé exporté (AES-256-GCM).'));
+      document.getElementById('btn-toggle-maint').addEventListener('click', (e) => {
+        maintOn = !maintOn;
+        e.target.textContent = maintOn ? (isEn ? 'Enabled' : 'Activé') : (isEn ? 'Disabled' : 'Désactivé');
+        toast(maintOn ? 'Mode maintenance activé (démo).' : 'Mode maintenance désactivé.');
+      });
+      document.getElementById('btn-toggle-relay').addEventListener('click', (e) => {
+        relayForced = !relayForced;
+        e.target.textContent = relayForced ? (isEn ? 'Forced SSH Relay' : 'Relais SSH forcé') : (isEn ? 'Auto (P2P first)' : "Auto (P2P d'abord)");
+      });
+      document.getElementById('btn-admin-send').addEventListener('click', () => handleCmd(document.getElementById('admin-cmd'), document.getElementById('admin-term')));
+      document.getElementById('admin-cmd').addEventListener('keydown', (e) => { if (e.key === 'Enter') handleCmd(e.target, document.getElementById('admin-term')); });
+
+      // Accept view switching from parent website pills
+      window.addEventListener('message', (e) => {
+        if (!e.data || e.data.type !== 'kore-demo-view') return;
+        const v = e.data.view;
+        document.getElementById('modal-settings').hidden = true;
+        document.getElementById('modal-admin-login').hidden = true;
+        document.getElementById('modal-admin').hidden = true;
+        if (v === 'play' || v === 'host') showView(v);
+        else if (v === 'settings') document.getElementById('modal-settings').hidden = false;
+        else if (v === 'admin') document.getElementById('modal-admin').hidden = false;
+      });
+    })();
+  </script>
+</body>
+</html>
