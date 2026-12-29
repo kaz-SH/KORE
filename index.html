@@ -46,125 +46,27 @@
   </header>
 
   <main>
-    <!-- HERO WITH LIVE TOPOLOGY GRAPH -->
+    <!-- CENTERED MINIMALIST HERO -->
     <section class="hero-x">
       <div class="wrap">
-        <div class="hero-x-grid">
-          <div class="hero-x-copy">
-            <div class="pill-row">
-              <span class="mono-pill accent">0 €/mois · Gratuit</span>
-              <span class="mono-pill indigo">Sans hôte fixe</span>
-              <span class="mono-pill">Open source</span>
-            </div>
-            <h1 class="hx-title">Votre monde,<span class="grad">gratuit et sans hôte fixe.</span></h1>
-            <p class="hx-lead">
-              Le but est simple : <strong>ne jamais payer de serveur Minecraft</strong>. Contrairement à <strong>Essential</strong> où le créateur doit toujours rester connecté, ici <strong>n’importe quel ami peut lancer la partie à tour de rôle</strong>. Utilisez un hébergement gratuit chez Oracle — ou directement votre propre petit serveur si vous en avez déjà un.
-            </p>
-            <div class="hx-actions">
-              <a class="btn btn-primary btn-lg" href="#architecture">Comment ça marche</a>
-              <a class="btn btn-ghost btn-lg" href="#apercu">Tester la démo</a>
-            </div>
-            <div class="hx-meta">
-              <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>0 € à vie</span>
-              <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>N’importe qui peut héberger</span>
-              <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Tout se fait dans l’interface</span>
-            </div>
+        <div class="hero-x-center">
+          <div class="pill-row">
+            <span class="mono-pill accent">0 €/mois · Gratuit</span>
+            <span class="mono-pill indigo">Sans hôte fixe</span>
+            <span class="mono-pill">Open source</span>
           </div>
-
-          <!-- Animated Topology Graph replacing spinning emblem -->
-          <div class="hero-graph-wrap">
-            <svg class="hero-graph-svg" viewBox="0 0 520 400" fill="none" role="img" aria-label="Schéma montrant comment les amis hébergent à tour de rôle grâce à un stockage partagé gratuit">
-              <defs>
-                <filter id="hg-glow-e" x="-40%" y="-40%" width="180%" height="180%">
-                  <feGaussianBlur stdDeviation="3" result="b"/>
-                  <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-                </filter>
-                <filter id="hg-glow-i" x="-40%" y="-40%" width="180%" height="180%">
-                  <feGaussianBlur stdDeviation="3" result="b"/>
-                  <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-                </filter>
-              </defs>
-
-              <!-- Curved paths -->
-              <path id="hg-direct" d="M 192 84 Q 260 56 328 84" stroke="rgba(52,211,153,0.45)" stroke-width="2"/>
-              <path d="M 192 84 Q 260 56 328 84" stroke="#34d399" stroke-width="2" class="graph-edge-flow"/>
-
-              <path id="hg-upload" d="M 110 124 Q 126 196 168 206" stroke="rgba(129,140,248,0.42)" stroke-width="2"/>
-              <path d="M 110 124 Q 126 196 168 206" stroke="#818cf8" stroke-width="2" class="graph-edge-flow slow"/>
-
-              <path id="hg-relay" d="M 352 206 Q 394 196 410 124" stroke="rgba(56,189,248,0.35)" stroke-width="1.8" stroke-dasharray="5 5"/>
-              <path d="M 352 206 Q 394 196 410 124" stroke="#38bdf8" stroke-width="1.8" class="graph-edge-flow slow"/>
-
-              <path id="hg-handoff" d="M 260 250 L 260 302" stroke="rgba(129,140,248,0.42)" stroke-width="2"/>
-              <path d="M 260 250 L 260 302" stroke="#818cf8" stroke-width="2" class="graph-edge-flow slow"/>
-
-              <!-- Moving glowing packets -->
-              <circle r="4" fill="#34d399" filter="url(#hg-glow-e)">
-                <animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#hg-direct"/></animateMotion>
-              </circle>
-              <circle r="3.5" fill="#818cf8" filter="url(#hg-glow-i)">
-                <animateMotion dur="2.9s" repeatCount="indefinite"><mpath href="#hg-upload"/></animateMotion>
-              </circle>
-              <circle r="3.5" fill="#38bdf8" filter="url(#hg-glow-i)">
-                <animateMotion dur="3.4s" repeatCount="indefinite"><mpath href="#hg-relay"/></animateMotion>
-              </circle>
-              <circle r="3.5" fill="#c7d2fe" filter="url(#hg-glow-i)">
-                <animateMotion dur="2.2s" repeatCount="indefinite"><mpath href="#hg-handoff"/></animateMotion>
-              </circle>
-
-              <!-- Edge labels -->
-              <g font-family="Geist Mono, monospace" font-size="10.5" text-anchor="middle">
-                <rect x="198" y="34" width="124" height="20" rx="10" fill="#0d121f" stroke="rgba(52,211,153,0.35)"/>
-                <text x="260" y="48" fill="#6ee7b7">Connexion directe</text>
-
-                <rect x="30" y="160" width="112" height="20" rx="10" fill="#0d121f" stroke="rgba(129,140,248,0.35)"/>
-                <text x="86" y="174" fill="#c7d2fe">Sauvegarde auto</text>
-
-                <rect x="378" y="160" width="118" height="20" rx="10" fill="#0d121f" stroke="rgba(56,189,248,0.35)"/>
-                <text x="437" y="174" fill="#7dd3fc">Relais si besoin</text>
-
-                <rect x="274" y="264" width="134" height="20" rx="10" fill="#0d121f" stroke="rgba(129,140,248,0.35)"/>
-                <text x="341" y="278" fill="#c7d2fe">Monde toujours à jour</text>
-              </g>
-
-              <!-- Node: PC d'Alex (Active Host) -->
-              <g class="graph-node">
-                <rect class="node-box" x="26" y="48" width="166" height="76" rx="14" fill="#121724" stroke="rgba(52,211,153,0.55)" stroke-width="1.3"/>
-                <circle class="graph-live-dot" cx="46" cy="70" r="4.5" fill="#34d399"/>
-                <text x="58" y="74" fill="#f4f6f8" font-family="Geist, sans-serif" font-size="14" font-weight="600">PC d’Alex</text>
-                <text x="42" y="96" fill="#6ee7b7" font-family="Geist Mono, monospace" font-size="10.5">Hôte ce soir</text>
-                <text x="42" y="112" fill="#8a94a2" font-family="Geist, sans-serif" font-size="11">Fait tourner la partie</text>
-              </g>
-
-              <!-- Node: PC de Sam (Friend joining) -->
-              <g class="graph-node">
-                <rect class="node-box" x="328" y="48" width="166" height="76" rx="14" fill="#121724" stroke="rgba(255,255,255,0.14)" stroke-width="1.2"/>
-                <circle cx="348" cy="70" r="4" fill="#38bdf8"/>
-                <text x="360" y="74" fill="#f4f6f8" font-family="Geist, sans-serif" font-size="14" font-weight="600">PC de Sam</text>
-                <text x="344" y="96" fill="#7dd3fc" font-family="Geist Mono, monospace" font-size="10.5">Joueur invité</text>
-                <text x="344" y="112" fill="#8a94a2" font-family="Geist, sans-serif" font-size="11">Rejoint en un clic</text>
-              </g>
-
-              <!-- Node: Shared Storage Hub -->
-              <g class="graph-node">
-                <rect class="node-box" x="150" y="176" width="220" height="74" rx="16" fill="#151b2e" stroke="rgba(129,140,248,0.65)" stroke-width="1.6"/>
-                <circle cx="174" cy="204" r="10" fill="rgba(99,102,241,0.22)" stroke="rgba(129,140,248,0.6)"/>
-                <text x="174" y="208" text-anchor="middle" fill="#c7d2fe" font-family="Poppins, sans-serif" font-size="11" font-weight="900">K</text>
-                <text x="193" y="204" fill="#f4f6f8" font-family="Geist, sans-serif" font-size="14.5" font-weight="600">Stockage partagé</text>
-                <text x="193" y="222" fill="#6ee7b7" font-family="Geist Mono, monospace" font-size="10.5">0 €/mois · Oracle ou chez vous</text>
-                <text x="260" y="240" text-anchor="middle" fill="#a2abb8" font-family="Geist, sans-serif" font-size="11">Garde le monde et les mods</text>
-              </g>
-
-              <!-- Node: PC de Léa (Next Host) -->
-              <g class="graph-node">
-                <rect class="node-box" x="166" y="304" width="188" height="74" rx="14" fill="#121724" stroke="rgba(255,255,255,0.14)" stroke-width="1.2"/>
-                <circle cx="186" cy="328" r="4" fill="#818cf8"/>
-                <text x="198" y="332" fill="#f4f6f8" font-family="Geist, sans-serif" font-size="14" font-weight="600">PC de Léa</text>
-                <text x="182" y="352" fill="#c7d2fe" font-family="Geist Mono, monospace" font-size="10.5">Hôte demain</text>
-                <text x="182" y="368" fill="#8a94a2" font-family="Geist, sans-serif" font-size="11">Prend le relais sans Alex</text>
-              </g>
-            </svg>
-            <p class="hero-graph-caption">Le monde n’est plus bloqué sur le PC d’une seule personne.</p>
+          <h1 class="hx-title">Votre monde,<span class="grad">gratuit et sans hôte fixe.</span></h1>
+          <p class="hx-lead">
+            Le but est simple : <strong>ne jamais payer de serveur Minecraft</strong>. Contrairement à <strong>Essential</strong> où le créateur doit toujours rester connecté, ici <strong>n’importe quel ami peut lancer la partie à tour de rôle</strong>. Utilisez un hébergement gratuit chez Oracle — ou directement votre propre petit serveur si vous en avez déjà un.
+          </p>
+          <div class="hx-actions">
+            <a class="btn btn-primary btn-lg" href="#architecture">Comment ça marche</a>
+            <a class="btn btn-ghost btn-lg" href="#apercu">Tester la démo</a>
+          </div>
+          <div class="hx-meta">
+            <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>0 € à vie</span>
+            <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>N’importe qui peut héberger</span>
+            <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Tout se fait dans l’interface</span>
           </div>
         </div>
       </div>
@@ -176,26 +78,26 @@
 
     <hr class="x-divider">
 
-    <!-- ARCHITECTURE GRAPH + PLAIN CARDS + REALISTIC SPECS + OPEN SOURCE -->
+    <!-- INTERACTIVE GRAPH WITH 3-STEP SLIDER + PLAIN CARDS + REALISTIC SPECS -->
     <section class="x-section reveal" id="architecture">
       <div class="wrap">
         <div class="x-head">
           <span class="x-eyebrow">Comment ça marche</span>
           <h2 class="x-title">Tout le groupe joue, <span class="grad">zéro abonnement.</span></h2>
-          <p class="x-sub">Au lieu de louer un serveur cher allumé 24h/24, le jeu tourne sur le PC de l’ami qui lance la partie. Le stockage garde simplement le monde et les mods au chaud entre deux sessions.</p>
+          <p class="x-sub">Déplacez le curseur ci-dessous pour voir comment la partie passe d’un ami à l’autre, même quand le premier a éteint son PC.</p>
         </div>
 
-        <div class="arch-graph-panel">
+        <div class="arch-graph-panel" id="arch-graph-panel" data-phase="0">
           <div class="arch-graph-head">
-            <h3>Le flux en un coup d’œil</h3>
+            <h3>Le cycle d’une partie</h3>
             <div class="graph-legend">
-              <span class="graph-legend-item"><span class="legend-swatch emerald"></span>Connexion directe en jeu</span>
-              <span class="graph-legend-item"><span class="legend-swatch indigo"></span>Envoi des fichiers modifiés</span>
+              <span class="graph-legend-item"><span class="legend-swatch emerald"></span>Partie en direct</span>
+              <span class="graph-legend-item"><span class="legend-swatch indigo"></span>Sauvegarde des modifs</span>
               <span class="graph-legend-item"><span class="legend-swatch cyan"></span>Relais auto (0 réglage box)</span>
             </div>
           </div>
 
-          <svg class="arch-graph-svg" viewBox="0 0 960 300" fill="none" role="img" aria-label="Graphe du fonctionnement entre joueurs et stockage partagé">
+          <svg class="arch-graph-svg" viewBox="0 0 960 310" fill="none" role="img" aria-label="Graphe interactif montrant le passage de relais entre Alex et Léa grâce au stockage partagé">
             <defs>
               <filter id="ag-glow" x="-40%" y="-40%" width="180%" height="180%">
                 <feGaussianBlur stdDeviation="3" result="b"/>
@@ -203,73 +105,106 @@
               </filter>
             </defs>
 
-            <!-- Edges -->
-            <path id="ag-play" d="M 248 82 L 712 82" stroke="rgba(52,211,153,0.42)" stroke-width="2.2"/>
-            <path d="M 248 82 L 712 82" stroke="#34d399" stroke-width="2.2" class="graph-edge-flow"/>
-
-            <path id="ag-save" d="M 148 134 Q 170 218 358 218" stroke="rgba(129,140,248,0.42)" stroke-width="2"/>
-            <path d="M 148 134 Q 170 218 358 218" stroke="#818cf8" stroke-width="2" class="graph-edge-flow slow"/>
-
-            <path id="ag-relay" d="M 602 218 Q 790 218 812 134" stroke="rgba(56,189,248,0.34)" stroke-width="2" stroke-dasharray="6 6"/>
-            <path d="M 602 218 Q 790 218 812 134" stroke="#38bdf8" stroke-width="2" class="graph-edge-flow slow"/>
-
-            <path id="ag-next" d="M 480 176 L 480 128" stroke="rgba(129,140,248,0.42)" stroke-width="2"/>
-
-            <!-- Animated dots -->
-            <circle r="4.5" fill="#34d399" filter="url(#ag-glow)">
-              <animateMotion dur="3.1s" repeatCount="indefinite"><mpath href="#ag-play"/></animateMotion>
-            </circle>
-            <circle r="4" fill="#818cf8" filter="url(#ag-glow)">
-              <animateMotion dur="2.8s" repeatCount="indefinite"><mpath href="#ag-save"/></animateMotion>
-            </circle>
-            <circle r="4" fill="#38bdf8" filter="url(#ag-glow)">
-              <animateMotion dur="3.5s" repeatCount="indefinite"><mpath href="#ag-relay"/></animateMotion>
-            </circle>
-
-            <!-- Edge Pill Labels -->
-            <g font-family="Geist Mono, monospace" font-size="11.5" text-anchor="middle">
-              <rect x="358" y="48" width="244" height="24" rx="12" fill="#0d121f" stroke="rgba(52,211,153,0.38)"/>
-              <text x="480" y="64" fill="#6ee7b7">Partie en direct sans lag</text>
-
-              <rect x="114" y="198" width="194" height="24" rx="12" fill="#0d121f" stroke="rgba(129,140,248,0.38)"/>
-              <text x="211" y="214" fill="#c7d2fe">Sauvegarde à l’arrêt</text>
-
-              <rect x="652" y="198" width="204" height="24" rx="12" fill="#0d121f" stroke="rgba(56,189,248,0.38)"/>
-              <text x="754" y="214" fill="#7dd3fc">Relais si la box bloque</text>
+            <!-- Edge: Alex <-> Friends -->
+            <g class="ag-edge" data-edge="alex-play">
+              <path id="ag-alex-play" d="M 260 80 L 368 80" stroke="rgba(52,211,153,0.45)" stroke-width="2.4"/>
+              <path d="M 260 80 L 368 80" stroke="#34d399" stroke-width="2.4" class="graph-edge-flow"/>
+              <circle r="4.5" fill="#34d399" filter="url(#ag-glow)">
+                <animateMotion dur="1.8s" repeatCount="indefinite"><mpath href="#ag-alex-play"/></animateMotion>
+              </circle>
+              <rect x="272" y="42" width="84" height="22" rx="11" fill="#0d121f" stroke="rgba(52,211,153,0.4)"/>
+              <text x="314" y="57" text-anchor="middle" fill="#6ee7b7" font-family="Geist Mono, monospace" font-size="10.5">En direct</text>
             </g>
 
-            <!-- Node 1: Host -->
-            <g class="graph-node">
-              <rect class="node-box" x="30" y="40" width="218" height="94" rx="16" fill="#121724" stroke="rgba(52,211,153,0.52)" stroke-width="1.3"/>
-              <circle class="graph-live-dot" cx="54" cy="68" r="4.5" fill="#34d399"/>
-              <text x="68" y="72" fill="#f4f6f8" font-family="Geist, sans-serif" font-size="15" font-weight="600">L’ami qui héberge</text>
-              <text x="50" y="96" fill="#a2abb8" font-family="Geist, sans-serif" font-size="12">Clique sur « Héberger ».</text>
-              <text x="50" y="114" fill="#8a94a2" font-family="Geist, sans-serif" font-size="11.5">Son PC fait tourner le monde.</text>
+            <!-- Edge: Lea <-> Friends -->
+            <g class="ag-edge" data-edge="lea-play">
+              <path id="ag-lea-play" d="M 700 80 L 592 80" stroke="rgba(52,211,153,0.45)" stroke-width="2.4"/>
+              <path d="M 700 80 L 592 80" stroke="#34d399" stroke-width="2.4" class="graph-edge-flow"/>
+              <circle r="4.5" fill="#34d399" filter="url(#ag-glow)">
+                <animateMotion dur="1.8s" repeatCount="indefinite"><mpath href="#ag-lea-play"/></animateMotion>
+              </circle>
+              <rect x="604" y="42" width="84" height="22" rx="11" fill="#0d121f" stroke="rgba(52,211,153,0.4)"/>
+              <text x="646" y="57" text-anchor="middle" fill="#6ee7b7" font-family="Geist Mono, monospace" font-size="10.5">En direct</text>
             </g>
 
-            <!-- Node 2: Friends -->
-            <g class="graph-node">
-              <rect class="node-box" x="712" y="40" width="218" height="94" rx="16" fill="#121724" stroke="rgba(56,189,248,0.42)" stroke-width="1.3"/>
-              <circle cx="736" cy="68" r="4.5" fill="#38bdf8"/>
-              <text x="750" y="72" fill="#f4f6f8" font-family="Geist, sans-serif" font-size="15" font-weight="600">Les autres joueurs</text>
-              <text x="732" y="96" fill="#a2abb8" font-family="Geist, sans-serif" font-size="12">Cliquent sur « Rejoindre ».</text>
-              <text x="732" y="114" fill="#8a94a2" font-family="Geist, sans-serif" font-size="11.5">Aucun port box à ouvrir.</text>
+            <!-- Edge: Alex -> Storage -->
+            <g class="ag-edge" data-edge="alex-save">
+              <path id="ag-alex-save" d="M 148 126 Q 168 236 348 236" stroke="rgba(129,140,248,0.45)" stroke-width="2.2"/>
+              <path d="M 148 126 Q 168 236 348 236" stroke="#818cf8" stroke-width="2.2" class="graph-edge-flow slow"/>
+              <circle r="4.5" fill="#818cf8" filter="url(#ag-glow)">
+                <animateMotion dur="2.5s" repeatCount="indefinite"><mpath href="#ag-alex-save"/></animateMotion>
+              </circle>
+              <rect x="122" y="188" width="142" height="24" rx="12" fill="#0d121f" stroke="rgba(129,140,248,0.42)"/>
+              <text x="193" y="204" text-anchor="middle" fill="#c7d2fe" font-family="Geist Mono, monospace" font-size="10.5">Sauvegarde auto</text>
             </g>
 
-            <!-- Node 3: Storage -->
-            <g class="graph-node">
-              <rect class="node-box" x="358" y="176" width="244" height="96" rx="18" fill="#151b2e" stroke="rgba(129,140,248,0.65)" stroke-width="1.6"/>
-              <text x="480" y="206" text-anchor="middle" fill="#f4f6f8" font-family="Geist, sans-serif" font-size="15.5" font-weight="600">Stockage partagé (0 €)</text>
-              <text x="480" y="229" text-anchor="middle" fill="#6ee7b7" font-family="Geist Mono, monospace" font-size="11">Oracle gratuit · ou votre serveur</text>
-              <text x="480" y="251" text-anchor="middle" fill="#a2abb8" font-family="Geist, sans-serif" font-size="12">Le monde et les mods restent dispo</text>
+            <!-- Edge: Storage -> Lea -->
+            <g class="ag-edge" data-edge="storage-lea">
+              <path id="ag-storage-lea" d="M 612 236 Q 792 236 812 126" stroke="rgba(129,140,248,0.45)" stroke-width="2.2"/>
+              <path d="M 612 236 Q 792 236 812 126" stroke="#818cf8" stroke-width="2.2" class="graph-edge-flow slow"/>
+              <circle r="4.5" fill="#c7d2fe" filter="url(#ag-glow)">
+                <animateMotion dur="2.5s" repeatCount="indefinite"><mpath href="#ag-storage-lea"/></animateMotion>
+              </circle>
+              <rect x="698" y="188" width="136" height="24" rx="12" fill="#0d121f" stroke="rgba(129,140,248,0.42)"/>
+              <text x="766" y="204" text-anchor="middle" fill="#c7d2fe" font-family="Geist Mono, monospace" font-size="10.5">Monde à jour</text>
             </g>
 
-            <!-- Mini label connecting tomorrow's relay -->
-            <rect x="380" y="128" width="200" height="22" rx="11" fill="#0d121f" stroke="rgba(129,140,248,0.28)"/>
-            <text x="480" y="143" text-anchor="middle" fill="#a2abb8" font-family="Geist Mono, monospace" font-size="10.5">Demain, n’importe qui relance</text>
+            <!-- Edge: Relay fallback (Storage -> Friends) -->
+            <g class="ag-edge" data-edge="relay-fallback">
+              <path id="ag-relay-a" d="M 480 194 L 480 126" stroke="rgba(56,189,248,0.38)" stroke-width="2" stroke-dasharray="5 5"/>
+              <circle r="3.5" fill="#38bdf8" filter="url(#ag-glow)">
+                <animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#ag-relay-a"/></animateMotion>
+              </circle>
+              <rect x="430" y="149" width="100" height="22" rx="11" fill="#0d121f" stroke="rgba(56,189,248,0.38)"/>
+              <text x="480" y="164" text-anchor="middle" fill="#7dd3fc" font-family="Geist Mono, monospace" font-size="10.5">Relais auto</text>
+            </g>
+
+            <!-- Node: PC d'Alex -->
+            <g class="ag-node" data-node="alex">
+              <rect class="node-box" x="36" y="34" width="224" height="92" rx="16" fill="#121724" stroke="rgba(52,211,153,0.55)" stroke-width="1.4"/>
+              <circle class="graph-live-dot" cx="58" cy="60" r="4.5" fill="#34d399"/>
+              <text x="72" y="64" fill="#f4f6f8" font-family="Geist, sans-serif" font-size="15" font-weight="600">PC d’Alex</text>
+              <text id="ag-alex-sub" x="54" y="88" fill="#6ee7b7" font-family="Geist Mono, monospace" font-size="11">Hôte ce soir</text>
+              <text id="ag-alex-desc" x="54" y="108" fill="#a2abb8" font-family="Geist, sans-serif" font-size="11.5">Fait tourner la partie</text>
+            </g>
+
+            <!-- Node: Friends -->
+            <g class="ag-node" data-node="friends">
+              <rect class="node-box" x="368" y="34" width="224" height="92" rx="16" fill="#121724" stroke="rgba(56,189,248,0.45)" stroke-width="1.4"/>
+              <circle cx="390" cy="60" r="4.5" fill="#38bdf8"/>
+              <text x="404" y="64" fill="#f4f6f8" font-family="Geist, sans-serif" font-size="15" font-weight="600">Les autres joueurs</text>
+              <text id="ag-friends-sub" x="386" y="88" fill="#7dd3fc" font-family="Geist Mono, monospace" font-size="11">Rejoignent Alex</text>
+              <text x="386" y="108" fill="#a2abb8" font-family="Geist, sans-serif" font-size="11.5">Aucun port box à ouvrir</text>
+            </g>
+
+            <!-- Node: PC de Léa -->
+            <g class="ag-node" data-node="lea">
+              <rect class="node-box" x="700" y="34" width="224" height="92" rx="16" fill="#121724" stroke="rgba(129,140,248,0.4)" stroke-width="1.4"/>
+              <circle cx="722" cy="60" r="4.5" fill="#818cf8"/>
+              <text x="736" y="64" fill="#f4f6f8" font-family="Geist, sans-serif" font-size="15" font-weight="600">PC de Léa</text>
+              <text id="ag-lea-sub" x="718" y="88" fill="#c7d2fe" font-family="Geist Mono, monospace" font-size="11">En attente</text>
+              <text id="ag-lea-desc" x="718" y="108" fill="#a2abb8" font-family="Geist, sans-serif" font-size="11.5">Pas besoin d’elle ce soir</text>
+            </g>
+
+            <!-- Node: Shared Storage -->
+            <g class="ag-node" data-node="storage">
+              <rect class="node-box" x="348" y="194" width="264" height="94" rx="18" fill="#151b2e" stroke="rgba(129,140,248,0.65)" stroke-width="1.6"/>
+              <text x="480" y="224" text-anchor="middle" fill="#f4f6f8" font-family="Geist, sans-serif" font-size="15.5" font-weight="600">Stockage partagé (0 €)</text>
+              <text x="480" y="246" text-anchor="middle" fill="#6ee7b7" font-family="Geist Mono, monospace" font-size="11">Oracle gratuit · ou votre serveur</text>
+              <text id="ag-storage-sub" x="480" y="268" text-anchor="middle" fill="#a2abb8" font-family="Geist, sans-serif" font-size="11.5">En veille · Prêt</text>
+            </g>
           </svg>
 
-          <p class="arch-graph-note"><strong>Seul le premier téléchargement est long.</strong> Ensuite, le launcher envoie uniquement les fichiers qui ont vraiment changé.</p>
+          <!-- Interactive 3-Step Timeline Slider -->
+          <div class="arch-slider-box">
+            <input type="range" id="arch-phase-slider" class="arch-slider" min="0" max="2" step="1" value="0" aria-label="Étapes d’une session KORE">
+            <div class="arch-slider-steps" role="group" aria-label="Choisir une étape">
+              <button type="button" class="arch-step-btn active" data-arch-step="0" aria-pressed="true">1. Alex héberge ce soir</button>
+              <button type="button" class="arch-step-btn" data-arch-step="1" aria-pressed="false">2. Sauvegarde auto</button>
+              <button type="button" class="arch-step-btn" data-arch-step="2" aria-pressed="false">3. Léa reprend demain</button>
+            </div>
+            <p class="arch-graph-note" id="arch-phase-desc"><strong>Ce soir :</strong> Alex clique sur « Héberger ». Son PC fait tourner Minecraft et les autres amis rejoignent en un clic — zéro port à ouvrir sur la box.</p>
+          </div>
         </div>
 
         <div class="mini-grid-3">
