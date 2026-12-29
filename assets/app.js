@@ -43,7 +43,7 @@
           storageSub: 'Sauvegarde en cours…',
           storageFwSub: 'Sauvegarde en cours…',
           desc: '<strong>Fin de partie :</strong> Alex ferme le serveur. Seuls les fichiers qui ont vraiment changé partent vers le stockage partagé — <strong>seul le tout premier envoi est long.</strong>',
-          descFw: '<strong>Fin de partie (pare-feu simulé) :</strong> la sauvegarde passe directement vers le stockage partagé comme d’habitude. Revenez à l’étape <strong>1</strong> ou <strong>3</strong> pour voir le relais SSH en action.'
+          descFw: '<strong>Fin de partie (pare-feu simulé) :</strong> la sauvegarde passe directement vers le stockage partagé comme d’habitude — le relais reprend dès la prochaine partie.'
         },
         {
           alexSub: 'PC éteint',
@@ -94,7 +94,7 @@
           storageSub: 'Saving changes…',
           storageFwSub: 'Saving changes…',
           desc: '<strong>End of session:</strong> Alex closes the server. Only files that actually changed upload to shared storage — <strong>only the very first transfer is slow.</strong>',
-          descFw: '<strong>End of session (firewall simulated):</strong> saving uploads directly to shared storage as usual. Switch back to step <strong>1</strong> or <strong>3</strong> to see the SSH relay detour.'
+          descFw: '<strong>End of session (firewall simulated):</strong> saving uploads directly to shared storage as usual — the SSH relay takes over again on the next play session.'
         },
         {
           alexSub: 'PC turned off',
@@ -165,39 +165,67 @@
     }
   }
 
-  /* ---------- Interactive 3-step Architecture Graph Slider + Firewall Block Toggle ---------- */
+  /* ---------- Auto-looping 3-step Architecture Graph + Firewall Block Toggle ---------- */
   const archPanel = document.getElementById('arch-graph-panel');
-  const archSlider = document.getElementById('arch-phase-slider');
   const archSteps = Array.from(document.querySelectorAll('[data-arch-step]'));
   const archDesc = document.getElementById('arch-phase-desc');
   const fwBtn = document.getElementById('arch-fw-toggle');
   const fwLabel = document.getElementById('arch-fw-label');
   const fwPill = document.getElementById('arch-fw-pill');
 
-  if (archPanel && archSlider) {
+  if (archPanel && archSteps.length > 0) {
+    const LOOP_MS = 4600;
+    archPanel.style.setProperty('--loop-ms', `${LOOP_MS}ms`);
+
     let fwOn = false;
-    let curIdx = Math.max(0, Math.min(2, Number(archSlider.value) || 0));
+    let curIdx = 0;
+    let remaining = LOOP_MS;
+    let startedAt = 0;
+    let paused = false;
+    let timerId = null;
 
     const setText = (id, val) => {
       const el = document.getElementById(id);
       if (el) el.textContent = val;
     };
 
+    const clearTimer = () => {
+      if (timerId !== null) {
+        window.clearTimeout(timerId);
+        timerId = null;
+      }
+    };
+
+    const scheduleNext = () => {
+      clearTimer();
+      if (reducedMotion || paused || document.hidden) return;
+      startedAt = performance.now();
+      timerId = window.setTimeout(() => {
+        applyPhase((curIdx + 1) % i18n.phases.length);
+      }, remaining);
+    };
+
     const applyPhase = (rawIdx) => {
-      curIdx = Math.max(0, Math.min(2, Number(rawIdx) || 0));
+      curIdx = Math.max(0, Math.min(i18n.phases.length - 1, Number(rawIdx) || 0));
       const p = i18n.phases[curIdx];
       const relayInUse = fwOn && (curIdx === 0 || curIdx === 2);
 
       archPanel.dataset.phase = String(curIdx);
       archPanel.dataset.firewall = fwOn ? 'on' : 'off';
-      archSlider.value = String(curIdx);
-      archSlider.style.setProperty('--slider-pct', `${curIdx * 50}%`);
 
       archSteps.forEach((btn) => {
+        btn.classList.remove('is-ticking');
         const active = Number(btn.dataset.archStep) === curIdx;
         btn.classList.toggle('active', active);
         btn.setAttribute('aria-pressed', String(active));
       });
+
+      if (!reducedMotion) {
+        // Force reflow so the bottom progress bar cleanly restarts from 0%
+        void archPanel.offsetWidth;
+        const activeBtn = archSteps.find((b) => Number(b.dataset.archStep) === curIdx);
+        if (activeBtn) activeBtn.classList.add('is-ticking');
+      }
 
       if (fwBtn) {
         fwBtn.classList.toggle('active', fwOn);
@@ -217,10 +245,13 @@
       setText('ag-storage-sub', relayInUse ? p.storageFwSub : p.storageSub);
       setText('ag-relay-label', relayInUse ? i18n.relayActive : i18n.relayIdle);
       if (archDesc) archDesc.innerHTML = fwOn ? p.descFw : p.desc;
+
+      remaining = LOOP_MS;
+      scheduleNext();
     };
 
-    archSlider.addEventListener('input', () => applyPhase(archSlider.value));
     archSteps.forEach((btn) => btn.addEventListener('click', () => applyPhase(btn.dataset.archStep)));
+
     if (fwBtn) {
       fwBtn.addEventListener('click', () => {
         fwOn = !fwOn;
@@ -228,7 +259,32 @@
         applyPhase(curIdx);
       });
     }
-    applyPhase(curIdx);
+
+    if (!reducedMotion) {
+      archPanel.addEventListener('mouseenter', () => {
+        if (paused) return;
+        paused = true;
+        if (startedAt) remaining = Math.max(250, remaining - (performance.now() - startedAt));
+        clearTimer();
+        archPanel.classList.add('is-paused');
+      });
+      archPanel.addEventListener('mouseleave', () => {
+        if (!paused) return;
+        paused = false;
+        archPanel.classList.remove('is-paused');
+        scheduleNext();
+      });
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          if (startedAt && !paused) remaining = Math.max(250, remaining - (performance.now() - startedAt));
+          clearTimer();
+        } else if (!paused) {
+          scheduleNext();
+        }
+      });
+    }
+
+    applyPhase(0);
   }
 
   /* ---------- Live Embedded Launcher Demo quick-jump pills ---------- */
