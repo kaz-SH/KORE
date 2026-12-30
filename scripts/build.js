@@ -428,8 +428,42 @@ function renderFigure(alt, rawSrc, page) {
   );
 }
 
+function readJson(relPath) {
+  return JSON.parse(fs.readFileSync(path.join(ROOT, relPath), 'utf8'));
+}
+
+function resolveSiteHref(outFile, rawHref) {
+  const href = String(rawHref || '').trim();
+  if (/^https?:\/\//i.test(href) || href.startsWith('#')) return href;
+  return path.posix.relative(path.posix.dirname(outFile), href.replace(/^\//, ''));
+}
+
+function renderPageInline(text) {
+  const placeholders = [];
+  const stash = (html) => {
+    const key = `\u0000${placeholders.length}\u0000`;
+    placeholders.push(html);
+    return key;
+  };
+  let s = String(text || '');
+  s = s.replace(/`([^`]+)`/g, (_, code) => stash(`<code>${escapeHtml(code)}</code>`));
+  s = s.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, label, rawHref) => {
+    const href = String(rawHref).trim();
+    const external = /^https?:\/\//i.test(href);
+    const attrs = external ? ' target="_blank" rel="noopener noreferrer"' : '';
+    return stash(`<a href="${escapeHtml(href)}"${attrs}>${renderInlineFormattingOnly(label)}</a>`);
+  });
+  s = renderInlineFormattingOnly(s);
+  return s.replace(/\u0000(\d+)\u0000/g, (_, idx) => placeholders[Number(idx)]);
+}
+
+function stripFrontmatter(raw) {
+  const normalized = String(raw || '').replace(/\r\n/g, '\n');
+  return normalized.replace(/^---\n(?:[\s\S]*?\n)?---(?:\n+|$)/, '');
+}
+
 function parseMarkdown(raw, page) {
-  const allLines = raw.replace(/\r\n/g, '\n').split('\n');
+  const allLines = stripFrontmatter(raw).split('\n');
   const cleanedLines = allLines.filter((line) => {
     const t = line.trim();
     if (/^←\s*(Retour|Back to)\b/i.test(t)) return false;
@@ -894,6 +928,7 @@ function renderDocPage(page, parsed) {
 
 function renderDownload(lang) {
   const isFr = lang === 'fr';
+  const data = readJson(`content/pages/download.${lang}.json`);
   const outFile = isFr ? 'download.html' : 'en/download.html';
   const altOut = isFr ? 'en/download.html' : 'download.html';
   const p = relPrefix(outFile);
@@ -904,75 +939,61 @@ function renderDownload(lang) {
     <div class="wrap">
       <section class="download-hero">
         <div class="pill-row" style="justify-content:center;">
-          <span class="mono-pill indigo">${isFr ? 'Windows 10/11 (64 bits)' : 'Windows 10/11 (64-bit)'}</span>
-          <span class="mono-pill accent">${isFr ? '100 % gratuit & open source' : '100% free & open source'}</span>
+          <span class="mono-pill indigo">${escapeHtml(data.hero.pills.os)}</span>
+          <span class="mono-pill accent">${escapeHtml(data.hero.pills.free)}</span>
         </div>
-        <h1>${isFr ? 'Télécharger' : 'Download'} <span class="grad">KORE Launcher.</span></h1>
-        <p>${isFr ? 'Installez Java 21 puis récupérez la dernière version Windows (<code>.exe</code>) sur la page officielle des releases GitHub.' : 'Install Java 21, then grab the latest Windows installer (<code>.exe</code>) from the official GitHub Releases page.'}</p>
+        <h1>${escapeHtml(data.hero.titlePrefix)} <span class="grad">${escapeHtml(data.hero.titleAccent)}</span></h1>
+        <p>${renderPageInline(data.hero.subtitle)}</p>
       </section>
 
       <section class="download-grid">
         <div class="download-card featured">
           <div class="download-card-head">
             <span class="download-card-icon">${DOWNLOAD_ICON}</span>
-            <span class="mono-pill indigo">${isFr ? 'Recommandé' : 'Recommended'}</span>
+            <span class="mono-pill indigo">${escapeHtml(data.launcherCard.badge)}</span>
           </div>
-          <h2>KORE Launcher</h2>
-          <p>${isFr ? 'Installateur Windows officiel (<code>KORE-Setup-X.X.X.exe</code>) publié sur la page des releases GitHub du projet.' : 'Official Windows installer (<code>KORE-Setup-X.X.X.exe</code>) published on the project’s GitHub Releases page.'}</p>
+          <h2>${escapeHtml(data.launcherCard.title)}</h2>
+          <p>${renderPageInline(data.launcherCard.description)}</p>
           <ul>
-            <li>${isFr ? '<strong>Compatible Windows 10 et 11</strong> (64 bits).' : '<strong>Supports Windows 10 and 11</strong> (64-bit).'}</li>
-            <li>${isFr ? '<strong>Toujours à jour</strong> : redirige directement vers la dernière version publiée sur GitHub.' : '<strong>Always up to date</strong>: points straight to the latest release published on GitHub.'}</li>
-            <li>${isFr ? '<strong>Simple à utiliser</strong> : glissez le fichier d’invitation <code>.kore</code> reçu de votre admin et jouez.' : '<strong>Simple to use</strong>: load the <code>.kore</code> invite file from your admin and play.'}</li>
+            ${(data.launcherCard.bullets || []).map((b) => `<li>${renderPageInline(b)}</li>`).join('\n            ')}
           </ul>
           <div class="download-card-actions">
-            <a class="btn btn-primary" href="${RELEASES_URL}" target="_blank" rel="noopener noreferrer">${DOWNLOAD_ICON}${isFr ? 'Télécharger sur GitHub Releases' : 'Download on GitHub Releases'}</a>
-            <a class="btn btn-ghost" href="${docsBase}${isFr ? 'installation-utilisateur.html' : 'user-installation.html'}">${isFr ? 'Guide joueur' : 'Player Guide'}</a>
+            <a class="btn btn-primary" href="${escapeHtml(data.launcherCard.primaryButtonUrl)}" target="_blank" rel="noopener noreferrer">${DOWNLOAD_ICON}${escapeHtml(data.launcherCard.primaryButtonLabel)}</a>
+            <a class="btn btn-ghost" href="${docsBase}${isFr ? 'installation-utilisateur.html' : 'user-installation.html'}">${escapeHtml(data.launcherCard.secondaryButtonLabel)}</a>
           </div>
         </div>
 
         <div class="download-card oracle">
           <div class="download-card-head">
             <span class="download-card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8Z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg></span>
-            <span class="mono-pill">${isFr ? 'Prérequis' : 'Required'}</span>
+            <span class="mono-pill">${escapeHtml(data.javaCard.badge)}</span>
           </div>
-          <h2>Java 21 (Oracle)</h2>
-          <p>${isFr ? 'Indispensable pour lancer Minecraft et héberger une partie depuis votre PC. Téléchargez la version officielle directement chez Oracle.' : 'Required to launch Minecraft and host a session from your PC. Download the official release directly from Oracle.'}</p>
+          <h2>${escapeHtml(data.javaCard.title)}</h2>
+          <p>${renderPageInline(data.javaCard.description)}</p>
           <ul>
-            <li>${isFr ? '<strong>Minecraft 1.20.5 / 1.21+</strong> et la majorité des modpacks récents.' : '<strong>Minecraft 1.20.5 / 1.21+</strong> and most modern modpacks.'}</li>
-            <li>${isFr ? '<strong>Détecté tout seul</strong> par KORE Launcher une fois installé.' : '<strong>Detected automatically</strong> by KORE Launcher once installed.'}</li>
-            <li>${isFr ? 'Anciens modpacks <strong>1.18 – 1.20.4</strong> : prenez Java 17 si votre admin vous le demande.' : 'Older <strong>1.18 – 1.20.4</strong> modpacks: install Java 17 if your admin asks for it.'}</li>
+            ${(data.javaCard.bullets || []).map((b) => `<li>${renderPageInline(b)}</li>`).join('\n            ')}
           </ul>
           <div class="download-card-actions">
-            <a class="btn btn-ghost" href="${JAVA21_URL}" target="_blank" rel="noopener noreferrer">${isFr ? 'Télécharger Java 21 sur Oracle' : 'Download Java 21 on Oracle'}${EXTERNAL_ICON}</a>
+            <a class="btn btn-ghost" href="${escapeHtml(data.javaCard.buttonUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(data.javaCard.buttonLabel)}${EXTERNAL_ICON}</a>
           </div>
         </div>
       </section>
 
       <section class="steps-mini">
-        <div class="step-mini">
-          <div class="step-mini-num">${isFr ? 'ÉTAPE 01' : 'STEP 01'}</div>
-          <h3>${isFr ? 'Installer Java 21' : 'Install Java 21'}</h3>
-          <p>${isFr ? `Lancez l’installateur Windows récupéré sur la <a href="${JAVA21_URL}" target="_blank" rel="noopener noreferrer">page officielle Oracle Java 21</a>.` : `Run the Windows installer from the <a href="${JAVA21_URL}" target="_blank" rel="noopener noreferrer">official Oracle Java 21 page</a>.`}</p>
-        </div>
-        <div class="step-mini">
-          <div class="step-mini-num">${isFr ? 'ÉTAPE 02' : 'STEP 02'}</div>
-          <h3>${isFr ? 'Installer KORE Launcher' : 'Install KORE Launcher'}</h3>
-          <p>${isFr ? 'Ouvrez le fichier <code>.exe</code> récupéré sur GitHub Releases (ou transmis par votre administrateur) et suivez l’installation classique.' : 'Open the <code>.exe</code> downloaded from GitHub Releases (or sent by your admin) and follow the standard setup wizard.'}</p>
-        </div>
-        <div class="step-mini">
-          <div class="step-mini-num">${isFr ? 'ÉTAPE 03' : 'STEP 03'}</div>
-          <h3>${isFr ? 'Importer votre .kore' : 'Import your .kore'}</h3>
-          <p>${isFr ? 'Au premier lancement, chargez le fichier d’invitation reçu de votre admin puis connectez votre compte Microsoft.' : 'On first launch, load the invite file from your admin and sign in with your Microsoft account.'}</p>
-        </div>
+        ${(data.steps || []).map((step) => `<div class="step-mini">
+          <div class="step-mini-num">${escapeHtml(step.number)}</div>
+          <h3>${escapeHtml(step.title)}</h3>
+          <p>${renderPageInline(step.description)}</p>
+        </div>`).join('\n        ')}
       </section>
 
       <section class="opensource-banner">
         <div class="opensource-copy">
-          <div class="opensource-badge">${CODE_ICON}${isFr ? '100 % open source' : '100% open source'}</div>
-          <h3>${isFr ? 'Code source public, gratuit et transparent.' : 'Public, free, and transparent source code.'}</h3>
-          <p>${isFr ? 'Tout l’écosystème KORE — launcher, image serveur <code>ghcr.io/kaz-sh/kore-server:latest</code> et documentation — est intégralement <strong>open source</strong>. Le code a été généré par IA : vous pouvez l’auditer, signaler un bug ou proposer une amélioration sur GitHub.' : 'The entire KORE ecosystem — launcher, server image <code>ghcr.io/kaz-sh/kore-server:latest</code>, and documentation — is completely <strong>open source</strong>. The codebase was generated by AI: inspect it, report bugs, or contribute on GitHub.'}</p>
+          <div class="opensource-badge">${CODE_ICON}${escapeHtml(data.openSource.badge)}</div>
+          <h3>${escapeHtml(data.openSource.title)}</h3>
+          <p>${renderPageInline(data.openSource.description)}</p>
         </div>
-        <a class="btn btn-ghost" href="${REPO_URL}" target="_blank" rel="noopener noreferrer">${GITHUB_ICON}github.com/kaz-SH/KORE-launcher</a>
+        <a class="btn btn-ghost" href="${escapeHtml(data.openSource.buttonUrl)}" target="_blank" rel="noopener noreferrer">${GITHUB_ICON}${escapeHtml(data.openSource.buttonLabel)}</a>
       </section>
     </div>
   </main>
@@ -980,10 +1001,8 @@ function renderDownload(lang) {
 
   return renderShell({
     lang,
-    title: isFr ? 'Télécharger — KORE Launcher' : 'Download — KORE Launcher',
-    description: isFr
-      ? 'Téléchargez KORE Launcher (.exe) pour Windows 10/11 depuis les releases GitHub officielles et installez Java 21 (Oracle). 100 % gratuit et open source.'
-      : 'Download KORE Launcher (.exe) for Windows 10/11 from the official GitHub Releases page and install Oracle Java 21. 100% free and open source.',
+    title: data.seo.title,
+    description: data.seo.description,
     outFile,
     altOut,
     activeNav: 'download',
@@ -1181,7 +1200,9 @@ function renderArchGraph(isFr) {
         </div>`;
 }
 
-function renderModsGraph(isFr) {
+function renderModsGraph(isFr, modsBenefits) {
+  const b0 = (modsBenefits && modsBenefits[0]) || { title: '', description: '' };
+  const b1 = (modsBenefits && modsBenefits[1]) || { title: '', description: '' };
   return `
         <div class="arch-graph-panel mods-graph-panel" id="mods-graph-panel" data-mods-phase="0">
           <div class="arch-graph-head">
@@ -1303,15 +1324,15 @@ function renderModsGraph(isFr) {
             <div class="mods-benefit-card indigo">
               <span class="mods-benefit-icon" aria-hidden="true">${UPLOAD_ICON}</span>
               <div>
-                <h4>${isFr ? 'Un seul envoi pour l’administrateur' : 'One single upload for the admin'}</h4>
-                <p>${isFr ? 'Il suffit de glisser le mod une seule fois dans le Panel Admin. Plus de fichiers ZIP à renvoyer sur Discord à chaque mise à jour.' : 'Drop the updated mod once in the Admin Panel — no more ZIP files to repost on Discord after every tweak.'}</p>
+                <h4>${escapeHtml(b0.title)}</h4>
+                <p>${renderPageInline(b0.description)}</p>
               </div>
             </div>
             <div class="mods-benefit-card">
               <span class="mods-benefit-icon" aria-hidden="true">${CHECK_MOD_ICON}</span>
               <div>
-                <h4>${isFr ? 'Même version garantie chez tous les joueurs' : 'Identical mod versions for everyone'}</h4>
-                <p>${isFr ? 'Chaque client vérifie et aligne ses mods au lancement : fini les crashs « mod manquant » ou les erreurs de version incompatible.' : 'Every player’s client checks and matches the exact mod files on launch — zero “missing mod” or version-mismatch crashes.'}</p>
+                <h4>${escapeHtml(b1.title)}</h4>
+                <p>${renderPageInline(b1.description)}</p>
               </div>
             </div>
           </div>
@@ -1320,14 +1341,18 @@ function renderModsGraph(isFr) {
 
 function renderLanding(lang) {
   const isFr = lang === 'fr';
+  const data = readJson(`content/pages/home.${lang}.json`);
   const outFile = isFr ? 'index.html' : 'en/index.html';
   const altOut = isFr ? 'en/index.html' : 'index.html';
-  const p = relPrefix(outFile);
-  const docsBase = isFr ? `${p}docs/` : `${p}en/docs/`;
-  const dlUrl = isFr ? `${p}download.html` : `${p}en/download.html`;
   const demoId = isFr ? 'apercu' : 'overview';
   const startId = isFr ? 'demarrer' : 'start';
   const demoSrc = isFr ? 'demo/launcher.html' : '../demo/launcher.html?lang=en';
+
+  const cardIcons = [
+    '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
+    '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="9"/></svg>',
+    '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/></svg>'
+  ];
 
   const bodyContent = `
   <main>
@@ -1354,27 +1379,23 @@ function renderLanding(lang) {
             </button>
           </div>
           <div class="pill-row">
-            <span class="mono-pill accent"><span class="pill-live-dot" aria-hidden="true"></span>${isFr ? '0 €/mois · Gratuit' : '€0/month · Free'}</span>
-            <span class="mono-pill indigo">${isFr ? 'Sans hôte fixe' : 'Anyone can host'}</span>
-            <span class="mono-pill">Open source</span>
+            <span class="mono-pill accent"><span class="pill-live-dot" aria-hidden="true"></span>${escapeHtml(data.hero.pills.free)}</span>
+            <span class="mono-pill indigo">${escapeHtml(data.hero.pills.host)}</span>
+            <span class="mono-pill">${escapeHtml(data.hero.pills.openSource)}</span>
           </div>
-          <h1 class="hx-title">${isFr ? 'Votre monde,<span class="grad">gratuit et sans hôte fixe.</span>' : 'Your world,<span class="grad">free and anyone can host.</span>'}</h1>
-          <p class="hx-lead">${isFr
-            ? 'Le but est simple : <strong>ne jamais payer de serveur Minecraft</strong>. Contrairement à <strong>Essential</strong> où le créateur doit toujours rester connecté, ici <strong>n’importe quel ami peut lancer la partie à tour de rôle</strong>. Utilisez un hébergement gratuit chez Oracle — ou directement votre propre petit serveur si vous en avez déjà un.'
-            : 'The goal is simple: <strong>never pay for a Minecraft server</strong>. Unlike <strong>Essential</strong> where the world creator must always stay online, here <strong>any friend can launch and host in turns</strong>. Use free Oracle Cloud storage — or your own small home server if you already have one.'}</p>
+          <h1 class="hx-title">${escapeHtml(data.hero.titlePrefix)}<span class="grad">${escapeHtml(data.hero.titleAccent)}</span></h1>
+          <p class="hx-lead">${renderPageInline(data.hero.lead)}</p>
           <div class="hx-actions">
-            <a class="btn btn-primary btn-lg" href="#architecture">${isFr ? 'Comment ça marche' : 'How it works'}</a>
-            <a class="btn btn-ghost btn-lg" href="#${demoId}">${isFr ? 'Tester la démo' : 'Try live demo'}</a>
+            <a class="btn btn-primary btn-lg" href="#architecture">${escapeHtml(data.hero.primaryButton)}</a>
+            <a class="btn btn-ghost btn-lg" href="#${demoId}">${escapeHtml(data.hero.secondaryButton)}</a>
           </div>
           <div class="hx-meta">
-            <span>${CHECK_ICON}${isFr ? '0 € à vie' : '€0 for life'}</span>
-            <span>${CHECK_ICON}${isFr ? 'N’importe qui peut héberger' : 'Anyone can host'}</span>
-            <span>${CHECK_ICON}${isFr ? 'Tout se fait dans l’interface' : 'Everything inside the app'}</span>
+            ${(data.hero.highlights || []).map((h) => `<span>${CHECK_ICON}${escapeHtml(h)}</span>`).join('\n            ')}
           </div>
         </div>
       </div>
       <a class="hero-scroll-cue" href="#architecture">
-        <span>${isFr ? 'Défiler' : 'Scroll'}</span>
+        <span>${escapeHtml(data.hero.scrollLabel)}</span>
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
       </a>
     </section>
@@ -1384,73 +1405,44 @@ function renderLanding(lang) {
     <section class="x-section reveal" id="architecture">
       <div class="wrap">
         <div class="x-head">
-          <span class="x-eyebrow">${isFr ? 'Comment ça marche' : 'How it works'}</span>
-          <h2 class="x-title">${isFr ? 'Tout le groupe joue, <span class="grad">zéro abonnement.</span>' : 'Everyone plays, <span class="grad">zero monthly bill.</span>'}</h2>
-          <p class="x-sub">${isFr
-            ? 'Regardez le cycle complet d’une partie — du téléchargement du monde à la sauvegarde — puis comment les mods se synchronisent tout seuls chez tout le monde.'
-            : 'Watch the full session cycle — from world download to auto-save — then see how mods sync automatically across every player’s PC.'}</p>
+          <span class="x-eyebrow">${escapeHtml(data.architecture.eyebrow)}</span>
+          <h2 class="x-title">${escapeHtml(data.architecture.titlePrefix)}<span class="grad">${escapeHtml(data.architecture.titleAccent)}</span></h2>
+          <p class="x-sub">${renderPageInline(data.architecture.subtitle)}</p>
         </div>
 
         ${renderArchGraph(isFr)}
 
-        ${renderModsGraph(isFr)}
+        ${renderModsGraph(isFr, data.architecture.modsBenefits)}
 
         <div class="mini-grid-3">
-          <div class="mini-card">
-            <span class="mini-card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
-            <h3>${isFr ? 'Un seul fichier d’invitation' : 'One simple invite file'}</h3>
-            <p>${isFr ? 'Votre admin vous envoie un petit fichier <code>.kore</code> à importer au premier lancement. Aucun mot de passe serveur à retenir et vos accès restent protégés automatiquement.' : 'Your admin sends you a single <code>.kore</code> file to load on first launch. No server passwords to remember, and your access stays protected automatically.'}</p>
-          </div>
-          <div class="mini-card">
-            <span class="mini-card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="9"/></svg></span>
-            <h3>${isFr ? 'Sauvegardes automatiques' : 'Automatic backups'}</h3>
-            <p>${isFr ? 'À la fin de chaque session, vos progrès sont envoyés tout seuls et l’historique est conservé. Si un souci arrive, l’admin restaure une ancienne sauvegarde en un clic.' : 'Every session uploads your progress automatically and keeps history. If anything goes wrong, the admin restores an older save in one click.'}</p>
-          </div>
-          <div class="mini-card">
-            <span class="mini-card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/></svg></span>
-            <h3>${isFr ? 'Tout se fait dans l’interface' : 'Everything inside the launcher'}</h3>
-            <p>${isFr ? 'Pas besoin de toucher à un terminal ni de taper des commandes : ajout de mods, réglages du serveur, mises à jour du launcher et console en direct sont intégrés dans l’app.' : 'No terminal or command line to touch: adding mods, tweaking server settings, launcher updates, and the live console are all built right into the app.'}</p>
-          </div>
+          ${(data.architecture.cards || []).map((card, i) => `<div class="mini-card">
+            <span class="mini-card-icon">${cardIcons[i % cardIcons.length]}</span>
+            <h3>${escapeHtml(card.title)}</h3>
+            <p>${renderPageInline(card.description)}</p>
+          </div>`).join('\n          ')}
         </div>
 
         <div class="specs-panel">
           <div class="specs-head">
-            <h3>${isFr ? 'Gratuit à vie — ou sur votre propre machine' : 'Free forever — or on your own machine'}</h3>
-            <p>${isFr
-              ? 'Le but est de <strong>ne rien payer</strong>. Si vous avez déjà un petit serveur, un <strong>Raspberry Pi</strong> ou un mini-PC chez vous, posez-y simplement le stockage : vous évitez ainsi l’installation un peu longue d’<strong>Oracle gratuit</strong>.'
-              : 'The whole point is <strong>paying nothing</strong>. If you already have a small server, a <strong>Raspberry Pi</strong>, or a mini-PC at home, put the storage there directly and skip the longer free <strong>Oracle Cloud</strong> setup.'}</p>
+            <h3>${escapeHtml(data.specs.title)}</h3>
+            <p>${renderPageInline(data.specs.description)}</p>
           </div>
           <div class="specs-grid">
-            <div class="spec-item">
-              <span class="spec-label">${isFr ? 'Coût' : 'Cost'}</span>
-              <span class="spec-val accent">${isFr ? '0 €/mois' : '€0/month'}</span>
-              <p class="spec-desc">${isFr ? 'Oracle gratuit à vie, ou votre propre machine déjà dispo à la maison.' : 'Free Oracle Cloud for life, or a small machine you already own.'}</p>
-            </div>
-            <div class="spec-item">
-              <span class="spec-label">${isFr ? 'Processeur' : 'Processor'}</span>
-              <span class="spec-val">${isFr ? '1 cœur' : '1 core'}</span>
-              <p class="spec-desc">${isFr ? 'Le jeu ne tourne pas dessus : sert juste à garder vos fichiers.' : 'Never runs Minecraft itself — only holds your world and mods.'}</p>
-            </div>
-            <div class="spec-item">
-              <span class="spec-label">${isFr ? 'Mémoire RAM' : 'Memory (RAM)'}</span>
-              <span class="spec-val">${isFr ? '512 Mo – 1 Go' : '512 MB – 1 GB'}</span>
-              <p class="spec-desc">${isFr ? 'Réaliste pour faire tourner le système et garder des transferts fluides.' : 'Realistic headroom for the OS, Docker, and smooth file syncs.'}</p>
-            </div>
-            <div class="spec-item">
-              <span class="spec-label">${isFr ? 'Espace disque' : 'Disk space'}</span>
-              <span class="spec-val">${isFr ? '20 – 150 Go' : '20 – 150 GB'}</span>
-              <p class="spec-desc">${isFr ? 'Selon vos mondes. Les anciennes sauvegardes ne doublent pas la place.' : 'Depends on your worlds. Older saves don’t double disk usage.'}</p>
-            </div>
+            ${(data.specs.items || []).map((item, i) => `<div class="spec-item">
+              <span class="spec-label">${escapeHtml(item.label)}</span>
+              <span class="spec-val${i === 0 ? ' accent' : ''}">${escapeHtml(item.value)}</span>
+              <p class="spec-desc">${renderPageInline(item.description)}</p>
+            </div>`).join('\n            ')}
           </div>
         </div>
 
         <div class="opensource-banner">
           <div class="opensource-copy">
-            <div class="opensource-badge">${CODE_ICON}${isFr ? '100 % open source' : '100% open source'}</div>
-            <h3>${isFr ? 'Tout le projet est ouvert et transparent.' : 'Everything is open source and transparent.'}</h3>
-            <p>${isFr ? 'Le launcher, l’image serveur <code>ghcr.io/kaz-sh/kore-server:latest</code> et cette documentation sont entièrement <strong>open source</strong>. L’intégralité du code a été générée par IA : les retours, corrections et contributions sont accueillis avec grand plaisir.' : 'The launcher, the server image <code>ghcr.io/kaz-sh/kore-server:latest</code>, and this documentation are completely <strong>open source</strong>. The entire codebase was generated by AI — feedback, fixes, and contributions are very welcome.'}</p>
+            <div class="opensource-badge">${CODE_ICON}${escapeHtml(data.openSource.badge)}</div>
+            <h3>${escapeHtml(data.openSource.title)}</h3>
+            <p>${renderPageInline(data.openSource.description)}</p>
           </div>
-          <a class="btn btn-ghost" href="${REPO_URL}" target="_blank" rel="noopener noreferrer">${GITHUB_ICON}${isFr ? 'Voir le dépôt GitHub' : 'View GitHub repository'}</a>
+          <a class="btn btn-ghost" href="${REPO_URL}" target="_blank" rel="noopener noreferrer">${GITHUB_ICON}${escapeHtml(data.openSource.buttonLabel)}</a>
         </div>
       </div>
     </section>
@@ -1460,31 +1452,27 @@ function renderLanding(lang) {
     <section class="x-section reveal" id="${demoId}">
       <div class="wrap">
         <div class="x-head">
-          <span class="x-eyebrow">Interface</span>
-          <h2 class="x-title">${isFr ? 'Testez le vrai launcher <span class="grad">directement ici.</span>' : 'Try the real launcher <span class="grad">right here.</span>'}</h2>
-          <p class="x-sub">${isFr
-            ? 'Cliquez librement dans une réplique fidèle de l’application : lancez un modpack, simulez une session hôte ou ouvrez le Panel Admin avec le compte fictif.'
-            : 'Click freely inside a faithful replica of the app: pick a modpack, simulate hosting a session, or open the Admin Panel using the mock account.'}</p>
+          <span class="x-eyebrow">${escapeHtml(data.demo.eyebrow)}</span>
+          <h2 class="x-title">${escapeHtml(data.demo.titlePrefix)}<span class="grad">${escapeHtml(data.demo.titleAccent)}</span></h2>
+          <p class="x-sub">${renderPageInline(data.demo.subtitle)}</p>
         </div>
 
         <div class="demo-shell">
           <div class="demo-toolbar">
             <div class="demo-toolbar-left">
               <div class="demo-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-              <span class="demo-badge">${isFr ? 'Démo interactive' : 'Interactive demo'}</span>
+              <span class="demo-badge">${escapeHtml(data.demo.badge)}</span>
             </div>
             <div class="demo-pills" role="group" aria-label="${isFr ? 'Vues de la démo' : 'Demo views'}">
-              <button type="button" class="demo-pill active" data-demo-jump="play">${isFr ? 'Jouer' : 'Play'}</button>
-              <button type="button" class="demo-pill" data-demo-jump="host">${isFr ? 'Serveur hôte' : 'Host'}</button>
-              <button type="button" class="demo-pill" data-demo-jump="admin">${isFr ? 'Panel Admin' : 'Admin Panel'}</button>
-              <button type="button" class="demo-pill" data-demo-jump="settings">${isFr ? 'Réglages' : 'Settings'}</button>
+              <button type="button" class="demo-pill active" data-demo-jump="play">${escapeHtml(data.demo.tabs.play)}</button>
+              <button type="button" class="demo-pill" data-demo-jump="host">${escapeHtml(data.demo.tabs.host)}</button>
+              <button type="button" class="demo-pill" data-demo-jump="admin">${escapeHtml(data.demo.tabs.admin)}</button>
+              <button type="button" class="demo-pill" data-demo-jump="settings">${escapeHtml(data.demo.tabs.settings)}</button>
             </div>
           </div>
           <iframe id="kore-demo-iframe" class="demo-iframe" src="${demoSrc}" title="${isFr ? 'Démo interactive KORE Launcher' : 'Interactive KORE Launcher demo'}"></iframe>
         </div>
-        <p class="demo-hint">${isFr
-          ? `Compte fictif : <code>Alex</code> · Mot de passe admin : <code>admin</code> · Simulation 100 % locale · <a href="${demoSrc}" target="_blank" rel="noopener noreferrer">Ouvrir en plein écran</a>`
-          : `Mock account: <code>Alex</code> · Admin password: <code>admin</code> · 100% local simulation · <a href="${demoSrc}" target="_blank" rel="noopener noreferrer">Open fullscreen</a>`}</p>
+        <p class="demo-hint">${renderPageInline(data.demo.hint)} · <a href="${demoSrc}" target="_blank" rel="noopener noreferrer">${escapeHtml(data.demo.fullscreenLabel)}</a></p>
       </div>
     </section>
 
@@ -1493,36 +1481,26 @@ function renderLanding(lang) {
     <section class="x-section reveal" id="${startId}">
       <div class="wrap">
         <div class="x-head">
-          <span class="x-eyebrow">${isFr ? 'Comment s’organiser' : 'How it works for groups'}</span>
-          <h2 class="x-title">${isFr ? 'Un seul admin suffit <span class="grad">pour tout le groupe.</span>' : 'One admin is enough <span class="grad">for everyone.</span>'}</h2>
-          <p class="x-sub">${isFr
-            ? 'Pas besoin d’être informaticien : une seule personne suit le guide d’installation une fois pour toutes. Tous les autres se contentent de jouer.'
-            : 'No IT background required: one person follows the setup guide once and for all. Everyone else just plays.'}</p>
+          <span class="x-eyebrow">${escapeHtml(data.roles.eyebrow)}</span>
+          <h2 class="x-title">${escapeHtml(data.roles.titlePrefix)}<span class="grad">${escapeHtml(data.roles.titleAccent)}</span></h2>
+          <p class="x-sub">${renderPageInline(data.roles.subtitle)}</p>
         </div>
 
         <div class="roles-grid">
           <div class="role-panel">
-            <span class="role-kicker">${isFr ? 'Tous les autres joueurs' : 'All other players'}</span>
-            <h3>${isFr ? 'Joueurs & hôtes' : 'Players & hosts'}</h3>
-            <p>${isFr
-              ? 'Rien à installer côté serveur ni aucune commande à taper. Vous importez le fichier <code>.kore</code> reçu de l’admin, vous jouez — et vous pouvez lancer la partie quand vous voulez.'
-              : 'Nothing to configure on the server and zero commands to run. Import the <code>.kore</code> file your admin sends, play — and host a session whenever you like.'}</p>
+            <span class="role-kicker">${escapeHtml(data.roles.players.kicker)}</span>
+            <h3>${escapeHtml(data.roles.players.title)}</h3>
+            <p>${renderPageInline(data.roles.players.description)}</p>
             <ul class="role-links">
-              <li><a href="${dlUrl}"><span>${isFr ? 'Télécharger (Launcher & Java 21)' : 'Download (Launcher & Java 21)'}</span><span aria-hidden="true">→</span></a></li>
-              <li><a href="${docsBase}${isFr ? 'installation-utilisateur.html' : 'user-installation.html'}"><span>${isFr ? 'Guide d’installation joueur' : 'Player Installation Guide'}</span><span aria-hidden="true">→</span></a></li>
-              <li><a href="${docsBase}troubleshooting.html"><span>${isFr ? 'Dépannage rapide' : 'Quick Troubleshooting'}</span><span aria-hidden="true">→</span></a></li>
+              ${(data.roles.players.links || []).map((l) => `<li><a href="${escapeHtml(resolveSiteHref(outFile, l.url))}"><span>${escapeHtml(l.label)}</span><span aria-hidden="true">→</span></a></li>`).join('\n              ')}
             </ul>
           </div>
           <div class="role-panel role-admin">
-            <span class="role-kicker">${isFr ? '1 personne dans le groupe (sans expérience requise)' : '1 person in the group (no experience required)'}</span>
-            <h3>${isFr ? 'L’administrateur' : 'The administrator'}</h3>
-            <p>${isFr
-              ? 'Son rôle est très simple et guidé clic par clic : installer une seule fois le stockage (gratuit sur Oracle ou sur un serveur déjà chez vous), partager le fichier <code>.kore</code>, ajouter les mods et restaurer une sauvegarde si besoin.'
-              : 'Their job is simple and click-by-click: set up the storage once (free on Oracle or on a server you already own), share the <code>.kore</code> file, add mods, and restore a save if needed.'}</p>
+            <span class="role-kicker">${escapeHtml(data.roles.admin.kicker)}</span>
+            <h3>${escapeHtml(data.roles.admin.title)}</h3>
+            <p>${renderPageInline(data.roles.admin.description)}</p>
             <ul class="role-links">
-              <li><a href="${docsBase}${isFr ? 'installation-administrateur.html' : 'admin-installation.html'}"><span>${isFr ? 'Guide admin' : 'Admin Guide'}</span><span aria-hidden="true">→</span></a></li>
-              <li><a href="${docsBase}${isFr ? 'panel-administrateur.html' : 'admin-panel.html'}"><span>${isFr ? 'Découvrir le Panel Administrateur' : 'Explore the Admin Panel'}</span><span aria-hidden="true">→</span></a></li>
-              <li><a href="${docsBase}${isFr ? 'arborescence-stockage.html' : 'storage-structure.html'}"><span>${isFr ? 'Organisation du stockage' : 'How storage is organized'}</span><span aria-hidden="true">→</span></a></li>
+              ${(data.roles.admin.links || []).map((l) => `<li><a href="${escapeHtml(resolveSiteHref(outFile, l.url))}"><span>${escapeHtml(l.label)}</span><span aria-hidden="true">→</span></a></li>`).join('\n              ')}
             </ul>
           </div>
         </div>
@@ -1533,10 +1511,8 @@ function renderLanding(lang) {
 
   return renderShell({
     lang,
-    title: isFr ? 'KORE Launcher — Votre monde Minecraft, gratuit et sans hôte fixe.' : 'KORE Launcher — Your Minecraft world, free and anyone can host.',
-    description: isFr
-      ? "Jouez à Minecraft moddé entre amis sans jamais payer de serveur : contrairement à Essential, n'importe qui peut lancer la partie à tour de rôle grâce à un petit stockage gratuit (Oracle ou votre propre serveur)."
-      : 'Play modded Minecraft with friends without ever paying for a server: unlike Essential, anyone can host in turns using tiny free storage (Oracle Always Free or your own server).',
+    title: data.seo.title,
+    description: data.seo.description,
     outFile,
     altOut,
     activeNav: 'home',
@@ -1586,6 +1562,8 @@ function writeFile(relPath, content) {
 }
 
 function build() {
+  const dlFr = readJson('content/pages/download.fr.json');
+  const dlEn = readJson('content/pages/download.en.json');
   const searchIndex = [
     {
       lang: 'fr',
@@ -1594,7 +1572,7 @@ function build() {
       section: 'Launcher & Java 21 Oracle',
       category: 'Démarrer',
       url: 'download.html',
-      snippet: 'Télécharger KORE Launcher (.exe) pour Windows 10/11 sur GitHub Releases et Java 21 sur Oracle. 100 % gratuit et open source.'
+      snippet: dlFr.seo.description
     },
     {
       lang: 'en',
@@ -1603,7 +1581,7 @@ function build() {
       section: 'Launcher & Oracle Java 21',
       category: 'Getting started',
       url: 'en/download.html',
-      snippet: 'Download KORE Launcher (.exe) for Windows 10/11 on GitHub Releases and Oracle Java 21. 100% free and open source.'
+      snippet: dlEn.seo.description
     }
   ];
 

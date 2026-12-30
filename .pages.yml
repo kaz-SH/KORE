@@ -8,7 +8,470 @@ media:
     input: assets/images
     output: ../images
 
+components:
+  seo_section:
+    label: SEO
+    type: object
+    collapsible: true
+    fields:
+      - name: title
+        label: Titre de la page
+        type: string
+      - name: description
+        label: Description (SEO)
+        type: text
+
+  home_hero:
+    label: Section Hero (haut de page)
+    type: object
+    collapsible: true
+    fields:
+      - name: pills
+        label: Badges
+        type: object
+        fields:
+          - name: free
+            label: Badge gratuit
+            type: string
+          - name: host
+            label: Badge hébergement
+            type: string
+          - name: openSource
+            label: Badge open source
+            type: string
+      - name: titlePrefix
+        label: Titre (début)
+        type: string
+      - name: titleAccent
+        label: Titre (partie en dégradé)
+        type: string
+      - name: lead
+        label: Texte d'introduction
+        type: text
+        description: Supporte `**gras**` et `` `code` ``.
+      - name: primaryButton
+        label: Bouton principal
+        type: string
+      - name: secondaryButton
+        label: Bouton secondaire
+        type: string
+      - name: highlights
+        label: Points clés (sous les boutons)
+        type: string
+        list: true
+      - name: scrollLabel
+        label: Texte de défilement
+        type: string
+
+  home_architecture:
+    label: Section Comment ça marche
+    type: object
+    collapsible: true
+    fields:
+      - name: eyebrow
+        label: Sur-titre
+        type: string
+      - name: titlePrefix
+        label: Titre (début)
+        type: string
+      - name: titleAccent
+        label: Titre (partie en dégradé)
+        type: string
+      - name: subtitle
+        label: Sous-titre
+        type: text
+      - name: modsBenefits
+        label: Avantages synchronisation des mods
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Titre
+            type: string
+          - name: description
+            label: Description
+            type: text
+      - name: cards
+        label: Cartes (3 piliers)
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Titre
+            type: string
+          - name: description
+            label: Description
+            type: text
+            description: Supporte `**gras**` et `` `code` ``.
+
+  home_specs:
+    label: Section Coût & ressources
+    type: object
+    collapsible: true
+    fields:
+      - name: title
+        label: Titre
+        type: string
+      - name: description
+        label: Description
+        type: text
+        description: Supporte `**gras**` et `` `code` ``.
+      - name: items
+        label: Caractéristiques
+        type: object
+        list: true
+        fields:
+          - name: label
+            label: Libellé
+            type: string
+          - name: value
+            label: Valeur
+            type: string
+          - name: description
+            label: Description
+            type: text
+
+  home_open_source:
+    label: Bandeau Open Source
+    type: object
+    collapsible: true
+    fields:
+      - name: badge
+        label: Badge
+        type: string
+      - name: title
+        label: Titre
+        type: string
+      - name: description
+        label: Description
+        type: text
+        description: Supporte `**gras**` et `` `code` ``.
+      - name: buttonLabel
+        label: Libellé du bouton
+        type: string
+
+  home_demo:
+    label: Section Démo interactive
+    type: object
+    collapsible: true
+    fields:
+      - name: eyebrow
+        label: Sur-titre
+        type: string
+      - name: titlePrefix
+        label: Titre (début)
+        type: string
+      - name: titleAccent
+        label: Titre (partie en dégradé)
+        type: string
+      - name: subtitle
+        label: Sous-titre
+        type: text
+      - name: badge
+        label: Badge
+        type: string
+      - name: tabs
+        label: Onglets de la démo
+        type: object
+        fields:
+          - name: play
+            label: Onglet Jouer
+            type: string
+          - name: host
+            label: Onglet Serveur hôte
+            type: string
+          - name: admin
+            label: Onglet Panel Admin
+            type: string
+          - name: settings
+            label: Onglet Réglages
+            type: string
+      - name: hint
+        label: Texte d'aide sous la démo
+        type: string
+        description: Supporte `` `code` ``.
+      - name: fullscreenLabel
+        label: Lien plein écran
+        type: string
+
+  home_roles:
+    label: Section Joueurs & Admin
+    type: object
+    collapsible: true
+    fields:
+      - name: eyebrow
+        label: Sur-titre
+        type: string
+      - name: titlePrefix
+        label: Titre (début)
+        type: string
+      - name: titleAccent
+        label: Titre (partie en dégradé)
+        type: string
+      - name: subtitle
+        label: Sous-titre
+        type: text
+      - name: players
+        label: Bloc Joueurs & hôtes
+        type: object
+        fields:
+          - name: kicker
+            label: Sur-titre
+            type: string
+          - name: title
+            label: Titre
+            type: string
+          - name: description
+            label: Description
+            type: text
+            description: Supporte `**gras**` et `` `code` ``.
+          - name: links
+            label: Liens
+            type: object
+            list: true
+            fields:
+              - name: label
+                label: Libellé
+                type: string
+              - name: url
+                label: URL
+                type: string
+      - name: admin
+        label: Bloc Administrateur
+        type: object
+        fields:
+          - name: kicker
+            label: Sur-titre
+            type: string
+          - name: title
+            label: Titre
+            type: string
+          - name: description
+            label: Description
+            type: text
+            description: Supporte `**gras**` et `` `code` ``.
+          - name: links
+            label: Liens
+            type: object
+            list: true
+            fields:
+              - name: label
+                label: Libellé
+                type: string
+              - name: url
+                label: URL
+                type: string
+
+  download_hero:
+    label: Section Hero (haut de page)
+    type: object
+    collapsible: true
+    fields:
+      - name: pills
+        label: Badges
+        type: object
+        fields:
+          - name: os
+            label: Badge système
+            type: string
+          - name: free
+            label: Badge gratuit
+            type: string
+      - name: titlePrefix
+        label: Titre (début)
+        type: string
+      - name: titleAccent
+        label: Titre (partie en dégradé)
+        type: string
+      - name: subtitle
+        label: Sous-titre
+        type: text
+        description: Supporte `**gras**` et `` `code` ``.
+
+  download_launcher_card:
+    label: Carte KORE Launcher
+    type: object
+    collapsible: true
+    fields:
+      - name: badge
+        label: Badge
+        type: string
+      - name: title
+        label: Titre
+        type: string
+      - name: description
+        label: Description
+        type: text
+        description: Supporte `**gras**` et `` `code` ``.
+      - name: bullets
+        label: Points clés
+        type: string
+        list: true
+        description: Supporte `**gras**` et `` `code` ``.
+      - name: primaryButtonLabel
+        label: Bouton principal (libellé)
+        type: string
+      - name: primaryButtonUrl
+        label: Bouton principal (URL)
+        type: string
+      - name: secondaryButtonLabel
+        label: Bouton secondaire (libellé)
+        type: string
+
+  download_java_card:
+    label: Carte Java 21 (Oracle)
+    type: object
+    collapsible: true
+    fields:
+      - name: badge
+        label: Badge
+        type: string
+      - name: title
+        label: Titre
+        type: string
+      - name: description
+        label: Description
+        type: text
+      - name: bullets
+        label: Points clés
+        type: string
+        list: true
+        description: Supporte `**gras**` et `` `code` ``.
+      - name: buttonLabel
+        label: Bouton (libellé)
+        type: string
+      - name: buttonUrl
+        label: Bouton (URL)
+        type: string
+
+  download_step:
+    label: Étape
+    type: object
+    fields:
+      - name: number
+        label: Numéro
+        type: string
+      - name: title
+        label: Titre
+        type: string
+      - name: description
+        label: Description
+        type: text
+        description: Supporte `**gras**`, `` `code` `` et `[lien](https://...)`.
+
+  download_open_source:
+    label: Bandeau Open Source
+    type: object
+    collapsible: true
+    fields:
+      - name: badge
+        label: Badge
+        type: string
+      - name: title
+        label: Titre
+        type: string
+      - name: description
+        label: Description
+        type: text
+        description: Supporte `**gras**` et `` `code` ``.
+      - name: buttonLabel
+        label: Libellé du bouton
+        type: string
+      - name: buttonUrl
+        label: URL du bouton
+        type: string
+
 content:
+  - name: pages_fr
+    label: Pages (FR)
+    type: group
+    items:
+      - name: home_fr
+        label: Page d'accueil
+        type: file
+        path: content/pages/home.fr.json
+        operations: false
+        fields:
+          - name: seo
+            component: seo_section
+          - name: hero
+            component: home_hero
+          - name: architecture
+            component: home_architecture
+          - name: specs
+            component: home_specs
+          - name: openSource
+            component: home_open_source
+          - name: demo
+            component: home_demo
+          - name: roles
+            component: home_roles
+      - name: download_fr
+        label: Téléchargement
+        type: file
+        path: content/pages/download.fr.json
+        operations: false
+        fields:
+          - name: seo
+            component: seo_section
+          - name: hero
+            component: download_hero
+          - name: launcherCard
+            component: download_launcher_card
+          - name: javaCard
+            component: download_java_card
+          - name: steps
+            label: Étapes d'installation
+            list: true
+            component: download_step
+          - name: openSource
+            component: download_open_source
+
+  - name: pages_en
+    label: Pages (EN)
+    type: group
+    items:
+      - name: home_en
+        label: Home Page
+        type: file
+        path: content/pages/home.en.json
+        operations: false
+        fields:
+          - name: seo
+            component: seo_section
+          - name: hero
+            component: home_hero
+          - name: architecture
+            component: home_architecture
+          - name: specs
+            component: home_specs
+          - name: openSource
+            component: home_open_source
+          - name: demo
+            component: home_demo
+          - name: roles
+            component: home_roles
+      - name: download_en
+        label: Download
+        type: file
+        path: content/pages/download.en.json
+        operations: false
+        fields:
+          - name: seo
+            component: seo_section
+          - name: hero
+            component: download_hero
+          - name: launcherCard
+            component: download_launcher_card
+          - name: javaCard
+            component: download_java_card
+          - name: steps
+            label: Setup steps
+            list: true
+            component: download_step
+          - name: openSource
+            component: download_open_source
+
   - name: docs_fr
     label: Documentation (FR)
     type: group

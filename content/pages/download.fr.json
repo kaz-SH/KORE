@@ -1,0 +1,64 @@
+{
+  "seo": {
+    "title": "Télécharger — KORE Launcher",
+    "description": "Téléchargez KORE Launcher (.exe) pour Windows 10/11 depuis les releases GitHub officielles et installez Java 21 (Oracle). 100 % gratuit et open source."
+  },
+  "hero": {
+    "pills": {
+      "os": "Windows 10/11 (64 bits)",
+      "free": "100 % gratuit & open source"
+    },
+    "titlePrefix": "Télécharger",
+    "titleAccent": "KORE Launcher.",
+    "subtitle": "Installez Java 21 puis récupérez la dernière version Windows (`.exe`) sur la page officielle des releases GitHub."
+  },
+  "launcherCard": {
+    "badge": "Recommandé",
+    "title": "KORE Launcher",
+    "description": "Installateur Windows officiel (`KORE-Setup-X.X.X.exe`) publié sur la page des releases GitHub du projet.",
+    "bullets": [
+      "**Compatible Windows 10 et 11** (64 bits).",
+      "**Toujours à jour** : redirige directement vers la dernière version publiée sur GitHub.",
+      "**Simple à utiliser** : glissez le fichier d’invitation `.kore` reçu de votre admin et jouez."
+    ],
+    "primaryButtonLabel": "Télécharger sur GitHub Releases",
+    "primaryButtonUrl": "https://github.com/kaz-SH/KORE-launcher/releases/latest",
+    "secondaryButtonLabel": "Guide joueur"
+  },
+  "javaCard": {
+    "badge": "Prérequis",
+    "title": "Java 21 (Oracle)",
+    "description": "Indispensable pour lancer Minecraft et héberger une partie depuis votre PC. Téléchargez la version officielle directement chez Oracle.",
+    "bullets": [
+      "**Minecraft 1.20.5 / 1.21+** et la majorité des modpacks récents.",
+      "**Détecté tout seul** par KORE Launcher une fois installé.",
+      "Anciens modpacks **1.18 – 1.20.4** : prenez Java 17 si votre admin vous le demande."
+    ],
+    "buttonLabel": "Télécharger Java 21 sur Oracle",
+    "buttonUrl": "https://www.oracle.com/java/technologies/downloads/#java21"
+  },
+  "steps": [
+    {
+      "number": "ÉTAPE 01",
+      "title": "Installer Java 21",
+      "description": "Lancez l’installateur Windows récupéré sur la [page officielle Oracle Java 21](https://www.oracle.com/java/technologies/downloads/#java21)."
+    },
+    {
+      "number": "ÉTAPE 02",
+      "title": "Installer KORE Launcher",
+      "description": "Ouvrez le fichier `.exe` récupéré sur GitHub Releases (ou transmis par votre administrateur) et suivez l’installation classique."
+    },
+    {
+      "number": "ÉTAPE 03",
+      "title": "Importer votre .kore",
+      "description": "Au premier lancement, chargez le fichier d’invitation reçu de votre admin puis connectez votre compte Microsoft."
+    }
+  ],
+  "openSource": {
+    "badge": "100 % open source",
+    "title": "Code source public, gratuit et transparent.",
+    "description": "Tout l’écosystème KORE — launcher, image serveur `ghcr.io/kaz-sh/kore-server:latest` et documentation — est intégralement **open source**. Le code a été généré par IA : vous pouvez l’auditer, signaler un bug ou proposer une amélioration sur GitHub.",
+    "buttonLabel": "github.com/kaz-SH/KORE-launcher",
+    "buttonUrl": "https://github.com/kaz-SH/KORE-launcher"
+  }
+}

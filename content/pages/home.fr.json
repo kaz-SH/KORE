@@ -1,0 +1,145 @@
+{
+  "seo": {
+    "title": "KORE Launcher — Votre monde Minecraft, gratuit et sans hôte fixe.",
+    "description": "Jouez à Minecraft moddé entre amis sans jamais payer de serveur : contrairement à Essential, n'importe qui peut lancer la partie à tour de rôle grâce à un petit stockage gratuit (Oracle ou votre propre serveur)."
+  },
+  "hero": {
+    "pills": {
+      "free": "0 €/mois · Gratuit",
+      "host": "Sans hôte fixe",
+      "openSource": "Open source"
+    },
+    "titlePrefix": "Votre monde,",
+    "titleAccent": "gratuit et sans hôte fixe.",
+    "lead": "Le but est simple : **ne jamais payer de serveur Minecraft**. Contrairement à **Essential** où le créateur doit toujours rester connecté, ici **n’importe quel ami peut lancer la partie à tour de rôle**. Utilisez un hébergement gratuit chez Oracle — ou directement votre propre petit serveur si vous en avez déjà un.",
+    "primaryButton": "Comment ça marche",
+    "secondaryButton": "Tester la démo",
+    "highlights": [
+      "0 € à vie",
+      "N’importe qui peut héberger",
+      "Tout se fait dans l’interface"
+    ],
+    "scrollLabel": "Défiler"
+  },
+  "architecture": {
+    "eyebrow": "Comment ça marche",
+    "titlePrefix": "Tout le groupe joue, ",
+    "titleAccent": "zéro abonnement.",
+    "subtitle": "Regardez le cycle complet d’une partie — du téléchargement du monde à la sauvegarde — puis comment les mods se synchronisent tout seuls chez tout le monde.",
+    "modsBenefits": [
+      {
+        "title": "Un seul envoi pour l’administrateur",
+        "description": "Il suffit de glisser le mod une seule fois dans le Panel Admin. Plus de fichiers ZIP à renvoyer sur Discord à chaque mise à jour."
+      },
+      {
+        "title": "Même version garantie chez tous les joueurs",
+        "description": "Chaque client vérifie et aligne ses mods au lancement : fini les crashs « mod manquant » ou les erreurs de version incompatible."
+      }
+    ],
+    "cards": [
+      {
+        "title": "Un seul fichier d’invitation",
+        "description": "Votre admin vous envoie un petit fichier `.kore` à importer au premier lancement. Aucun mot de passe serveur à retenir et vos accès restent protégés automatiquement."
+      },
+      {
+        "title": "Sauvegardes automatiques",
+        "description": "À la fin de chaque session, vos progrès sont envoyés tout seuls et l’historique est conservé. Si un souci arrive, l’admin restaure une ancienne sauvegarde en un clic."
+      },
+      {
+        "title": "Tout se fait dans l’interface",
+        "description": "Pas besoin de toucher à un terminal ni de taper des commandes : ajout de mods, réglages du serveur, mises à jour du launcher et console en direct sont intégrés dans l’app."
+      }
+    ]
+  },
+  "specs": {
+    "title": "Gratuit à vie — ou sur votre propre machine",
+    "description": "Le but est de **ne rien payer**. Si vous avez déjà un petit serveur, un **Raspberry Pi** ou un mini-PC chez vous, posez-y simplement le stockage : vous évitez ainsi l’installation un peu longue d’**Oracle gratuit**.",
+    "items": [
+      {
+        "label": "Coût",
+        "value": "0 €/mois",
+        "description": "Oracle gratuit à vie, ou votre propre machine déjà dispo à la maison."
+      },
+      {
+        "label": "Processeur",
+        "value": "1 cœur",
+        "description": "Le jeu ne tourne pas dessus : sert juste à garder vos fichiers."
+      },
+      {
+        "label": "Mémoire RAM",
+        "value": "512 Mo – 1 Go",
+        "description": "Réaliste pour faire tourner le système et garder des transferts fluides."
+      },
+      {
+        "label": "Espace disque",
+        "value": "20 – 150 Go",
+        "description": "Selon vos mondes. Les anciennes sauvegardes ne doublent pas la place."
+      }
+    ]
+  },
+  "openSource": {
+    "badge": "100 % open source",
+    "title": "Tout le projet est ouvert et transparent.",
+    "description": "Le launcher, l’image serveur `ghcr.io/kaz-sh/kore-server:latest` et cette documentation sont entièrement **open source**. L’intégralité du code a été générée par IA : les retours, corrections et contributions sont accueillis avec grand plaisir.",
+    "buttonLabel": "Voir le dépôt GitHub"
+  },
+  "demo": {
+    "eyebrow": "Interface",
+    "titlePrefix": "Testez le vrai launcher ",
+    "titleAccent": "directement ici.",
+    "subtitle": "Cliquez librement dans une réplique fidèle de l’application : lancez un modpack, simulez une session hôte ou ouvrez le Panel Admin avec le compte fictif.",
+    "badge": "Démo interactive",
+    "tabs": {
+      "play": "Jouer",
+      "host": "Serveur hôte",
+      "admin": "Panel Admin",
+      "settings": "Réglages"
+    },
+    "hint": "Compte fictif : `Alex` · Mot de passe admin : `admin` · Simulation 100 % locale",
+    "fullscreenLabel": "Ouvrir en plein écran"
+  },
+  "roles": {
+    "eyebrow": "Comment s’organiser",
+    "titlePrefix": "Un seul admin suffit ",
+    "titleAccent": "pour tout le groupe.",
+    "subtitle": "Pas besoin d’être informaticien : une seule personne suit le guide d’installation une fois pour toutes. Tous les autres se contentent de jouer.",
+    "players": {
+      "kicker": "Tous les autres joueurs",
+      "title": "Joueurs & hôtes",
+      "description": "Rien à installer côté serveur ni aucune commande à taper. Vous importez le fichier `.kore` reçu de l’admin, vous jouez — et vous pouvez lancer la partie quand vous voulez.",
+      "links": [
+        {
+          "label": "Télécharger (Launcher & Java 21)",
+          "url": "download.html"
+        },
+        {
+          "label": "Guide d’installation joueur",
+          "url": "docs/installation-utilisateur.html"
+        },
+        {
+          "label": "Dépannage rapide",
+          "url": "docs/troubleshooting.html"
+        }
+      ]
+    },
+    "admin": {
+      "kicker": "1 personne dans le groupe (sans expérience requise)",
+      "title": "L’administrateur",
+      "description": "Son rôle est très simple et guidé clic par clic : installer une seule fois le stockage (gratuit sur Oracle ou sur un serveur déjà chez vous), partager le fichier `.kore`, ajouter les mods et restaurer une sauvegarde si besoin.",
+      "links": [
+        {
+          "label": "Guide admin",
+          "url": "docs/installation-administrateur.html"
+        },
+        {
+          "label": "Découvrir le Panel Administrateur",
+          "url": "docs/panel-administrateur.html"
+        },
+        {
+          "label": "Organisation du stockage",
+          "url": "docs/arborescence-stockage.html"
+        }
+      ]
+    }
+  }
+}
