@@ -1,0 +1,174 @@
+media:
+  - name: images_fr
+    label: Images (FR)
+    input: assets/images
+    output: ./images
+  - name: images_en
+    label: Images (EN)
+    input: assets/images
+    output: ../images
+
+content:
+  - name: docs_fr
+    label: Documentation (FR)
+    type: group
+    items:
+      - name: doc_fr_readme
+        label: Sommaire du wiki
+        type: file
+        path: content/README.md
+        operations: false
+        fields:
+          - name: body
+            label: Contenu
+            type: rich-text
+            options:
+              media: images_fr
+      - name: doc_fr_user
+        label: Guide joueur
+        type: file
+        path: content/installation-utilisateur.md
+        operations: false
+        fields:
+          - name: body
+            label: Contenu
+            type: rich-text
+            options:
+              media: images_fr
+      - name: doc_fr_admin
+        label: Guide admin
+        type: file
+        path: content/installation-administrateur.md
+        operations: false
+        fields:
+          - name: body
+            label: Contenu
+            type: rich-text
+            options:
+              media: images_fr
+      - name: doc_fr_panel
+        label: Panel Administrateur
+        type: file
+        path: content/panel-administrateur.md
+        operations: false
+        fields:
+          - name: body
+            label: Contenu
+            type: rich-text
+            options:
+              media: images_fr
+      - name: doc_fr_storage
+        label: Organisation du stockage
+        type: file
+        path: content/arborescence-stockage.md
+        operations: false
+        fields:
+          - name: body
+            label: Contenu
+            type: rich-text
+            options:
+              media: images_fr
+      - name: doc_fr_troubleshooting
+        label: Dépannage
+        type: file
+        path: content/troubleshooting.md
+        operations: false
+        fields:
+          - name: body
+            label: Contenu
+            type: rich-text
+            options:
+              media: images_fr
+
+  - name: docs_en
+    label: Documentation (EN)
+    type: group
+    items:
+      - name: doc_en_readme
+        label: Wiki Overview
+        type: file
+        path: content/en/README.md
+        operations: false
+        fields:
+          - name: body
+            label: Content
+            type: rich-text
+            options:
+              media: images_en
+      - name: doc_en_user
+        label: Player Guide
+        type: file
+        path: content/en/user-installation.md
+        operations: false
+        fields:
+          - name: body
+            label: Content
+            type: rich-text
+            options:
+              media: images_en
+      - name: doc_en_admin
+        label: Admin Guide
+        type: file
+        path: content/en/admin-installation.md
+        operations: false
+        fields:
+          - name: body
+            label: Content
+            type: rich-text
+            options:
+              media: images_en
+      - name: doc_en_panel
+        label: Admin Panel
+        type: file
+        path: content/en/admin-panel.md
+        operations: false
+        fields:
+          - name: body
+            label: Content
+            type: rich-text
+            options:
+              media: images_en
+      - name: doc_en_storage
+        label: Storage Structure
+        type: file
+        path: content/en/storage-structure.md
+        operations: false
+        fields:
+          - name: body
+            label: Content
+            type: rich-text
+            options:
+              media: images_en
+      - name: doc_en_troubleshooting
+        label: Troubleshooting
+        type: file
+        path: content/en/troubleshooting.md
+        operations: false
+        fields:
+          - name: body
+            label: Content
+            type: rich-text
+            options:
+              media: images_en
+
+  - name: latest_release
+    label: Dernière release
+    type: file
+    path: assets/latest-release.json
+    operations: false
+    fields:
+      - name: version
+        label: Version
+        type: string
+      - name: fileName
+        label: Nom du fichier
+        type: string
+      - name: downloadUrl
+        label: URL de téléchargement
+        type: string
+      - name: sizeBytes
+        label: Taille (octets)
+        type: number
+      - name: updatedAt
+        label: Date de mise à jour
+        type: string
