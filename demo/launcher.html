@@ -328,19 +328,6 @@
             <svg class="size-4" viewBox="0 0 21 21" fill="currentColor"><path d="M1 1h9v9H1V1zm10 0h9v9h-9V1zM1 11h9v9H1v-9zm10 0h9v9h-9v-9z"/></svg>
             <span data-i18n="login.microsoftBtn">Continuer avec Microsoft</span>
           </button>
-          <div id="offline-form" class="hidden space-y-2.5">
-            <input type="text" id="offline-pseudo" value="Alex" class="w-full bg-[#07090e] shadow-beautiful-sm rounded-xl px-4 py-2.5 text-sm text-white text-center font-semibold outline-none" placeholder="Votre pseudo hors-ligne" data-i18n-placeholder="login.offlinePlaceholder">
-            <button id="btn-login-offline" type="button" class="w-full bg-white/10 hover:bg-white/15 shadow-beautiful-sm text-white text-sm font-semibold py-2.5 px-4 rounded-xl transition-colors" data-i18n="login.offlineBtn">
-              Entrer en jeu (Hors-ligne)
-            </button>
-          </div>
-          <div class="flex items-center justify-between pt-3.5 border-t border-white/[0.07] px-1">
-            <span class="text-slate-400 text-xs font-medium" data-i18n="login.offlineToggle">Mode hors-ligne (Crack)</span>
-            <label class="relative inline-flex items-center cursor-pointer">
-              <input type="checkbox" id="toggle-offline" class="sr-only peer" aria-label="Activer le mode hors-ligne" data-i18n-aria-label="login.offlineToggleAria">
-              <div class="w-10 h-5 bg-white/10 rounded-full peer peer-checked:after:translate-x-5 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:size-4 after:transition-transform peer-checked:bg-indigo-600"></div>
-            </label>
-          </div>
         </div>
         <div id="login-loader" class="hidden flex flex-col items-center py-4">
           <div class="size-6 border-2 border-indigo-500/20 border-t-indigo-400 rounded-full animate-spin mb-3"></div>
@@ -1025,14 +1012,9 @@
           'login.title': 'Connexion',
           'login.desc': 'Connectez votre compte Minecraft (simulation fictive) pour synchroniser vos modpacks, jouer et héberger une session.',
           'login.microsoftBtn': 'Continuer avec Microsoft',
-          'login.offlinePlaceholder': 'Votre pseudo hors-ligne',
-          'login.offlineBtn': 'Entrer en jeu (Hors-ligne)',
-          'login.offlineToggle': 'Mode hors-ligne (Crack)',
-          'login.offlineToggleAria': 'Activer le mode hors-ligne',
           'login.connecting': 'Connexion à Microsoft...',
           'login.signedOutToast': 'Déconnecté (simulation démo).',
           'login.signedInMsToast': 'Connecté en tant que Alex (fictif).',
-          'login.signedInOfflineToast': 'Connecté hors-ligne : {name}.',
 
           'adminAuth.title': 'Accès administrateur',
           'adminAuth.hint': 'Mot de passe fictif de la démo : <code class="text-indigo-300 font-mono">admin</code>',
@@ -1252,14 +1234,9 @@
           'login.title': 'Sign in',
           'login.desc': 'Connect your Minecraft account (mock simulation) to sync your modpacks, play, and host a session.',
           'login.microsoftBtn': 'Continue with Microsoft',
-          'login.offlinePlaceholder': 'Your offline username',
-          'login.offlineBtn': 'Play offline',
-          'login.offlineToggle': 'Offline mode (Cracked)',
-          'login.offlineToggleAria': 'Enable offline mode',
           'login.connecting': 'Signing in to Microsoft...',
           'login.signedOutToast': 'Signed out (demo).',
           'login.signedInMsToast': 'Signed in as Alex (mock).',
-          'login.signedInOfflineToast': 'Signed in offline as {name}.',
 
           'adminAuth.title': 'Administrator access',
           'adminAuth.hint': 'Demo mock password: <code class="text-indigo-300 font-mono">admin</code>',
@@ -1607,10 +1584,6 @@
       });
       document.getElementById('btn-sidebar-login').addEventListener('click', () => loginModal.classList.remove('hidden'));
       document.getElementById('btn-login-close').addEventListener('click', () => loginModal.classList.add('hidden'));
-      document.getElementById('toggle-offline').addEventListener('change', (e) => {
-        document.getElementById('offline-form').classList.toggle('hidden', !e.target.checked);
-        document.getElementById('btn-login').classList.toggle('hidden', e.target.checked);
-      });
       document.getElementById('btn-login').addEventListener('click', () => {
         document.getElementById('login-options').classList.add('hidden');
         document.getElementById('login-loader').classList.remove('hidden');
@@ -1621,12 +1594,6 @@
           applyAuthUI('Alex');
           toast(t('login.signedInMsToast'));
         }, 700);
-      });
-      document.getElementById('btn-login-offline').addEventListener('click', () => {
-        const pseudo = (document.getElementById('offline-pseudo').value || 'Alex').trim();
-        loginModal.classList.add('hidden');
-        applyAuthUI(pseudo);
-        toast(t('login.signedInOfflineToast', { name: pseudo }));
       });
 
       // Play actions
